@@ -64,16 +64,22 @@ def _sample(logits: torch.Tensor, greedy: bool):
     return torch.distributions.Categorical(logits=logits).sample()
 
 
-@torch.no_grad()
-def stage1(net, tokens: torch.Tensor, masks: torch.Tensor, greedy: bool = False) -> Stage1:
+def _stage1_from(net, h, g, tokens, masks, greedy: bool = False) -> Stage1:
     preview, mask0, pmask = split_masks(masks)
-    h, g, l0, av0, lp = net(tokens, mask0, pmask)
+    l0, av0 = net.slot0_logits(h, g, tokens, mask0)
+    lp = net.preview_logits(h, g, pmask)
     a_slot = _sample(l0, greedy)
     a_prev = _sample(lp, greedy)
     a0 = torch.where(preview, a_prev, a_slot)
     lp0 = torch.log_softmax(l0, -1).gather(-1, a_slot[:, None]).squeeze(-1)
     lpp = torch.log_softmax(lp, -1).gather(-1, a_prev[:, None]).squeeze(-1)
     return Stage1(h, g, l0, av0, lp, preview, a0, torch.where(preview, lpp, lp0), tokens)
+
+
+@torch.no_grad()
+def stage1(net, tokens: torch.Tensor, masks: torch.Tensor, greedy: bool = False) -> Stage1:
+    h, g = net.encode(tokens)
+    return _stage1_from(net, h, g, tokens, masks, greedy)
 
 
 def a0_for_pair_mask(s1: Stage1) -> torch.Tensor:
@@ -126,6 +132,43 @@ def act_env(nets_rows, obs: np.ndarray, masks: np.ndarray, min_switches: np.ndar
     return act.view(n, 2, 2).cpu().numpy(), logp.view(n, 2), mask1.view(n, 2, SLOT)
 
 
+@torch.no_grad()
+def act_and_value_env(nets_rows, obs: np.ndarray, masks: np.ndarray, min_switches: np.ndarray, pair_mask, device,
+                      crit_learner: torch.Tensor, greedy: bool = False):
+    """Like `act_env`, but fuses the learner's actor + critic `encode()` into one call."""
+    n = obs.shape[0]
+    obs_t = torch.as_tensor(obs, device=device).view(n * 2, tk.TOKENS, tk.TOKEN)
+    masks_t = torch.as_tensor(masks, device=device).view(n * 2, -1)
+    a0_all = torch.full((n * 2,), PASS, dtype=torch.long, device=device)
+    values = torch.zeros(n * 2, device=device)
+    s1s = []
+    for i, (net, rows) in enumerate(nets_rows):
+        if rows.numel() == 0:
+            s1s.append(None)
+            continue
+        if i == 0:
+            m = rows.numel()
+            h_all, g_all = net.encode(torch.cat([obs_t[rows], crit_learner], 0))
+            s1 = _stage1_from(net, h_all[:m], g_all[:m], obs_t[rows], masks_t[rows], greedy)
+            v_l, _ = net.value_from_g(g_all[m:])
+            values[rows] = v_l.float()
+        else:
+            s1 = stage1(net, obs_t[rows], masks_t[rows], greedy)
+        a0_all[rows] = a0_for_pair_mask(s1)
+        s1s.append(s1)
+    m1 = pair_mask(masks, min_switches, a0_all.view(n, 2).cpu().numpy())
+    m1_t = torch.as_tensor(m1, device=device).view(n * 2, -1)
+    act = torch.zeros(n * 2, 2, dtype=torch.long, device=device)
+    logp = torch.zeros(n * 2, device=device)
+    mask1 = torch.zeros(n * 2, SLOT, dtype=torch.bool, device=device)
+    for (net, rows), s1 in zip(nets_rows, s1s):
+        if s1 is None:
+            continue
+        a, lp, mk = stage2(net, s1, m1_t[rows], greedy)
+        act[rows], logp[rows], mask1[rows] = a, lp, mk
+    return act.view(n, 2, 2).cpu().numpy(), logp.view(n, 2), mask1.view(n, 2, SLOT), values.view(n, 2)
+
+
 def evaluate_logp(net, tokens, masks, mask1, act):
     """Training-time re-evaluation of stored decisions.
 
@@ -138,7 +181,7 @@ def evaluate_logp(net, tokens, masks, mask1, act):
 def evaluate_logp_from(net, h, g, tokens, masks, mask1, act):
     """`evaluate_logp` on an already-encoded batch (h, g = net.encode(tokens))."""
     preview, mask0, pmask = split_masks(masks)
-    parts = net._action_parts(h, tokens)  # shared by both slots
+    parts = net._action_parts(h, tokens)
     l0, av0 = net.slot0_logits(h, g, tokens, mask0, parts)
     lp = net.preview_logits(h, g, pmask)
     a0 = act[:, 0]

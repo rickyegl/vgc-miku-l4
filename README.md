@@ -77,6 +77,9 @@ python scripts/bench_env.py --threads 1 4
 
 - **PPO epochs 2, not 3.** On the L4 the update is GPU-bound (57 s at 3 epochs, 40 s at 2) and a rollout costs ~9 s, so 2 epochs buy about 35% more fresh self-play data for the same GPU time.
 - **KL magnet starts at the first anchor refresh.** Before update `anchor_every` the anchor is the starting network (random weights on a scratch run), so the magnet is off until then (`Trainer.kl_coef`).
+- **EMA anchor after the first refresh.** At update `anchor_every` the anchor becomes a copy of the network; after that it trails the network by an EMA (`anchor_ema=0.99`, about 100 updates) instead of jumping every 100 updates. `anchor_ema=0` restores the plan's hard refresh.
+- **HL-Gauss targets for the 51-atom value head.** The plan's optional distributional head is trained as an auxiliary loss (`c51_coef=0.5`) on Gaussian-smoothed targets (`hl_gauss_sigma=0.03`, about 0.75 bin widths). The scalar head still drives the advantages.
+- **Muon is available but off.** `optimizer="muon"` (`vgc_ai/muon.py`) uses Muon for 2-D weight matrices and AdamW for the rest. It stays opt-in until it has been compared against AdamW on the L4.
 * **Engine base: pikapro, not a fork of openVGCengine.** The plan says to
   adopt Nolelle/pokemon-vgc-ai's Rust crate if it passes parity and speed.
   That crate is **pikapro** (`spedr/pikapro-engine`, MIT, on PyPI and

@@ -36,6 +36,7 @@ import torch.nn.functional as F
 from . import policy as pol
 from . import tokenizer as tk
 from .model import ModelConfig, VgcNet
+from .muon import MuonWithAdamW, split_muon_adamw_params
 
 
 @dataclass
@@ -56,17 +57,20 @@ class PPOConfig:
     fused_encode: bool = True  # actor and critic tokens through the trunk in one batch
     compile_update: bool = False  # torch.compile the per-micro-batch loss (static shapes)
     anchor_chunk: int = 8192  # batch size of the once-per-rollout anchor pass
+    optimizer: str = "adamw"  # "adamw", or "muon" (opt-in, not yet benchmarked against AdamW here)
     lr: float = 3e-4
     weight_decay: float = 0.0
     clip: float = 0.2
     vf_coef: float = 0.5
-    c51_coef: float = 0.0  # >0 trains the 51-atom value distribution too
+    c51_coef: float = 0.5  # >0 trains the 51-atom value distribution too
+    hl_gauss_sigma: float = 0.03  # >0 uses HL-Gauss smoothed targets; 0 = 2-bin C51
     max_grad_norm: float = 1.0
     ent_start: float = 0.03
     ent_end: float = 0.005
     total_steps: int = 2_000_000_000  # env steps (battle request rounds) for schedules
     kl_alpha: float = 0.02
     anchor_every: int = 100
+    anchor_ema: float = 0.99  # >0: copy at the first refresh, then EMA every update (0 = hard copy every anchor_every)
     hp_shaping: float = 0.02
     hp_anneal_steps: int = 200_000_000  # plan: shaping annealed to 0 by 200M steps
     latest_frac: float = 0.75
@@ -219,13 +223,24 @@ class Trainer:
         if init_state is not None:
             self.net.load_state_dict(init_state)
         self.anchor = copy.deepcopy(self.net).eval().requires_grad_(False)
-        self.opt = torch.optim.AdamW(self.net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay, eps=1e-5,
-                                     fused=self.device.type == "cuda")
+        if cfg.optimizer == "muon":
+            muon_p, adamw_p = split_muon_adamw_params(self.net)
+            self.opt = MuonWithAdamW(
+                muon_p, adamw_p, lr=cfg.lr, weight_decay=cfg.weight_decay,
+                fused_adamw=(self.device.type == "cuda"),
+            )
+        else:
+            self.opt = torch.optim.AdamW(
+                self.net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay, eps=1e-5,
+                fused=(self.device.type == "cuda"),
+            )
         self.league = League(cfg, self.device)
         self.env_steps = 0
         self.updates = 0
         self.next_snapshot = cfg.snapshot_every
         self.atoms = torch.linspace(-1.0, 1.0, self.net.cfg.n_atoms, device=self.device)
+        w = 2.0 / max(1, self.net.cfg.n_atoms - 1)
+        self.bin_edges = torch.linspace(-1.0 - w / 2, 1.0 + w / 2, self.net.cfg.n_atoms + 1, device=self.device)
         self.train_forward = self.net
         self._encode_eager = self.net.encode
         if cfg.compile:
@@ -272,6 +287,24 @@ class Trainer:
         with _autocast(dev, self.cfg.bf16):
             act, logp, mask1 = pol.act_env(groups, out.obs, out.masks, out.min_switches, h.env.pair_mask, dev)
         return act, logp, mask1
+
+    def _act_and_value(self, h: Half, obs_t: torch.Tensor):
+        """Fused actor+critic encode for learner rows during rollout."""
+        out = h.out
+        n = h.n
+        dev = self.device
+        rows = torch.arange(n * 2, device=dev).view(n, 2)
+        opp = torch.as_tensor(h.opp, device=dev)
+        learner_rows = torch.cat([rows[:, 0], rows[:, 1][opp < 0]])
+        crit_learner = tk.critic_tokens_torch(obs_t).view(n * 2, tk.TOKENS, tk.TOKEN)[learner_rows]
+        groups = [(self.net, learner_rows)]
+        for sid, net in self.league.loaded.items():
+            groups.append((net, rows[:, 1][opp == sid]))
+        with _autocast(dev, self.cfg.bf16):
+            act, logp, mask1, val = pol.act_and_value_env(
+                groups, out.obs, out.masks, out.min_switches, h.env.pair_mask, dev, crit_learner
+            )
+        return act, logp, mask1, val
 
     @torch.no_grad()
     def _values(self, obs_t: torch.Tensor) -> torch.Tensor:
@@ -324,13 +357,13 @@ class Trainer:
                 valid = torch.as_tensor(out.needs_action, device=dev) & ~pre_done[:, None]
                 learn = valid.clone()
                 learn[:, 1] &= torch.as_tensor(h.opp < 0, device=dev)
-                act, logp, mask1 = self._act(h)
+                act, logp, mask1, val = self._act_and_value(h, obs_t)
                 buf["obs"][t, sl] = obs_t
                 buf["masks"][t, sl] = torch.as_tensor(out.masks, device=dev)
                 buf["mask1"][t, sl] = mask1
                 buf["act"][t, sl] = torch.as_tensor(act, device=dev)
                 buf["logp"][t, sl] = logp.float()
-                buf["value"][t, sl] = self._values(obs_t)
+                buf["value"][t, sl] = val
                 buf["valid"][t, sl] = valid
                 buf["learn"][t, sl] = learn
                 buf["reset"][t, sl] = pre_done
@@ -412,6 +445,11 @@ class Trainer:
 
     # -------------------------------------------------------------- update
     def _c51_target(self, ret):
+        if self.cfg.hl_gauss_sigma > 0.0:
+            z = ret.clamp(-1.0, 1.0)[:, None]
+            cdf = 0.5 * (1.0 + torch.erf((self.bin_edges[None, :] - z) / (math.sqrt(2.0) * self.cfg.hl_gauss_sigma)))
+            probs = cdf[:, 1:] - cdf[:, :-1]
+            return probs / probs.sum(-1, keepdim=True).clamp_min(1e-8)
         z = ret.clamp(-1.0, 1.0)
         n = self.atoms.numel()
         pos = (z + 1.0) / 2.0 * (n - 1)
@@ -542,7 +580,14 @@ class Trainer:
         del flat, anchor_all
         stats = dict(zip(keys, acc.tolist()))
         self.updates += 1
-        if self.updates % cfg.anchor_every == 0:
+        # The KL magnet is off until `anchor_every`, where the anchor becomes a copy of the net;
+        # with anchor_ema it then trails the net by EMA rather than jumping every anchor_every.
+        # (An EMA started at update 0 would still hold a third of the random init at update 100.)
+        if cfg.anchor_ema > 0.0 and self.updates > cfg.anchor_every:
+            with torch.no_grad():
+                for pa, pn in zip(self.anchor.parameters(), self.net.parameters()):
+                    pa.lerp_(pn, 1.0 - cfg.anchor_ema)
+        elif self.updates % cfg.anchor_every == 0:
             self.anchor.load_state_dict(self.net.state_dict())
         if self.env_steps >= self.next_snapshot:
             self.league.add(self.net, self.env_steps)
@@ -617,15 +662,20 @@ class Trainer:
         d = torch.load(path, map_location=self.device, weights_only=False)
         self.net.load_state_dict(d["model"])
         self.anchor.load_state_dict(d["anchor"])
-        fused = [g.get("fused") for g in self.opt.param_groups]
-        self.opt.load_state_dict(d["opt"])
-        for g, f in zip(self.opt.param_groups, fused):  # a checkpoint from another device keeps this run's choice
-            g["fused"] = f
-            if f:
-                for q in g["params"]:
-                    st = self.opt.state.get(q, {})
-                    if "step" in st:
-                        st["step"] = st["step"].to(device=q.device, dtype=torch.float32)
+        if isinstance(self.opt, torch.optim.AdamW) and d["opt"].get("kind") == "muon_adamw":
+            pass  # a Muon checkpoint resumed with AdamW: keep the weights, start the optimizer fresh
+        elif isinstance(self.opt, torch.optim.AdamW):
+            fused = [g.get("fused") for g in self.opt.param_groups]
+            self.opt.load_state_dict(d["opt"])
+            for g, f in zip(self.opt.param_groups, fused):  # a checkpoint from another device keeps this run's choice
+                g["fused"] = f
+                if f:
+                    for q in g["params"]:
+                        st = self.opt.state.get(q, {})
+                        if "step" in st:
+                            st["step"] = st["step"].to(device=q.device, dtype=torch.float32)
+        else:
+            self.opt.load_state_dict(d["opt"])  # an AdamW checkpoint starts Muon's state fresh
         self.league.load_state_dict(d["league"])
         self.env_steps = d["env_steps"]
         self.updates = d["updates"]
