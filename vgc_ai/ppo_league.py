@@ -723,8 +723,23 @@ class Trainer:
         torch.save(self.state_dict(), tmp)
         os.replace(tmp, path)
 
+    def _opt_state_for_new_params(self, opt_state, model_state):
+        """Re-index an AdamW state saved before parameters were added (e.g. `field_prefix`):
+        old parameters keep their moments, new ones start fresh."""
+        if opt_state.get("kind") == "muon_adamw" or len(opt_state.get("param_groups", [])) != 1:
+            return opt_state
+        names = [n for n, _ in self.net.named_parameters()]
+        old = [n for n in names if n in model_state or n.replace("_orig_mod.", "") in model_state]
+        if len(opt_state["param_groups"][0]["params"]) != len(old) or len(old) == len(names):
+            return opt_state
+        pos = {n: i for i, n in enumerate(names)}
+        remap = {o: pos[n] for o, n in zip(opt_state["param_groups"][0]["params"], old)}
+        group = dict(opt_state["param_groups"][0], params=list(range(len(names))))
+        return {"state": {remap[k]: v for k, v in opt_state["state"].items()}, "param_groups": [group]}
+
     def load(self, path: str | os.PathLike):
         d = torch.load(path, map_location=self.device, weights_only=False)
+        d["opt"] = self._opt_state_for_new_params(d["opt"], d["model"])
         self.net.load_state_dict(d["model"])
         self.anchor.load_state_dict(d["anchor"])
         if isinstance(self.opt, torch.optim.AdamW) and d["opt"].get("kind") == "muon_adamw":
@@ -760,6 +775,8 @@ def evaluate_builtin(net: VgcNet, opponent: str = "simple_heuristics", battles: 
     import pikapro.rl as rl
 
     device = torch.device(device or next(net.parameters()).device)
+    if isinstance(teams, (str, os.PathLike)) and teams != "sets" and Path(teams).exists():
+        teams = load_team_pool(fmt, str(teams))  # a team file or directory (e.g. the held-out Reg M-C teams)
     env = rl.VecEnv(fmt, n=n, seed=seed, observation="tokens", opponent=opponent, teams=teams, side_randomization=True, max_turns=100)
     out = env.reset(seed=seed)
     net.eval()

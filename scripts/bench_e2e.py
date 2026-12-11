@@ -51,8 +51,9 @@ def main():
     from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin
 
     kw = dict(PRESETS[args.preset])
-    if args.teams:
-        kw["teams"] = args.teams
+    teams = args.teams or str(Path(args.root) / "data" / "teams" / "regmc_train_pool.json")
+    if Path(teams).exists():  # train on the Reg M-C pool, as the real chunks do
+        kw["teams"] = teams
     names = {f.name for f in fields(PPOConfig)}
     for item in args.set:
         k, _, v = item.partition("=")
@@ -103,6 +104,11 @@ def main():
                                       greedy=greedy, bf16=cfg.bf16)
                 out["eval_greedy" if greedy else "eval_sampled"] = ev
                 print(args.label, "greedy" if greedy else "sampled", json.dumps(ev), flush=True)
+            pool = Path(args.root) / "benchmarks" / "team_pools" / "regmc_eval_50.json"
+            if pool.exists():  # held-out Reg M-C teams (the target format), next to the random sets above
+                out["eval_pool_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles,
+                                                           teams=str(pool), greedy=True, bf16=cfg.bf16)
+                print(args.label, "pool_greedy", json.dumps(out["eval_pool_greedy"]), flush=True)
             out["eval_random_greedy"] = evaluate_builtin(tr.net, "random", battles=args.eval_battles // 4, teams="sets",
                                                          greedy=True, bf16=cfg.bf16)
         else:

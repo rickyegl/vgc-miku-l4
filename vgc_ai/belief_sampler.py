@@ -158,10 +158,10 @@ def speed_facts(battle, side: int) -> list[SpeedFact]:
             pos = parts[2].split(":")[0]
             turn.append((pos, T.to_id(parts[3]), names.get(pos)))
         elif line.startswith(("|-fieldstart|", "|-sidestart|")):
-            active.add(parts[-1] if line.startswith("|-fieldstart|") else parts[3])
+            active.add(_condition_key(parts))
             blocked = True
         elif line.startswith(("|-fieldend|", "|-sideend|")):
-            active.discard(parts[-1] if line.startswith("|-fieldend|") else parts[3])
+            active.discard(_condition_key(parts))
         elif line.startswith("|-weather|"):
             weather = parts[2] not in ("none", "")
             blocked = True
@@ -174,9 +174,48 @@ def speed_facts(battle, side: int) -> list[SpeedFact]:
     return facts
 
 
+def _condition_key(parts: list[str]) -> str:
+    """The same key for a field or side condition's start and end lines.
+
+    `|-fieldstart|move: Trick Room|[of] p1a: X` and `|-fieldend|move: Trick Room`
+    (the condition is field 2; trailing [of]/[from] tags vary), and
+    `|-sidestart|p1: Name|move: Tailwind` / `|-sideend|p1: Name|move: Tailwind`
+    (side and condition are fields 2 and 3).
+    """
+    if parts[1] in ("-fieldstart", "-fieldend"):
+        return parts[2]
+    return parts[2].split(":")[0] + "|" + parts[3]
+
+
+_MEGA = re.compile(r"mega[xyz]?$")
+
+
+def _species_ids() -> frozenset:
+    global _SPECIES_IDS
+    if _SPECIES_IDS is None:
+        try:
+            import pikapro
+
+            _SPECIES_IDS = frozenset(T.to_id(n) for n in pikapro.names("species"))
+        except ImportError:
+            _SPECIES_IDS = frozenset()
+    return _SPECIES_IDS
+
+
+_SPECIES_IDS = None
+
+
+def _base_id(sid: str) -> str:
+    """Species id without a Mega suffix: charizardmegax -> charizard, meganiummega -> meganium,
+    but meganium and yanmega stay as they are (the rest would not be a species)."""
+    m = _MEGA.search(sid)
+    if m and sid[: m.start()] in _species_ids():
+        return sid[: m.start()]
+    return sid
+
+
 def _base(details: str) -> str:
-    sid = T.to_id(details.split(",")[0])
-    return sid[:-4] if sid.endswith("mega") else sid.split("mega")[0] if "mega" in sid else sid
+    return _base_id(T.to_id(details.split(",")[0]))
 
 
 _SPEED_ABILITIES = {"unburden", "quickfeet", "slowstart", "swiftswim", "chlorophyll", "sandrush", "slushrush",
@@ -314,7 +353,7 @@ class BeliefSampler:
         spe = {}
         sets = {T.to_id(s["species"]): s for s in T.parse_team(text)}
         for mon in team:
-            sid = T.to_id(str(mon.species)).replace("mega", "")
+            sid = _base_id(T.to_id(str(mon.species)))
             s = sets.get(sid)
             mult = 1.5 if s and T.to_id(s.get("item")) == "choicescarf" else 1.0
             spe[sid] = float(mon.stats["spe"] if isinstance(mon.stats, dict) else mon.stats.spe) * mult

@@ -52,6 +52,8 @@ def parse():
     ap.add_argument("--ckpt-minutes", type=float, default=10.0)
     ap.add_argument("--eval-every", type=int, default=50, help="updates between heuristic evaluations (0 = off)")
     ap.add_argument("--eval-battles", type=int, default=512)
+    ap.add_argument("--eval-teams", default=str(ROOT / "benchmarks" / "team_pools" / "regmc_eval_50.json"),
+                    help="held-out Reg M-C teams for a second evaluation (skipped if the file is missing)")
     ap.add_argument("--init-mode", choices=("scratch", "bc"), default="scratch")
     ap.add_argument("--bc-checkpoint", help="model state_dict from scripts/train_bc.py, with --init-mode bc")
     ap.add_argument("--teams", help="team pool (directory of export texts or a JSON list)")
@@ -112,12 +114,18 @@ def main():
                 # Greedy play is a cleaner early signal than sampling from a high-entropy policy.
                 row["eval_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets",
                                                       greedy=True, bf16=cfg.bf16)
+                # Random sets above (comparable across the run); the held-out Reg M-C teams here (the target).
+                if args.eval_teams and Path(args.eval_teams).exists():
+                    row["eval_pool_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles,
+                                                               teams=args.eval_teams, greedy=True, bf16=cfg.bf16)
             mf.write(json.dumps(row) + "\n")
             mf.flush()
-            print(f"upd {row['updates']} steps {row['env_steps']:,} sps {row.get('env_steps_per_s', 0):,.0f} "
+            print(f"upd {row['updates']} steps {row['env_steps']:,} sps {row.get('env_steps_per_sec') or 0:,.0f} "
+                  f"(rollout {row.get('env_steps_per_s', 0):,.0f}) "
                   f"pi {row.get('loss_pi', 0):.4f} v {row.get('loss_v', 0):.4f} ent {row.get('entropy', 0):.3f} "
                   f"ep_len {row.get('ep_len', 0):.1f} eval {row.get('eval', {}).get('win_rate', '-')} "
-                  f"greedy {row.get('eval_greedy', {}).get('win_rate', '-')}", flush=True)
+                  f"greedy {row.get('eval_greedy', {}).get('win_rate', '-')} "
+                  f"pool_greedy {row.get('eval_pool_greedy', {}).get('win_rate', '-')}", flush=True)
             if time.time() - last_ckpt >= args.ckpt_minutes * 60:
                 tr.save(latest)
                 last_ckpt = time.time()
