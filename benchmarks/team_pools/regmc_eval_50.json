@@ -1,0 +1,258 @@
+{
+ "meta": {
+  "format": "gen9championsvgc2026regmc",
+  "held_out": true
+ },
+ "teams": [
+  {
+   "text": "Alakazam (F) @ Alakazite\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Psychic\n- Shadow Ball\n- Nasty Plot\n\nEmboar (M) @ Leftovers\nAbility: Reckless\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Slack Off\n- Flare Blitz\n- Drain Punch\n- Bulk Up\n\nReuniclus (F) @ Life Orb\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Psychic\n- Calm Mind\n- Focus Blast\n\nCharizard (M) @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Roost\n- Dragon Pulse\n- Weather Ball\n- Solar Beam\n\nSlurpuff (F) @ Sitrus Berry\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Flamethrower\n- Yawn\n- Dazzling Gleam\n- Sticky Web\n\nTyranitar (M) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Ice Punch\n- Stone Edge\n- Dragon Dance\n",
+   "source": "random",
+   "seed": 5000000
+  },
+  {
+   "text": "Azumarill (F) @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Liquidation\n- Aqua Jet\n- Belly Drum\n\nPikachu (F) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Volt Switch\n- Play Rough\n- Volt Tackle\n- Surf\n\nBanette (M) @ Life Orb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Thunder Wave\n- Shadow Sneak\n- Poltergeist\n- Gunk Shot\n\nBaxcalibur (F) @ Baxcalibrite\nAbility: Thermal Exchange\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Icicle Crash\n- Earthquake\n- Glaive Rush\n- Dragon Dance\n\nMedicham (F) @ Medichamite\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Zen Headbutt\n- Bullet Punch\n- Fake Out\n- Close Combat\n\nToxicroak (F) @ Choice Scarf\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Knock Off\n- Gunk Shot\n- Earthquake\n- Close Combat\n",
+   "source": "random",
+   "seed": 5000001
+  },
+  {
+   "text": "Espathra (M) @ Leftovers\nAbility: Speed Boost\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Substitute\n- Dazzling Gleam\n- Calm Mind\n- Stored Power\n\nSkarmory (F) @ Skarmorite\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Swords Dance\n- Drill Run\n- Brave Bird\n\nToxicroak (M) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Close Combat\n- Gunk Shot\n- Sucker Punch\n\nSnorlax (M) @ Chesto Berry\nAbility: Thick Fat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Curse\n- Rest\n- Body Slam\n- Crunch\n\nGlalie (M) @ Glalitite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Body Slam\n- Explosion\n- Earthquake\n- Spikes\n\nFroslass (F) @ Wide Lens\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Destiny Bond\n- Spikes\n- Poltergeist\n- Triple Axel\n",
+   "source": "random",
+   "seed": 5000002
+  },
+  {
+   "text": "Diggersby (M) @ Life Orb\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Body Slam\n- Swords Dance\n- Quick Attack\n\nGholdengo @ Leftovers\nAbility: Good as Gold\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Focus Blast\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n\nTyphlosion-Hisui (M) @ Choice Scarf\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Eruption\n- Shadow Ball\n- Fire Blast\n- Focus Blast\n\nFalinks @ Falinksite\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- No Retreat\n- Close Combat\n- Knock Off\n\nGallade (M) @ Galladite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Zen Headbutt\n- Knock Off\n- Close Combat\n\nMusharna (F) @ Rocky Helmet\nAbility: Synchronize\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonlight\n- Thunder Wave\n- Moonblast\n- Psychic\n",
+   "source": "random",
+   "seed": 5000003
+  },
+  {
+   "text": "Roserade (M) @ Leftovers\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Sleep Powder\n- Leaf Storm\n- Sludge Bomb\n- Toxic Spikes\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Drain Punch\n- Knock Off\n\nChandelure (M) @ Choice Scarf\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Energy Ball\n- Shadow Ball\n- Fire Blast\n- Trick\n\nPolitoed (F) @ Chesto Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Rest\n- Ice Beam\n- Hydro Pump\n- Hypnosis\n\nSableye (F) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Calm Mind\n- Dark Pulse\n- Will-O-Wisp\n\nHydrapple (M) @ Life Orb\nAbility: Regenerator\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Recover\n- Earth Power\n- Fickle Beam\n",
+   "source": "random",
+   "seed": 5000004
+  },
+  {
+   "text": "Noivern (F) @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hurricane\n- Defog\n- Roost\n- Draco Meteor\n\nFarfetch\u2019d (M) @ Leek\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Brave Bird\n- Swords Dance\n- Slash\n- Close Combat\n\nWeavile (M) @ Life Orb\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Knock Off\n- Swords Dance\n- Low Kick\n- Triple Axel\n\nMusharna (M) @ Rocky Helmet\nAbility: Synchronize\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonlight\n- Thunder Wave\n- Moonblast\n- Psychic\n\nGarchomp (F) @ Garchompite\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Earthquake\n- Draco Meteor\n- Stealth Rock\n- Dragon Tail\n\nBeedrill (F) @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Poison Jab\n- Fell Stinger\n- Lunge\n- Drill Run\n",
+   "source": "random",
+   "seed": 5000005
+  },
+  {
+   "text": "Blaziken (M) @ Blazikenite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Swords Dance\n- Flare Blitz\n- Close Combat\n\nTinkaton (F) @ Leftovers\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Play Rough\n- Gigaton Hammer\n- Stealth Rock\n- Thunder Wave\n\nBlastoise (M) @ White Herb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Shell Smash\n- Ice Beam\n- Hydro Pump\n- Earthquake\n\nLeafeon (F) @ Life Orb\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Leaf Blade\n- Synthesis\n- Knock Off\n- Swords Dance\n\nPyroar (M) @ Pyroarite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Sunny Day\n- Solar Beam\n- Hyper Voice\n- Fire Blast\n\nSlowbro (F) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Psyshock\n- Scald\n- Calm Mind\n- Slack Off\n",
+   "source": "random",
+   "seed": 5000006
+  },
+  {
+   "text": "Wigglytuff (M) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Fire Blast\n- Wish\n- Moonblast\n\nMimikyu (M) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Swords Dance\n- Drain Punch\n- Shadow Sneak\n\nScovillain (F) @ Scovillainite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Giga Drain\n- Protect\n- Flamethrower\n- Leech Seed\n\nCharizard (M) @ Charizardite X\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Flare Blitz\n- Dragon Claw\n- Earthquake\n\nSwampert (M) @ Swampertite\nAbility: Damp\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Ice Punch\n- Earthquake\n- Wave Crash\n- Rain Dance\n\nSlurpuff (M) @ Sitrus Berry\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Psychic\n- Dazzling Gleam\n- Flamethrower\n- Sticky Web\n",
+   "source": "random",
+   "seed": 5000007
+  },
+  {
+   "text": "Archaludon (M) @ Choice Scarf\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunderbolt\n- Flash Cannon\n- Draco Meteor\n- Aura Sphere\n\nWyrdeer (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Body Slam\n- Psyshield Bash\n- Thunder Wave\n- Earth Power\n\nHawlucha (M) @ Hawluchanite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Brave Bird\n- Close Combat\n- Stone Edge\n\nWatchog (M) @ Life Orb\nAbility: Analytic\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Double-Edge\n- Swords Dance\n- Stomping Tantrum\n- Crunch\n\nVictreebel (F) @ Victreebelite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Strength Sap\n- Sludge Bomb\n- Power Whip\n- Toxic Spikes\n\nSableye (F) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Calm Mind\n- Dark Pulse\n- Will-O-Wisp\n",
+   "source": "random",
+   "seed": 5000008
+  },
+  {
+   "text": "Perrserker (M) @ Leftovers\nAbility: Tough Claws\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Stealth Rock\n- Spikes\n- Iron Head\n\nBarbaracle (M) @ Barbaracite\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shell Smash\n- Close Combat\n- Earthquake\n- Stone Edge\n\nTauros (M) @ Life Orb\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Body Slam\n- Earthquake\n- Throat Chop\n- Close Combat\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n\nHoundoom (M) @ Houndoominite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Dark Pulse\n- Sludge Bomb\n- Fire Blast\n\nGrimmsnarl (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Light Screen\n- Reflect\n- Taunt\n- Spirit Break\n",
+   "source": "random",
+   "seed": 5000009
+  },
+  {
+   "text": "Wigglytuff (F) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Stealth Rock\n- Wish\n- Protect\n- Moonblast\n\nCamerupt (F) @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Fire Blast\n- Earth Power\n- Stealth Rock\n- Will-O-Wisp\n\nAlakazam (F) @ Alakazite\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Psychic\n- Shadow Ball\n- Nasty Plot\n\nLeafeon (M) @ Life Orb\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Knock Off\n- Double-Edge\n- Leaf Blade\n\nMawile (F) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Iron Head\n- Swords Dance\n- Play Rough\n\nTyranitar (M) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Knock Off\n- Dragon Dance\n- Earthquake\n",
+   "source": "random",
+   "seed": 5000010
+  },
+  {
+   "text": "Pelipper (F) @ Leftovers\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Roost\n- Knock Off\n- Surf\n- Hurricane\n\nToxtricity (F) @ Life Orb\nAbility: Punk Rock\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Overdrive\n- Gunk Shot\n- Shift Gear\n- Boomburst\n\nSceptile (M) @ Sceptilite\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dragon Pulse\n- Shed Tail\n- Focus Blast\n- Giga Drain\n\nAmpharos (F) @ Ampharosite\nAbility: Static\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Volt Switch\n- Discharge\n- Dragon Pulse\n- Dragon Tail\n\nBastiodon (F) @ Chesto Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Body Press\n- Iron Defense\n- Foul Play\n- Rest\n\nEmboar (M) @ Choice Scarf\nAbility: Reckless\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Flare Blitz\n- Knock Off\n- Wild Charge\n",
+   "source": "random",
+   "seed": 5000011
+  },
+  {
+   "text": "Venusaur (M) @ Venusaurite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Synthesis\n- Knock Off\n- Giga Drain\n- Sludge Bomb\n\nAbsol (M) @ Absolite Z\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Sucker Punch\n- Shadow Claw\n- Swords Dance\n- Close Combat\n\nToucannon (F) @ Leftovers\nAbility: Keen Eye\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Boomburst\n- Beak Blast\n- Roost\n- U-turn\n\nDrampa (F) @ Life Orb\nAbility: Berserk\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Hyper Voice\n- Roost\n- Fire Blast\n\nFurfrou (F) @ Chesto Berry\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Rest\n- Crunch\n- Cotton Guard\n\nGallade (M) @ Galladite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Zen Headbutt\n- Knock Off\n- Close Combat\n",
+   "source": "random",
+   "seed": 5000012
+  },
+  {
+   "text": "Ditto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n\nScrafty (F) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Iron Head\n- Drain Punch\n- Dragon Dance\n\nGreninja (M) @ Life Orb\nAbility: Protean\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Hydro Pump\n- Toxic Spikes\n- Gunk Shot\n- Ice Beam\n\nScovillain (F) @ Scovillainite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Trailblaze\n- Flare Blitz\n- Giga Drain\n- Fire Blast\n\nAudino (F) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Protect\n- Thunder Wave\n- Wish\n\nOrthworm (M) @ Chesto Berry\nAbility: Earth Eater\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Iron Tail\n- Coil\n- Body Press\n- Rest\n",
+   "source": "random",
+   "seed": 5000013
+  },
+  {
+   "text": "Lycanroc (M) @ Life Orb\nAbility: Sand Rush\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Stealth Rock\n- Stone Edge\n- Psychic Fangs\n- Close Combat\n\nRampardos (M) @ Choice Scarf\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fire Punch\n- Rock Slide\n- Head Smash\n- Superpower\n\nTorkoal (F) @ Leftovers\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Stealth Rock\n- Rapid Spin\n- Lava Plume\n- Solar Beam\n\nMalamar (M) @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Sleep Talk\n- Knock Off\n- Rest\n- Superpower\n\nSkeledirge (M) @ Rocky Helmet\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Torch Song\n- Slack Off\n- Hex\n- Will-O-Wisp\n\nBastiodon (M) @ Chesto Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Foul Play\n- Body Press\n- Stealth Rock\n- Rest\n",
+   "source": "random",
+   "seed": 5000014
+  },
+  {
+   "text": "Malamar (M) @ Chesto Berry\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Zen Headbutt\n- Knock Off\n- Rest\n- Superpower\n\nRunerigus (F) @ Leftovers\nAbility: Wandering Spirit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Haze\n- Earthquake\n- Poltergeist\n- Toxic Spikes\n\nMawile (F) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Sucker Punch\n- Swords Dance\n- Iron Head\n- Play Rough\n\nAudino (F) @ Audinite\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Dazzling Gleam\n- Calm Mind\n- Protect\n- Wish\n\nFloette-Eternal (F) @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonblast\n- Calm Mind\n- Psychic\n- Synthesis\n\nCeruledge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bitter Blade\n- Poltergeist\n- Swords Dance\n- Shadow Sneak\n",
+   "source": "random",
+   "seed": 5000015
+  },
+  {
+   "text": "Volcarona (F) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Giga Drain\n- Morning Sun\n- Fiery Dance\n\nMeganium (M) @ Meganiumite\nAbility: Leaf Guard\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Solar Beam\n- Weather Ball\n- Synthesis\n\nHeracross (F) @ Heracronite\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Trailblaze\n- Rock Blast\n- Pin Missile\n- Close Combat\n\nArboliva (M) @ Sitrus Berry\nAbility: Harvest\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Hyper Voice\n- Substitute\n- Protect\n- Leech Seed\n\nAbomasnow (F) @ Abomasite\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Earthquake\n- Blizzard\n- Wood Hammer\n- Ice Shard\n\nGarchomp (F) @ Garchompite\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Swords Dance\n- Outrage\n- Scale Shot\n",
+   "source": "random",
+   "seed": 5000016
+  },
+  {
+   "text": "Appletun (F) @ Leftovers\nAbility: Thick Fat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dragon Pulse\n- Apple Acid\n- Recover\n- Leech Seed\n\nPolteageist-Antique @ White Herb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Stored Power\n- Shell Smash\n- Strength Sap\n\nLycanroc-Dusk (F) @ Life Orb\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Swords Dance\n- Accelerock\n- Close Combat\n\nAnnihilape (M) @ Chesto Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rest\n- Bulk Up\n- Drain Punch\n- Rage Fist\n\nAvalugg-Hisui (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Mountain Gale\n- Rapid Spin\n- Recover\n\nIncineroar (M) @ Choice Scarf\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Darkest Lariat\n- Close Combat\n",
+   "source": "random",
+   "seed": 5000017
+  },
+  {
+   "text": "Garbodor (F) @ Leftovers\nAbility: Aftermath\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Haze\n- Stomping Tantrum\n- Gunk Shot\n- Spikes\n\nBlaziken (M) @ Life Orb\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Flare Blitz\n- Swords Dance\n- Close Combat\n\nGolurk @ Golurkite\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Poltergeist\n- Headlong Rush\n- Stone Edge\n- Stealth Rock\n\nToxtricity (M) @ Choice Scarf\nAbility: Punk Rock\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Volt Switch\n- Overdrive\n- Sludge Wave\n- Boomburst\n\nAnnihilape (M) @ Chesto Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rest\n- Bulk Up\n- Drain Punch\n- Rage Fist\n\nAggron (F) @ Aggronite\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Body Press\n- Thunder Wave\n- Heavy Slam\n- Iron Defense\n",
+   "source": "random",
+   "seed": 5000018
+  },
+  {
+   "text": "Annihilape (F) @ Leftovers\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Taunt\n- Bulk Up\n- Rage Fist\n- Drain Punch\n\nGardevoir (F) @ Life Orb\nAbility: Trace\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Calm Mind\n- Psyshock\n- Mystical Fire\n- Moonblast\n\nSlowbro-Galar (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Slack Off\n- Toxic Spikes\n- Shell Side Arm\n- Psychic\n\nAurorus (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Aurora Veil\n- Blizzard\n- Earth Power\n- Thunder Wave\n\nGlalie (M) @ Glalitite\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Earthquake\n- Body Slam\n- Explosion\n- Freeze-Dry\n\nSharpedo (F) @ Sharpedonite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Crunch\n- Close Combat\n- Protect\n- Waterfall\n",
+   "source": "random",
+   "seed": 5000019
+  },
+  {
+   "text": "Flapple (M) @ Wide Lens\nAbility: Hustle\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Grav Apple\n- Sucker Punch\n- Dragon Dance\n\nOverqwil (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Taunt\n- Spikes\n- Gunk Shot\n- Crunch\n\nTorterra (M) @ White Herb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Headlong Rush\n- Stone Edge\n- Shell Smash\n- Wood Hammer\n\nMr. Mime (F) @ Life Orb\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Focus Blast\n- Encore\n- Psychic\n- Dazzling Gleam\n\nAerodactyl (F) @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Roost\n- Dual Wingbeat\n- Stone Edge\n\nScolipede (M) @ Scolipite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Gunk Shot\n- Swords Dance\n- Leech Life\n",
+   "source": "random",
+   "seed": 5000020
+  },
+  {
+   "text": "Ceruledge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bitter Blade\n- Poltergeist\n- Swords Dance\n- Shadow Sneak\n\nBeedrill (M) @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Lunge\n- Swords Dance\n- Drill Run\n- Poison Jab\n\nFeraligatr (M) @ Feraligite\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Double-Edge\n- Dragon Dance\n- Liquidation\n\nSnorlax (M) @ Leftovers\nAbility: Thick Fat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Sleep Talk\n- Curse\n- Rest\n- Body Slam\n\nGarchomp (M) @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Stealth Rock\n- Fire Blast\n- Earthquake\n- Draco Meteor\n\nTsareena (F) @ Choice Scarf\nAbility: Queenly Majesty\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- U-turn\n- Power Whip\n- Knock Off\n- High Jump Kick\n",
+   "source": "random",
+   "seed": 5000021
+  },
+  {
+   "text": "Toucannon (F) @ Leftovers\nAbility: Keen Eye\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Boomburst\n- Beak Blast\n- Roost\n- U-turn\n\nAbsol (M) @ Absolite Z\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Sucker Punch\n- Shadow Claw\n- Swords Dance\n- Close Combat\n\nFeraligatr (M) @ Feraligite\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Double-Edge\n- Dragon Dance\n- Liquidation\n\nRotom-Mow @ Choice Scarf\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Leaf Storm\n- Volt Switch\n- Trick\n- Thunderbolt\n\nCorviknight (M) @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Brave Bird\n- Defog\n- Roost\n- U-turn\n\nTrevenant (M) @ Sitrus Berry\nAbility: Harvest\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Toxic\n- Poltergeist\n- Horn Leech\n",
+   "source": "random",
+   "seed": 5000022
+  },
+  {
+   "text": "Rhyperior (F) @ Leftovers\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Stone Edge\n- Stealth Rock\n- Earthquake\n- Megahorn\n\nSerperior (F) @ Miracle Seed\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Glare\n- Synthesis\n\nGallade (M) @ Choice Scarf\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Psycho Cut\n- Sacred Sword\n- Night Slash\n- Leaf Blade\n\nExcadrill (F) @ Excadrite\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Iron Head\n- High Horsepower\n- Rapid Spin\n- Swords Dance\n\nMeganium (F) @ Meganiumite\nAbility: Leaf Guard\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Solar Beam\n- Weather Ball\n- Synthesis\n\nGarganacl (F) @ Rocky Helmet\nAbility: Purifying Salt\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Recover\n- Stone Edge\n- Body Press\n- Stealth Rock\n",
+   "source": "random",
+   "seed": 5000023
+  },
+  {
+   "text": "Gourgeist-Large (M) @ Leftovers\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Power Whip\n- Poltergeist\n- Pain Split\n- Will-O-Wisp\n\nSneasler (M) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Acrobatics\n- Close Combat\n- Dire Claw\n\nSimipour (M) @ Life Orb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Grass Knot\n- Ice Beam\n- Hydro Pump\n- Nasty Plot\n\nChimecho (F) @ Chimechite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Cosmic Power\n- Stored Power\n- Recover\n\nAvalugg (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Body Press\n- Recover\n- Avalanche\n- Rapid Spin\n\nLopunny (M) @ Lopunnite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Mega Kick\n- Swords Dance\n- Close Combat\n- Encore\n",
+   "source": "random",
+   "seed": 5000024
+  },
+  {
+   "text": "Falinks @ Falinksite\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Rock Slide\n- Close Combat\n- No Retreat\n- Knock Off\n\nPassimian (M) @ Choice Scarf\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- U-turn\n- Earthquake\n- Close Combat\n- Knock Off\n\nMusharna (F) @ Rocky Helmet\nAbility: Synchronize\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonlight\n- Thunder Wave\n- Moonblast\n- Psychic\n\nGarchomp (F) @ Garchompite\nAbility: Rough Skin\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Earthquake\n- Draco Meteor\n- Stealth Rock\n- Dragon Tail\n\nFarigiraf (M) @ Leftovers\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Psychic Noise\n- Wish\n- Protect\n- Body Slam\n\nAggron (F) @ Aggronite\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Heavy Slam\n- Stealth Rock\n- Body Press\n- Thunder Wave\n",
+   "source": "random",
+   "seed": 5000025
+  },
+  {
+   "text": "Forretress (M) @ Leftovers\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Iron Head\n- Thunder Wave\n- Spikes\n- Rapid Spin\n\nGolisopod (F) @ Sitrus Berry\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Spikes\n- U-turn\n- First Impression\n- Liquidation\n\nBlaziken (M) @ Blazikenite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Flare Blitz\n- Close Combat\n- Protect\n\nHoundoom (M) @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Dark Pulse\n- Nasty Plot\n- Sludge Bomb\n\nToxapex (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Haze\n- Toxic Spikes\n- Liquidation\n\nDelphox (M) @ Delphoxite\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Encore\n- Fire Blast\n- Psyshock\n- Nasty Plot\n",
+   "source": "random",
+   "seed": 5000026
+  },
+  {
+   "text": "Aromatisse (M) @ Leftovers\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Protect\n- Wish\n- Moonblast\n\nLucario (M) @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Flash Cannon\n- Aura Sphere\n- Dark Pulse\n\nBastiodon (M) @ Chesto Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Body Press\n- Iron Defense\n- Foul Play\n- Rest\n\nSerperior (M) @ Miracle Seed\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Glare\n- Synthesis\n\nBeedrill (F) @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Poison Jab\n- Fell Stinger\n- Lunge\n- Drill Run\n\nNinetales (F) @ Life Orb\nAbility: Drought\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Scorching Sands\n- Solar Beam\n- Fire Blast\n- Nasty Plot\n",
+   "source": "random",
+   "seed": 5000027
+  },
+  {
+   "text": "Ceruledge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bitter Blade\n- Poltergeist\n- Swords Dance\n- Shadow Sneak\n\nTalonflame (M) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Swords Dance\n- Roost\n- Brave Bird\n- Flare Blitz\n\nLucario (M) @ Lucarionite Z\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Aura Sphere\n- Nasty Plot\n- Flash Cannon\n- Vacuum Wave\n\nSlurpuff (F) @ Sitrus Berry\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Flamethrower\n- Yawn\n- Dazzling Gleam\n- Sticky Web\n\nPassimian (M) @ Choice Scarf\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- U-turn\n- Close Combat\n- Rock Slide\n- Knock Off\n\nSteelix (M) @ Chesto Berry\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rest\n- Body Press\n- Heavy Slam\n- Iron Defense\n",
+   "source": "random",
+   "seed": 5000028
+  },
+  {
+   "text": "Kleavor (M) @ Life Orb\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Stone Axe\n- Swords Dance\n- Close Combat\n- X-Scissor\n\nSandaconda (F) @ Leftovers\nAbility: Shed Skin\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rest\n- Earthquake\n- Stone Edge\n- Coil\n\nPyroar (F) @ Pyroarite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Hyper Voice\n- Taunt\n- Will-O-Wisp\n\nAurorus (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Stealth Rock\n- Aurora Veil\n- Blizzard\n- Thunder Wave\n\nHippowdon (M) @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Stealth Rock\n- Slack Off\n- Stone Edge\n- Earthquake\n\nHeracross (M) @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Megahorn\n- Knock Off\n- Close Combat\n- Stone Edge\n",
+   "source": "random",
+   "seed": 5000029
+  },
+  {
+   "text": "Chimecho (F) @ Leftovers\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Boomburst\n- Recover\n- Psychic Noise\n- Calm Mind\n\nSirfetch\u2019d (M) @ Leek\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Poison Jab\n- Defog\n- Knock Off\n- Close Combat\n\nHeracross (F) @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Megahorn\n- Knock Off\n- Close Combat\n- Stone Edge\n\nAvalugg (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Body Press\n- Recover\n- Avalanche\n- Rapid Spin\n\nMalamar (M) @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Sleep Talk\n- Knock Off\n- Rest\n- Superpower\n\nPangoro (M) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Knock Off\n- Swords Dance\n- Bullet Punch\n",
+   "source": "random",
+   "seed": 5000030
+  },
+  {
+   "text": "Gallade (M) @ Galladite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Zen Headbutt\n- Knock Off\n- Close Combat\n\nCrabominable (F) @ Crabominite\nAbility: Hyper Cutter\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Ice Hammer\n- Drain Punch\n- Bulk Up\n- Mach Punch\n\nSalazzle (F) @ Leftovers\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Flamethrower\n- Protect\n- Toxic\n- Substitute\n\nScovillain (M) @ Choice Scarf\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Energy Ball\n- Flamethrower\n- Overheat\n- Leaf Storm\n\nSkarmory (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Body Press\n- Brave Bird\n- Spikes\n\nSimipour (M) @ Life Orb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Grass Knot\n- Ice Beam\n- Hydro Pump\n- Nasty Plot\n",
+   "source": "random",
+   "seed": 5000031
+  },
+  {
+   "text": "Absol (M) @ Life Orb\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Play Rough\n- Sucker Punch\n- Knock Off\n\nBarbaracle (F) @ Barbaracite\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shell Smash\n- Close Combat\n- Earthquake\n- Stone Edge\n\nGarganacl (M) @ Leftovers\nAbility: Purifying Salt\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Iron Defense\n- Recover\n- Body Press\n\nCamerupt (F) @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Stealth Rock\n- Earth Power\n- Ancient Power\n- Fire Blast\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n\nChimecho (M) @ Chimechite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Cosmic Power\n- Stored Power\n- Recover\n",
+   "source": "random",
+   "seed": 5000032
+  },
+  {
+   "text": "Forretress (F) @ Leftovers\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Stealth Rock\n- Rapid Spin\n- Iron Head\n- Volt Switch\n\nPangoro (M) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Knock Off\n- Swords Dance\n- Bullet Punch\n\nToxapex (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Haze\n- Liquidation\n- Toxic\n\nToxicroak (F) @ Choice Scarf\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Knock Off\n- Gunk Shot\n- Earthquake\n- Close Combat\n\nFurfrou (F) @ Chesto Berry\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Rest\n- Crunch\n- Cotton Guard\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Knock Off\n- Moonblast\n- Moonlight\n- Stealth Rock\n",
+   "source": "random",
+   "seed": 5000033
+  },
+  {
+   "text": "Feraligatr (M) @ Feraligite\nAbility: Sheer Force\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Dragon Dance\n- Double-Edge\n- Facade\n- Liquidation\n\nWatchog (M) @ Life Orb\nAbility: Analytic\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Double-Edge\n- Swords Dance\n- Stomping Tantrum\n- Crunch\n\nAromatisse (F) @ Leftovers\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Wish\n- Moonblast\n- Nasty Plot\n- Protect\n\nFarfetch\u2019d (F) @ Leek\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Knock Off\n- Swords Dance\n- Brave Bird\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Body Press\n- Psychic Fangs\n- Bullet Punch\n- Meteor Mash\n\nSlurpuff (F) @ Sitrus Berry\nAbility: Unburden\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Flamethrower\n- Play Rough\n- Sticky Web\n- Yawn\n",
+   "source": "random",
+   "seed": 5000034
+  },
+  {
+   "text": "Toxapex (M) @ Leftovers\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Toxic Spikes\n- Haze\n- Recover\n- Liquidation\n\nRaichu (F) @ Life Orb\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Alluring Voice\n- Thunderbolt\n- Surf\n\nChesnaught (F) @ Chesnaughtite\nAbility: Bulletproof\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Synthesis\n- Knock Off\n- Body Press\n- Wood Hammer\n\nDragonite (F) @ Dragoninite\nAbility: Multiscale\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hydro Pump\n- Draco Meteor\n- Roost\n- Hurricane\n\nFurfrou (M) @ Chesto Berry\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Rest\n- Crunch\n- Cotton Guard\n\nEmboar (M) @ Choice Scarf\nAbility: Reckless\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Flare Blitz\n- Knock Off\n- Wild Charge\n",
+   "source": "random",
+   "seed": 5000035
+  },
+  {
+   "text": "Staraptor (M) @ Choice Scarf\nAbility: Reckless\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Brave Bird\n- Double-Edge\n- Close Combat\n- U-turn\n\nCeruledge (F) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bitter Blade\n- Poltergeist\n- Swords Dance\n- Close Combat\n\nDecidueye (M) @ Leftovers\nAbility: Overgrow\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Roost\n- U-turn\n- Spirit Shackle\n- Leaf Storm\n\nBaxcalibur (M) @ Baxcalibrite\nAbility: Thermal Exchange\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Icicle Crash\n- Earthquake\n- Glaive Rush\n- Dragon Dance\n\nChesnaught (M) @ Chesnaughtite\nAbility: Bulletproof\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Synthesis\n- Body Press\n- Spikes\n- Wood Hammer\n\nAzumarill (M) @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Liquidation\n- Aqua Jet\n- Belly Drum\n",
+   "source": "random",
+   "seed": 5000036
+  },
+  {
+   "text": "Aerodactyl (F) @ Leftovers\nAbility: Unnerve\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Roost\n- Taunt\n- Stealth Rock\n- Stone Edge\n\nMabosstiff (M) @ Choice Scarf\nAbility: Stakeout\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Psychic Fangs\n- Wild Charge\n- Crunch\n- Play Rough\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Tidy Up\n- Population Bomb\n- Encore\n\nInteleon (M) @ Scope Lens\nAbility: Sniper\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Energy\n- Hydro Pump\n- Snipe Shot\n- Ice Beam\n\nSkeledirge (M) @ Rocky Helmet\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Torch Song\n- Slack Off\n- Hex\n- Will-O-Wisp\n\nAltaria (F) @ Altarianite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Body Slam\n- Earthquake\n- Dragon Dance\n- Roost\n",
+   "source": "random",
+   "seed": 5000037
+  },
+  {
+   "text": "Gogoat (M) @ Leftovers\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rock Slide\n- Bulk Up\n- Horn Leech\n- Milk Drink\n\nToxicroak (F) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Gunk Shot\n- Swords Dance\n- Close Combat\n\nFalinks @ Falinksite\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- No Retreat\n- Close Combat\n- Knock Off\n\nToxtricity (M) @ Choice Scarf\nAbility: Punk Rock\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Volt Switch\n- Overdrive\n- Sludge Wave\n- Boomburst\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Tidy Up\n- Population Bomb\n- Encore\n\nEmolga (M)\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Acrobatics\n- Roost\n- Discharge\n- Encore\n",
+   "source": "random",
+   "seed": 5000038
+  },
+  {
+   "text": "Scolipede (F) @ Life Orb\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Swords Dance\n- Gunk Shot\n- Megahorn\n- Earthquake\n\nFlapple (F) @ Wide Lens\nAbility: Hustle\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Grav Apple\n- Sucker Punch\n- Dragon Dance\n\nPidgeot (M) @ Leftovers\nAbility: Big Pecks\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Brave Bird\n- Heat Wave\n- U-turn\n- Roost\n\nPyroar (F) @ Pyroarite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Sunny Day\n- Solar Beam\n- Hyper Voice\n- Fire Blast\n\nSkarmory (M) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Body Press\n- Brave Bird\n- Spikes\n\nLycanroc-Midnight (M) @ Choice Scarf\nAbility: No Guard\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Play Rough\n- Stone Edge\n- Knock Off\n",
+   "source": "random",
+   "seed": 5000039
+  },
+  {
+   "text": "Aggron (F) @ Aggronite\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Body Press\n- Heavy Slam\n- Stealth Rock\n- Roar\n\nSalamence (F) @ Lum Berry\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Dragon Dance\n- Outrage\n- Dual Wingbeat\n\nTalonflame (F) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Defog\n- Overheat\n- Brave Bird\n- Roost\n\nRaichu (F) @ Raichunite X\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Knock Off\n- Volt Tackle\n- Surf\n- Volt Switch\n\nAnnihilape (M) @ Chesto Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rest\n- Bulk Up\n- Drain Punch\n- Rage Fist\n\nScizor (M) @ Scizorite\nAbility: Light Metal\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Bug Bite\n- Bullet Punch\n- Roost\n- Swords Dance\n",
+   "source": "random",
+   "seed": 5000040
+  },
+  {
+   "text": "Falinks @ Falinksite\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Rock Slide\n- Close Combat\n- No Retreat\n- Knock Off\n\nDrampa (M) @ Drampanite\nAbility: Berserk\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Roost\n- Calm Mind\n- Draco Meteor\n\nClefable (F) @ Life Orb\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Moonlight\n- Fire Blast\n- Moonblast\n- Knock Off\n\nHawlucha (M) @ Hawluchanite\nAbility: Limber\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Bulk Up\n- Brave Bird\n- Roost\n- Drain Punch\n\nPalafin (M) @ Leftovers\nAbility: Zero to Hero\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Wave Crash\n- Jet Punch\n- Bulk Up\n- Drain Punch\n\nStarmie @ Starminite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Liquidation\n- Zen Headbutt\n- Bulk Up\n- Recover\n",
+   "source": "random",
+   "seed": 5000041
+  },
+  {
+   "text": "Heracross (M) @ Choice Scarf\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Megahorn\n- Knock Off\n- Close Combat\n- Stone Edge\n\nSceptile (M) @ Sceptilite\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Leaf Storm\n- Shed Tail\n- Dragon Pulse\n- Earth Power\n\nVenusaur (M) @ Venusaurite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Giga Drain\n- Toxic\n- Synthesis\n- Sludge Bomb\n\nVictreebel (F) @ Victreebelite\nAbility: Chlorophyll\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Toxic\n- Giga Drain\n- Strength Sap\n- Sludge Bomb\n\nGogoat (F) @ Leftovers\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Rock Slide\n- Bulk Up\n- Horn Leech\n- Milk Drink\n\nBlastoise (M) @ White Herb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Shell Smash\n- Ice Beam\n- Hydro Pump\n- Earthquake\n",
+   "source": "random",
+   "seed": 5000042
+  },
+  {
+   "text": "Dragapult (M) @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Hex\n- Will-O-Wisp\n- Dragon Darts\n- U-turn\n\nBlastoise (M) @ White Herb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Shell Smash\n- Ice Beam\n- Hydro Pump\n- Earthquake\n\nFroslass (F) @ Wide Lens\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Destiny Bond\n- Spikes\n- Poltergeist\n- Triple Axel\n\nFlapple (F) @ Lum Berry\nAbility: Hustle\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Sucker Punch\n- Outrage\n- Grav Apple\n\nCorviknight (M) @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Roost\n- Defog\n- Body Press\n- Brave Bird\n\nSnorlax (M) @ Chesto Berry\nAbility: Thick Fat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Curse\n- Rest\n- Body Slam\n- Crunch\n",
+   "source": "random",
+   "seed": 5000043
+  },
+  {
+   "text": "Kleavor (M) @ Choice Scarf\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- U-turn\n- X-Scissor\n- Stone Axe\n- Close Combat\n\nHydreigon (F) @ Life Orb\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dark Pulse\n- Draco Meteor\n- Flash Cannon\n- Roost\n\nPikachu (M) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Surf\n- Knock Off\n- Play Rough\n- Volt Tackle\n\nFarfetch\u2019d (M) @ Leek\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Brave Bird\n- Swords Dance\n- Slash\n- Close Combat\n\nSwampert (M) @ Swampertite\nAbility: Damp\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Ice Punch\n- Earthquake\n- Wave Crash\n- Rain Dance\n\nMilotic (M) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Ice Beam\n- Dragon Tail\n- Scald\n- Recover\n",
+   "source": "random",
+   "seed": 5000044
+  },
+  {
+   "text": "Sirfetch\u2019d (F) @ Leek\nAbility: Scrappy\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Knock Off\n- Brave Bird\n- Swords Dance\n\nGallade (M) @ Galladite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Zen Headbutt\n- Knock Off\n- Close Combat\n\nMeowscarada (M) @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Toxic Spikes\n- Flower Trick\n- Knock Off\n- Triple Axel\n\nEmolga (F)\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Defog\n- Roost\n- Discharge\n- Acrobatics\n\nAvalugg (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Body Press\n- Recover\n- Avalanche\n- Rapid Spin\n\nFeraligatr (M) @ Feraligite\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Aqua Jet\n- Double-Edge\n- Dragon Dance\n- Liquidation\n",
+   "source": "random",
+   "seed": 5000045
+  },
+  {
+   "text": "Thievul (M) @ Life Orb\nAbility: Stakeout\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dark Pulse\n- Psychic\n- Nasty Plot\n- Burning Jealousy\n\nTyphlosion (M) @ Choice Scarf\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Scorching Sands\n- Eruption\n- Focus Blast\n\nPolitoed (M) @ Chesto Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Surf\n- Rest\n- Ice Beam\n- Encore\n\nGourgeist-Super (M) @ Leftovers\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Will-O-Wisp\n- Power Whip\n- Poltergeist\n- Pain Split\n\nMedicham (M) @ Medichamite\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Zen Headbutt\n- Bullet Punch\n- Fake Out\n- Close Combat\n\nMalamar (F) @ Malamarite\nAbility: Contrary\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Sleep Talk\n- Knock Off\n- Rest\n- Superpower\n",
+   "source": "random",
+   "seed": 5000046
+  },
+  {
+   "text": "Palafin (F) @ Leftovers\nAbility: Zero to Hero\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Drain Punch\n- Jet Punch\n- Ice Punch\n- Bulk Up\n\nAegislash (M) @ Life Orb\nAbility: Stance Change\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Poltergeist\n- Shadow Sneak\n- Close Combat\n\nSkeledirge (M) @ Rocky Helmet\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Torch Song\n- Slack Off\n- Hex\n- Will-O-Wisp\n\nIndeedee (M) @ Choice Scarf\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Mystical Fire\n- Healing Wish\n- Hyper Voice\n\nPyroar (F) @ Pyroarite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Hyper Voice\n- Taunt\n- Will-O-Wisp\n\nRoserade (M) @ Focus Sash\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Spikes\n- Giga Drain\n- Sludge Bomb\n- Toxic Spikes\n",
+   "source": "random",
+   "seed": 5000047
+  },
+  {
+   "text": "Houndoom (M) @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Dark Pulse\n- Nasty Plot\n- Sludge Bomb\n\nBarbaracle (F) @ Barbaracite\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Shell Smash\n- Liquidation\n- Close Combat\n\nArboliva (F) @ Leftovers\nAbility: Seed Sower\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Strength Sap\n- Earth Power\n- Hyper Voice\n- Energy Ball\n\nPidgeot (M) @ Pidgeotite\nAbility: Big Pecks\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- U-turn\n- Heat Wave\n- Roost\n- Hurricane\n\nBaxcalibur (F) @ Baxcalibrite\nAbility: Thermal Exchange\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Icicle Crash\n- Earthquake\n- Glaive Rush\n- Dragon Dance\n\nScizor (F) @ Scizorite\nAbility: Light Metal\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Swords Dance\n- Bullet Punch\n- Roost\n- Close Combat\n",
+   "source": "random",
+   "seed": 5000048
+  },
+  {
+   "text": "Passimian (F) @ Leftovers\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Bulk Up\n- Drain Punch\n- Knock Off\n- Gunk Shot\n\nLopunny (M) @ Lopunnite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Mach Punch\n- Close Combat\n- Mega Kick\n- Swords Dance\n\nToxapex (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Haze\n- Liquidation\n- Toxic\n\nManectric (F) @ Manectite\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunderbolt\n- Volt Switch\n- Overheat\n- Thunder Wave\n\nDiggersby (F) @ Life Orb\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Agility\n- Earthquake\n- Body Slam\n\nGlimmora (F) @ Glimmoranite\nAbility: Toxic Debris\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Earth Power\n- Sludge Wave\n- Power Gem\n- Spikes\n",
+   "source": "random",
+   "seed": 5000049
+  }
+ ]
+}

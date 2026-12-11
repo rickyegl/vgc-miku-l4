@@ -4,7 +4,10 @@ Usage: python patch_pikapro.py <pikapro-engine checkout> <vgc-tokens crate dir>
 
 Copies the crate into crates/vgc-tokens, makes it a workspace member that
 uses the workspace's own pikapro crates, adds it to pikapro-py, and adds
-the observation names "tokens" to pikapro-py's observation_arg. Idempotent.
+the observation names "tokens" to pikapro-py's observation_arg. Also adds
+the search helpers in patches/: `Battle::determinize` in the core crate and
+`Battle.determinize` / `Battle.encode_tokens` in the Python bindings.
+Idempotent.
 """
 import re
 import shutil
@@ -61,4 +64,21 @@ pp = root / "crates" / "pikapro-py" / "pyproject.toml"
 text = pp.read_text()
 text = text.replace('features = ["python", "pyo3/abi3-py310"]', 'features = ["python", "pyo3/abi3-py310"]', 1)
 pp.write_text(text)
+patches = Path(__file__).resolve().parent / "patches"
+MARK = "vgc-miku-l4 patch"
+
+core = root / "crates" / "pikapro" / "src" / "battle.rs"
+text = core.read_text()
+if MARK not in text:
+    text = text.rstrip("\n") + "\n" + (patches / "determinize.rs").read_text()
+core.write_text(text)
+
+pyb = root / "crates" / "pikapro-py" / "src" / "python.rs"
+text = pyb.read_text()
+anchor = "    fn __copy__(&self) -> PyBattle {\n"
+if MARK not in text:
+    if text.count(anchor) != 1:
+        sys.exit("PyBattle.__copy__ not found: the pikapro pin changed")
+    text = text.replace(anchor, (patches / "py_battle_methods.rs").read_text() + "\n" + anchor, 1)
+pyb.write_text(text)
 print("patched", root)

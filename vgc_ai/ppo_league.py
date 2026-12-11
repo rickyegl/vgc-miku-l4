@@ -93,9 +93,9 @@ def load_team_pool(fmt: str, path: str | None):
     if p.is_file() and p.suffix == ".json":
         teams = json.loads(p.read_text())
         texts = [t["text"] if isinstance(t, dict) else t for t in (teams["teams"] if isinstance(teams, dict) else teams)]
-        pool = rl.teams.from_export_texts(fmt, texts)
+        pool = rl.teams.from_export_texts(texts, fmt)
     else:
-        pool = rl.teams.from_dir(fmt, p)
+        pool = rl.teams.from_dir(p, fmt)
     if len(pool) == 0:
         raise ValueError(f"no valid teams in {path}: {pool.rejected[:3]}")
     return pool
