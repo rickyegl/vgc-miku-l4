@@ -75,6 +75,8 @@ python scripts/bench_env.py --threads 1 4
 
 ## Plan deviations (verified against the real sources, 2026-12-11)
 
+- **PPO epochs 2, not 3.** On the L4 the update is GPU-bound (57 s at 3 epochs, 40 s at 2) and a rollout costs ~9 s, so 2 epochs buy about 35% more fresh self-play data for the same GPU time.
+- **KL magnet starts at the first anchor refresh.** Before update `anchor_every` the anchor is the starting network (random weights on a scratch run), so the magnet is off until then (`Trainer.kl_coef`).
 * **Engine base: pikapro, not a fork of openVGCengine.** The plan says to
   adopt Nolelle/pokemon-vgc-ai's Rust crate if it passes parity and speed.
   That crate is **pikapro** (`spedr/pikapro-engine`, MIT, on PyPI and

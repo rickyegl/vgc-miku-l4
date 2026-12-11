@@ -50,6 +50,17 @@ TMP="$(mktemp -d)"
 
 log() { echo "[orchestrator $(date +%H:%M:%S)] $*"; }
 
+# Upload with retries (single uploads time out now and then).
+vm_upload() {
+  local i
+  for i in 1 2 3 4; do
+    colab $AUTH_FLAG upload -s "$SESSION" "$1" "$2" && return 0
+    log "upload of $(basename "$1") failed (try $i); retrying"
+    sleep $((5 * i))
+  done
+  return 1
+}
+
 # Run a short script on the VM; the exec stream sometimes drops ("Connection was lost"), so retry.
 vm_exec() {
   local f="$1" i
@@ -61,10 +72,32 @@ vm_exec() {
   return 1
 }
 
+# Durable copy outside this machine's disk (the container can be rebuilt):
+# the last two checkpoints and the metrics. Never in the git repo.
+BACKUP="${VGC_BACKUP_DIR:-/mnt/project-files/vgc-miku-l4/runs}/$(basename "$RUN")"
+
+backup() {
+  [ -d "$(dirname "$BACKUP")" ] || mkdir -p "$(dirname "$BACKUP")" 2>/dev/null || return 0
+  mkdir -p "$BACKUP" || return 0
+  if [ -f "$RUN/latest.pt" ] && ! cmp -s "$RUN/latest.pt" "$BACKUP/latest.pt"; then
+    [ -f "$BACKUP/latest.pt" ] && mv -f "$BACKUP/latest.pt" "$BACKUP/previous.pt"
+    cp "$RUN/latest.pt" "$BACKUP/latest.pt.tmp" && mv -f "$BACKUP/latest.pt.tmp" "$BACKUP/latest.pt"
+  fi
+  [ -f "$RUN/metrics.jsonl" ] && cp "$RUN/metrics.jsonl" "$BACKUP/metrics.jsonl"
+  return 0
+}
+
 pull() {
-  colab $AUTH_FLAG download -s "$SESSION" /content/work/ckpt/latest.pt "$RUN/latest.pt.part" \
-    && mv "$RUN/latest.pt.part" "$RUN/latest.pt" || true
-  colab $AUTH_FLAG download -s "$SESSION" /content/work/metrics.jsonl "$RUN/metrics.jsonl" || true
+  # Keep the old checkpoint unless the new one downloads whole and loads.
+  if colab $AUTH_FLAG download -s "$SESSION" /content/work/ckpt/latest.pt "$RUN/latest.pt.part" \
+     && python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).testzip()" "$RUN/latest.pt.part" 2>/dev/null; then
+    mv "$RUN/latest.pt.part" "$RUN/latest.pt"
+  else
+    rm -f "$RUN/latest.pt.part"
+  fi
+  colab $AUTH_FLAG download -s "$SESSION" /content/work/metrics.jsonl "$RUN/metrics.jsonl.part" \
+    && mv "$RUN/metrics.jsonl.part" "$RUN/metrics.jsonl" || rm -f "$RUN/metrics.jsonl.part"
+  backup
 }
 
 cleanup() {
@@ -80,6 +113,13 @@ cleanup() {
   rm -rf "$TMP"
 }
 
+# 0. A rebuilt machine resumes from the durable copy.
+if [ ! -f "$RUN/latest.pt" ] && [ -f "$BACKUP/latest.pt" ]; then
+  log "restoring $RUN from $BACKUP"
+  cp "$BACKUP/latest.pt" "$RUN/latest.pt"
+  [ -f "$BACKUP/metrics.jsonl" ] && [ ! -f "$RUN/metrics.jsonl" ] && cp "$BACKUP/metrics.jsonl" "$RUN/metrics.jsonl"
+fi
+
 # 1. Compute units before allocating.
 colab $AUTH_FLAG usage
 
@@ -90,35 +130,65 @@ colab $AUTH_FLAG new -s "$SESSION" --gpu L4
 
 # 2. Code (tracked files only, so nothing ignored or secret goes up) and checkpoint.
 git ls-files -z | tar --null -T - -czf "$TMP/vgc_src.tar.gz"
-colab $AUTH_FLAG upload -s "$SESSION" "$TMP/vgc_src.tar.gz" /content/vgc_src.tar.gz
+vm_upload "$TMP/vgc_src.tar.gz" /content/vgc_src.tar.gz
 if [ -f "$RUN/latest.pt" ]; then
   # Large single uploads time out, so send the checkpoint in 32 MB parts
   # (each retried), then join them on the VM and check the checksum.
   rm -rf "$TMP/ckpt_parts"; mkdir -p "$TMP/ckpt_parts"
   split -b 32M -d -a 3 "$RUN/latest.pt" "$TMP/ckpt_parts/part."
   for f in "$TMP"/ckpt_parts/part.*; do
-    for i in 1 2 3 4; do
-      colab $AUTH_FLAG upload -s "$SESSION" "$f" "/content/ckpt_$(basename "$f")" && break
-      [ "$i" = 4 ] && { log "upload of $(basename "$f") failed"; exit 1; }
-      sleep $((5 * i))
-    done
+    vm_upload "$f" "/content/ckpt_$(basename "$f")" || { log "upload of $(basename "$f") failed"; exit 1; }
   done
   SUM="$(sha256sum "$RUN/latest.pt" | cut -d' ' -f1)"
   printf '%s\n' \
-    'import glob, hashlib, shutil' \
+    'import glob, hashlib, os, sys' \
+    "want = \"$SUM\"" \
+    'if os.path.exists("/content/latest.pt") and hashlib.sha256(open("/content/latest.pt", "rb").read()).hexdigest() == want:' \
+    '    print("[join] checkpoint ok (already joined)", flush=True); sys.exit(0)' \
     'parts = sorted(glob.glob("/content/ckpt_part.*"))' \
     'with open("/content/latest.pt", "wb") as out:' \
     '    for p in parts:' \
     '        out.write(open(p, "rb").read())' \
     'got = hashlib.sha256(open("/content/latest.pt", "rb").read()).hexdigest()' \
-    "assert got == \"$SUM\", 'checkpoint checksum mismatch ' + got" \
+    "assert got == want, 'checkpoint checksum mismatch ' + got" \
     '[__import__("os").remove(p) for p in parts]' \
     'print("[join] checkpoint ok,", len(parts), "parts", flush=True)' > "$TMP/join.py"
-  colab $AUTH_FLAG exec -s "$SESSION" --timeout 300 -f "$TMP/join.py"
+  vm_exec "$TMP/join.py"
 fi
 
 # 3. Rust, maturin, engine wheel, env benchmark.
-colab $AUTH_FLAG exec -s "$SESSION" --timeout 1800 -f scripts/colab_bootstrap.py
+# Run detached and poll, so a dropped exec stream can't cut the build short.
+vm_upload scripts/colab_bootstrap.py /content/colab_bootstrap.py
+cat > "$TMP/bstart.py" <<'EOF'
+import os, subprocess, sys
+os.makedirs("/content/work", exist_ok=True)
+if os.path.exists("/content/bootstrap.pid"):
+    pid = int(open("/content/bootstrap.pid").read())
+    if os.path.exists(f"/proc/{pid}") and open(f"/proc/{pid}/stat").read().split()[2] != "Z":
+        print("[bootstrap] already running, pid", pid, flush=True)
+        sys.exit(0)
+p = subprocess.Popen([sys.executable, "/content/colab_bootstrap.py"], stdout=open("/content/bootstrap.log", "ab"),
+                     stderr=subprocess.STDOUT, start_new_session=True, cwd="/content")
+open("/content/bootstrap.pid", "w").write(str(p.pid))
+print("[bootstrap] started, pid", p.pid, flush=True)
+EOF
+cat > "$TMP/bpoll.py" <<'EOF'
+import json, os, subprocess
+pid = int(open("/content/bootstrap.pid").read())
+alive = os.path.exists(f"/proc/{pid}") and open(f"/proc/{pid}/stat").read().split()[2] != "Z"
+done = os.path.exists("/content/work/bootstrap_done.json")
+print("BOOT", json.dumps({"alive": alive, "done": done}), flush=True)
+print(subprocess.run(["tail", "-n", "2", "/content/bootstrap.log"], capture_output=True, text=True).stdout, flush=True)
+EOF
+vm_exec "$TMP/bstart.py"
+BOOT_DEADLINE=$(( $(date +%s) + 2400 ))
+while :; do
+  sleep 30
+  OUT="$(timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/bpoll.py" 2>&1 || true)"
+  if echo "$OUT" | grep -q '"done": true'; then echo "$OUT" | tail -n 2; break; fi
+  if echo "$OUT" | grep -q '"alive": false'; then echo "$OUT"; log "bootstrap failed"; exit 1; fi
+  if [ "$(date +%s)" -gt "$BOOT_DEADLINE" ]; then log "bootstrap took too long"; exit 1; fi
+done
 else
   log "attaching to $SESSION"
   echo 'print(open("/content/work/bootstrap_done.json").read())' > "$TMP/attach.py"
@@ -127,7 +197,7 @@ fi
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
 ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams /content/vgc/data/teams/regmc_train_pool.json "${EXTRA[@]}")
-if [ "$SMOKE" = 1 ]; then ARGS+=(--eval-every 20 --eval-battles 256); fi
+if [ "$SMOKE" = 1 ]; then ARGS+=(--eval-every 20 --eval-battles 256); else ARGS+=(--eval-every 25 --eval-battles 256); fi
 if [ "$BENCH_UPDATE" = 1 ]; then ARGS+=(--overrides /content/work/update_best.json); fi
 python3 - "$TMP/launch.py" "$BENCH_UPDATE" "$PRESET" "${ARGS[@]}" <<'EOF'
 import json, shlex, sys

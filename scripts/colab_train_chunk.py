@@ -34,7 +34,8 @@ from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin  # noqa: E402
 
 PRESETS = {
     # The plan's L4 configuration.
-    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=3, bf16=True, compile=True,
+    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=2, bf16=True, compile=True,
+               # epochs 2, not the plan's 3: same GPU time per hour buys ~35% more fresh self-play data
                compile_update=True,  # fastest on the L4 (runs/l4_smoke_results/update_bench_l4_round2.json)
                threads=10),  # leave 2 of the 12 vCPUs for the notebook kernel so polls answer
     # A CPU smoke test: tiny model, a few hundred battles.
@@ -48,7 +49,7 @@ def parse():
     ap.add_argument("--run", required=True, help="run directory (checkpoints, metrics)")
     ap.add_argument("--preset", choices=sorted(PRESETS), default="l4")
     ap.add_argument("--minutes", type=float, default=60.0)
-    ap.add_argument("--ckpt-minutes", type=float, default=15.0)
+    ap.add_argument("--ckpt-minutes", type=float, default=10.0)
     ap.add_argument("--eval-every", type=int, default=50, help="updates between heuristic evaluations (0 = off)")
     ap.add_argument("--eval-battles", type=int, default=512)
     ap.add_argument("--init-mode", choices=("scratch", "bc"), default="scratch")
@@ -108,11 +109,15 @@ def main():
             if args.eval_every and tr.updates % args.eval_every == 0:
                 ev = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets", bf16=cfg.bf16)
                 row["eval"] = ev
+                # Greedy play is a cleaner early signal than sampling from a high-entropy policy.
+                row["eval_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets",
+                                                      greedy=True, bf16=cfg.bf16)
             mf.write(json.dumps(row) + "\n")
             mf.flush()
             print(f"upd {row['updates']} steps {row['env_steps']:,} sps {row.get('env_steps_per_s', 0):,.0f} "
                   f"pi {row.get('loss_pi', 0):.4f} v {row.get('loss_v', 0):.4f} ent {row.get('entropy', 0):.3f} "
-                  f"ep_len {row.get('ep_len', 0):.1f} eval {row.get('eval', {}).get('win_rate', '-')}", flush=True)
+                  f"ep_len {row.get('ep_len', 0):.1f} eval {row.get('eval', {}).get('win_rate', '-')} "
+                  f"greedy {row.get('eval_greedy', {}).get('win_rate', '-')}", flush=True)
             if time.time() - last_ckpt >= args.ckpt_minutes * 60:
                 tr.save(latest)
                 last_ckpt = time.time()

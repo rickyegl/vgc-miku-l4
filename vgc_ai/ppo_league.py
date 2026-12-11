@@ -423,7 +423,7 @@ class Trainer:
         tgt.scatter_add_(1, hi[:, None], w_hi[:, None])
         return tgt
 
-    def _micro_loss(self, net, anchor, tokens, crit, masks, mask1, act, old_logp, adv, ret, ent_coef, a_heads):
+    def _micro_loss(self, net, anchor, tokens, crit, masks, mask1, act, old_logp, adv, ret, ent_coef, a_heads, kl_coef):
         """PPO loss of one micro-batch and its stats (a (6,) tensor, no host sync)."""
         cfg = self.cfg
         with _autocast(self.device, cfg.bf16):
@@ -450,8 +450,7 @@ class Trainer:
             loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
         fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
         kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
-        if cfg.kl_alpha > 0:
-            loss = loss + cfg.kl_alpha * kl_a
+        loss = loss + kl_coef * kl_a
         stats = torch.stack([loss_pi, loss_v, entropy.mean(), (old_logp - logp).mean(), kl_a,
                              ((ratio - 1).abs() > cfg.clip).float().mean()]).detach()
         return loss, stats
@@ -485,6 +484,11 @@ class Trainer:
         flat["preview"] = pol.split_masks(flat["masks"])[0]
         return flat
 
+    def kl_coef(self) -> float:
+        """KL-magnet weight. Off until the anchor's first refresh: before it, the anchor is the
+        starting network (random weights on a scratch run), and pulling towards it undoes learning."""
+        return self.cfg.kl_alpha if self.updates >= self.cfg.anchor_every else 0.0
+
     def update(self, buf):
         cfg = self.cfg
         dev = self.device
@@ -494,6 +498,7 @@ class Trainer:
         if N == 0:
             return
         ent_coef = torch.tensor(self.ent_coef(), device=dev)
+        kl_coef = torch.tensor(self.kl_coef(), device=dev)
         keys = ("loss_pi", "loss_v", "entropy", "kl_old", "kl_anchor", "clipfrac")
         acc = torch.zeros(len(keys), device=dev)
         nb = 0
@@ -525,7 +530,7 @@ class Trainer:
                             a_heads = (flat["preview"][sel], anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
                         loss, st = step(self.net, self.anchor, flat["tokens"][sel], flat["crit"][sel], flat["masks"][sel],
                                         flat["mask1"][sel], flat["act"][sel], flat["logp"][sel],
-                                        (flat["adv"][sel] - adv_mu) / adv_sd, flat["ret"][sel], ent_coef, a_heads)
+                                        (flat["adv"][sel] - adv_mu) / adv_sd, flat["ret"][sel], ent_coef, a_heads, kl_coef)
                         (loss * w).backward()
                         acc += w * st
                     torch.nn.utils.clip_grad_norm_(self.net.parameters(), cfg.max_grad_norm)
@@ -549,7 +554,7 @@ class Trainer:
             val_all = buf["value"][buf["learn"]].float()
             var = ret_all.var()
             ev = float(1.0 - (ret_all - val_all).var() / var) if var > 1e-8 else float("nan")
-        stats.update(decisions=N, ent_coef=float(ent_coef), hp_coef=self.hp_coef(), explained_variance=ev)
+        stats.update(decisions=N, ent_coef=float(ent_coef), kl_coef=float(kl_coef), hp_coef=self.hp_coef(), explained_variance=ev)
         self.metrics.update(stats)
 
     def iterate(self):
