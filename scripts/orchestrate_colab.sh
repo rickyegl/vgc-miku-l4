@@ -126,7 +126,13 @@ colab $AUTH_FLAG usage
 trap cleanup EXIT
 if [ "$ATTACH" = 0 ]; then
 log "creating $SESSION (L4)"
-colab $AUTH_FLAG new -s "$SESSION" --gpu L4
+# L4 capacity comes and goes (HTTP 503): retry for up to an hour.
+for i in $(seq 1 20); do
+  colab $AUTH_FLAG new -s "$SESSION" --gpu L4 && break
+  [ "$i" = 20 ] && { log "no L4 available after 20 tries"; exit 1; }
+  log "no L4 yet (try $i); waiting 3 minutes"
+  sleep 180
+done
 
 # 2. Code (tracked files only, so nothing ignored or secret goes up) and checkpoint.
 git ls-files -z | tar --null -T - -czf "$TMP/vgc_src.tar.gz"
