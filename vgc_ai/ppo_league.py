@@ -500,9 +500,12 @@ class Trainer:
         if cfg.c51_coef > 0:
             tgt = self._c51_target(ret)
             loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
-        fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
-        kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
-        loss = loss + kl_coef * kl_a
+        if len(a_heads) == 0:
+            kl_a = torch.zeros_like(loss_pi)
+        else:
+            fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
+            kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
+            loss = loss + kl_coef * kl_a
         stats = torch.stack([loss_pi, loss_v, entropy.mean(), (old_logp - logp).mean(), kl_a,
                              ((ratio - 1).abs() > cfg.clip).float().mean()]).detach()
         return loss, stats
@@ -550,14 +553,15 @@ class Trainer:
         if N == 0:
             return
         ent_coef = torch.tensor(self.ent_coef(), device=dev)
-        kl_coef = torch.tensor(self.kl_coef(), device=dev)
+        kl_val = self.kl_coef()
+        kl_coef = torch.tensor(kl_val, device=dev)
         keys = ("loss_pi", "loss_v", "entropy", "kl_old", "kl_anchor", "clipfrac")
         acc = torch.zeros(len(keys), device=dev)
         nb = 0
         mb = min(cfg.minibatch, N)
         micro = cfg.micro_batch if 0 < cfg.micro_batch < mb else mb
         flat = self._flatten(buf, idx)
-        anchor_all = self._anchor_heads(flat, max(micro, cfg.anchor_chunk)) if cfg.anchor_once else None
+        anchor_all = self._anchor_heads(flat, max(micro, cfg.anchor_chunk)) if (cfg.anchor_once and kl_val > 0.0) else None
         step = self._micro_loss
         compiled_encode = None
         if cfg.compile_update:
@@ -577,9 +581,12 @@ class Trainer:
                     for c in range(0, mb, micro):
                         sel = sel_all[c : c + micro]
                         w = sel.shape[0] / mb
-                        a_heads = None
-                        if anchor_all is not None:
+                        if kl_val == 0.0:
+                            a_heads = ()
+                        elif anchor_all is not None:
                             a_heads = (flat["preview"][sel], anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
+                        else:
+                            a_heads = None
                         loss, st = step(self.net, self.anchor, flat["tokens"][sel], flat["crit"][sel], flat["masks"][sel],
                                         flat["mask1"][sel], flat["act"][sel], flat["logp"][sel],
                                         (flat["adv"][sel] - adv_mu) / adv_sd, flat["ret"][sel], ent_coef, a_heads, kl_coef)
@@ -672,8 +679,23 @@ class Trainer:
         torch.save(self.state_dict(), tmp)
         os.replace(tmp, path)
 
+    def _opt_state_for_new_params(self, opt_state, model_state):
+        """Re-index an AdamW state saved before parameters were added (e.g. `field_prefix`):
+        old parameters keep their moments, new ones start fresh."""
+        if opt_state.get("kind") == "muon_adamw" or len(opt_state.get("param_groups", [])) != 1:
+            return opt_state
+        names = [n for n, _ in self.net.named_parameters()]
+        old = [n for n in names if n in model_state or n.replace("_orig_mod.", "") in model_state]
+        if len(opt_state["param_groups"][0]["params"]) != len(old) or len(old) == len(names):
+            return opt_state
+        pos = {n: i for i, n in enumerate(names)}
+        remap = {o: pos[n] for o, n in zip(opt_state["param_groups"][0]["params"], old)}
+        group = dict(opt_state["param_groups"][0], params=list(range(len(names))))
+        return {"state": {remap[k]: v for k, v in opt_state["state"].items()}, "param_groups": [group]}
+
     def load(self, path: str | os.PathLike):
         d = torch.load(path, map_location=self.device, weights_only=False)
+        d["opt"] = self._opt_state_for_new_params(d["opt"], d["model"])
         self.net.load_state_dict(d["model"])
         self.anchor.load_state_dict(d["anchor"])
         if isinstance(self.opt, torch.optim.AdamW) and d["opt"].get("kind") == "muon_adamw":
@@ -709,6 +731,8 @@ def evaluate_builtin(net: VgcNet, opponent: str = "simple_heuristics", battles: 
     import pikapro.rl as rl
 
     device = torch.device(device or next(net.parameters()).device)
+    if isinstance(teams, (str, os.PathLike)) and teams != "sets" and Path(teams).exists():
+        teams = load_team_pool(fmt, str(teams))  # a team file or directory (e.g. the held-out Reg M-C teams)
     env = rl.VecEnv(fmt, n=n, seed=seed, observation="tokens", opponent=opponent, teams=teams, side_randomization=True, max_turns=100)
     out = env.reset(seed=seed)
     net.eval()

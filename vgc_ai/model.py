@@ -102,6 +102,8 @@ class VgcNet(nn.Module):
         self.abilities = nn.Embedding(cfg.abilities, d, padding_idx=0)
         self.moves = nn.Embedding(cfg.moves, d, padding_idx=0)
         self.floats = nn.Linear(tk.TOKEN - tk.ID_SLOTS, d)
+        # Field token stores float features (team size, fainted, mega/tera, first 4 side conditions) in slots 0..7.
+        self.field_prefix = nn.Linear(tk.ID_SLOTS, d)
         # 0 own, 1 foe (public), 2 foe (truth, critic only), 3 field
         self.kind = nn.Embedding(4, d)
         self.row = nn.Embedding(tk.TOKENS, d)
@@ -180,10 +182,19 @@ class VgcNet(nn.Module):
         self._tables_loaded = True
         return self
 
+    def load_state_dict(self, state_dict, strict: bool = True, assign: bool = False):
+        """Checkpoints from before `field_prefix` existed load with it at zero (their field token
+        then reads only the float features, as it should)."""
+        if "field_prefix.weight" not in state_dict and "floats.weight" in state_dict:
+            state_dict = dict(state_dict)
+            state_dict["field_prefix.weight"] = torch.zeros_like(self.field_prefix.weight)
+            state_dict["field_prefix.bias"] = torch.zeros_like(self.field_prefix.bias)
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
     # ------------------------------------------------------------------ trunk
-    def encode(self, tokens: torch.Tensor):
-        """tokens (B, 13, 128) -> hidden (B, 13, d), pooled (B, d)."""
-        ids = tokens[..., : tk.ID_SLOTS].round().long()
+    def _embed_tokens(self, tokens: torch.Tensor, row_ids: torch.Tensor):
+        field = tokens[..., tk.TOKEN_KIND] > 0.5
+        ids = torch.where(field.unsqueeze(-1), 0, tokens[..., : tk.ID_SLOTS].round().long())
         fl = tokens[..., tk.ID_SLOTS :]
         x = (
             self.species(ids[..., tk.SPECIES])
@@ -191,20 +202,27 @@ class VgcNet(nn.Module):
             + self.abilities(ids[..., tk.ABILITY])
             + self.moves(ids[..., tk.MOVES : tk.MOVES + 4]).sum(-2)
             + self.floats(fl)
+            + self.field_prefix(tokens[..., : tk.ID_SLOTS]) * field.unsqueeze(-1).to(fl.dtype)
         )
-        field = tokens[..., tk.TOKEN_KIND] > 0.5
         own = tokens[..., tk.OWN] > 0.5
         truth = tokens[..., tk.TRUTH] > 0.5
         kind = torch.where(field, 3, torch.where(own, 0, torch.where(truth, 2, 1)))
-        x = x + self.kind(kind) + self.row(self.rows_arange)
+        x = x + self.kind(kind) + self.row(row_ids)
         present = (tokens[..., tk.PRESENT] > 0.5) | field
+        return x, present
+
+    def _pool(self, h: torch.Tensor, present: torch.Tensor) -> torch.Tensor:
+        pm = present.unsqueeze(-1).to(h.dtype)
+        mean = (h * pm).sum(1) / pm.sum(1).clamp_min(1.0)
+        return self.pool(torch.cat([h[:, -1], mean], -1))
+
+    def encode(self, tokens: torch.Tensor):
+        """tokens (B, 13, 128) -> hidden (B, 13, d), pooled (B, d)."""
+        x, present = self._embed_tokens(tokens, self.rows_arange)
         for blk in self.blocks:
             x = blk(x, present)
         h = self.norm(x)
-        pm = present.unsqueeze(-1).to(h.dtype)
-        mean = (h * pm).sum(1) / pm.sum(1).clamp_min(1.0)
-        g = self.pool(torch.cat([h[:, -1], mean], -1))
-        return h, g
+        return h, self._pool(h, present)
 
     # ------------------------------------------------------------- values
     def value(self, critic_tokens: torch.Tensor):
