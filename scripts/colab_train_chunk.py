@@ -35,6 +35,7 @@ from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin  # noqa: E402
 PRESETS = {
     # The plan's L4 configuration.
     "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=3, bf16=True, compile=True,
+               compile_update=True,  # fastest on the L4 (runs/l4_smoke_results/update_bench_l4_round2.json)
                threads=10),  # leave 2 of the 12 vCPUs for the notebook kernel so polls answer
     # A CPU smoke test: tiny model, a few hundred battles.
     "smoke": dict(n_envs=256, n_buffers=2, horizon=16, minibatch=1024, epochs=2, bf16=False,
