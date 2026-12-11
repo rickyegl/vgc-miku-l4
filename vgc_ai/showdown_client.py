@@ -188,7 +188,9 @@ def load_net(path: str | Path, device: str = "cpu"):
     ck = torch.load(path, map_location=device, weights_only=False)
     model_kw = {}
     if isinstance(ck, dict):
-        model_kw = (ck.get("cfg") or {}).get("model") or ck.get("model_cfg") or {}
+        model_kw = dict((ck.get("cfg") or {}).get("model") or ck.get("model_cfg") or {})
+        if (ck.get("cfg") or {}).get("fast_critic"):
+            model_kw["fast_critic"] = True
     net = VgcNet(ModelConfig.from_engine(**model_kw)).to(device)
     state = ck["model"] if isinstance(ck, dict) and "model" in ck else ck
     net.load_state_dict({k.replace("_orig_mod.", ""): v for k, v in state.items()})

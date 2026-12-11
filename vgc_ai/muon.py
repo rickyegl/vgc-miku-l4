@@ -100,7 +100,7 @@ class MuonWithAdamW:
             buf.lerp_(g, 1.0 - self.momentum)
             update = g.lerp(buf, self.momentum) if self.nesterov else buf
             orth = zeropower_via_newtonschulz5(update, steps=self.ns_steps)
-            scale = 0.2 * math.sqrt(max(p.shape[0], p.shape[1]))
+            scale = 0.2 * math.sqrt(max(p.shape[-2], p.shape[-1]))
             if self.weight_decay > 0.0:
                 p.mul_(1.0 - self.lr * self.weight_decay)
             p.add_(orth.to(p.dtype), alpha=-self.lr * scale)
