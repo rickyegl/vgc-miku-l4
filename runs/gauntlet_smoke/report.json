@@ -1,0 +1,82 @@
+{
+  "checkpoint": "/tmp/smoke/ckpt/latest.pt",
+  "teams": "/home/user/vgc-miku-l4/benchmarks/team_pools/regmc_eval_50.json",
+  "pairs": 15,
+  "seconds": 389.38661789894104,
+  "results": [
+    {
+      "agent": "raw",
+      "opponent": "simple_heuristics",
+      "games": 30,
+      "win_rate": 0.03333333333333333,
+      "ci95": [
+        0.0059084379948573795,
+        0.16670751396958874
+      ],
+      "mean_turns": 4.766666666666667,
+      "end_reasons": {
+        "AllFainted": 30
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "raw",
+      "opponent": "random",
+      "games": 30,
+      "win_rate": 0.4666666666666667,
+      "ci95": [
+        0.30232127224128236,
+        0.6385798671847496
+      ],
+      "mean_turns": 9.4,
+      "end_reasons": {
+        "AllFainted": 30
+      }
+    },
+    {
+      "agent": "search",
+      "opponent": "simple_heuristics",
+      "games": 30,
+      "win_rate": 0.23333333333333334,
+      "ci95": [
+        0.11792239210501232,
+        0.40928672330324267
+      ],
+      "mean_turns": 4.833333333333333,
+      "end_reasons": {
+        "AllFainted": 30
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "search",
+      "opponent": "random",
+      "games": 30,
+      "win_rate": 0.7666666666666667,
+      "ci95": [
+        0.5907132766967574,
+        0.8820776078949878
+      ],
+      "mean_turns": 9.566666666666666,
+      "end_reasons": {
+        "AllFainted": 30
+      }
+    },
+    {
+      "agent": "search",
+      "opponent": "raw",
+      "games": 30,
+      "win_rate": 0.6333333333333333,
+      "ci95": [
+        0.45513246433604937,
+        0.7812629779598231
+      ],
+      "mean_turns": 10.133333333333333,
+      "end_reasons": {
+        "AllFainted": 30
+      }
+    }
+  ]
+}

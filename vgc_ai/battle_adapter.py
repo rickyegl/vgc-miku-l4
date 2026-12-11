@@ -83,18 +83,15 @@ def factored_row(d: Decision) -> np.ndarray:
 
 
 @torch.no_grad()
-def joint_candidates(net, battle, side: int, top: int = 8, device="cpu", tokens=None):
-    """The policy's `top` most likely legal joint actions, as (choice indices, probs, d).
+def policy_pairs(net, d: Decision, tokens, top: int = 8, device="cpu"):
+    """The policy's `top` most likely legal row-space actions for a decision.
 
-    Enumerates slot 0 x slot 1 with the autoregressive head (slot-1 logits
-    for each candidate slot-0 action), so probabilities are exact.
+    Returns ([(a0, a1)], probs): at team preview a0 is the order index and
+    a1 is -1. Enumerates slot 0 x slot 1 with the autoregressive head
+    (slot-1 logits for each candidate slot-0 action), so probabilities are
+    exact.
     """
-    d = decision(battle, side)
-    if d.kind == "wait":
-        return [], np.zeros(0), d
-    if tokens is None:
-        tokens = battle.encode_tokens(side)
-    t = torch.as_tensor(tokens, device=device).view(1, tk.TOKENS, tk.TOKEN)
+    t = torch.as_tensor(np.asarray(tokens, dtype=np.float32), device=device).view(1, tk.TOKENS, tk.TOKEN)
     masks = torch.as_tensor(factored_row(d), device=device)[None]
     preview, mask0, pmask = pol.split_masks(masks)
     h, g, l0, av0, lp = net(t, mask0, pmask)
@@ -102,7 +99,7 @@ def joint_candidates(net, battle, side: int, top: int = 8, device="cpu", tokens=
         p = torch.softmax(lp[0].float(), -1)
         k = min(top, int(d.pmask.sum()))
         pr, idx = p.topk(k)
-        return [choice_index(battle, d, int(i), 0) for i in idx], (pr / pr.sum()).cpu().numpy(), d
+        return [(int(i), -1) for i in idx], (pr / pr.sum()).cpu().numpy()
     p0 = torch.softmax(l0[0].float(), -1)
     cand0 = torch.nonzero(p0 > 0).squeeze(-1)
     cand0 = cand0[p0[cand0].argsort(descending=True)][: max(top, 4)]
@@ -110,12 +107,22 @@ def joint_candidates(net, battle, side: int, top: int = 8, device="cpu", tokens=
     mask1 = torch.as_tensor(d.joint, device=device)[cand0]
     l1 = net.slot1_logits(h.expand(n, -1, -1), g.expand(n, -1), t.expand(n, -1, -1), cand0, av0.expand(n, -1, -1), pol.fix_mask1(mask1))
     p1 = torch.softmax(l1.float(), -1) * mask1  # an illegal pair gets 0
-    joint_p = p0[cand0, None] * p1
-    flat = joint_p.flatten()
+    flat = (p0[cand0, None] * p1).flatten()
     k = min(top, int((flat > 0).sum()))
     pr, idx = flat.topk(k)
-    out = [choice_index(battle, d, int(cand0[i // SLOT]), int(i % SLOT)) for i in idx]
-    return out, (pr / pr.sum()).cpu().numpy(), d
+    return [(int(cand0[i // SLOT]), int(i % SLOT)) for i in idx], (pr / pr.sum()).cpu().numpy()
+
+
+@torch.no_grad()
+def joint_candidates(net, battle, side: int, top: int = 8, device="cpu", tokens=None):
+    """The policy's `top` most likely legal joint actions, as (choice indices, probs, d)."""
+    d = decision(battle, side)
+    if d.kind == "wait":
+        return [], np.zeros(0), d
+    if tokens is None:
+        tokens = battle.encode_tokens(side)
+    pairs, probs = policy_pairs(net, d, tokens, top, device)
+    return [choice_index(battle, d, a0, max(a1, 0)) for a0, a1 in pairs], probs, d
 
 
 @torch.no_grad()

@@ -1,0 +1,223 @@
+"""Play the raw policy over the Pokemon Showdown protocol (a LOCAL server).
+
+For the Phase 5 gauntlet against open-source bots that speak Showdown
+(Nolelle, openVGCengine, vgc-bench, vgc.bot): start a local server with
+`node pokemon-showdown start --no-security`, start the opponent bot
+against it, then
+
+    python -m vgc_ai.showdown_client --checkpoint runs/l4/latest.pt \\
+        --username miku-l4-local --challenge OpponentBot --games 100
+
+Only `ws://localhost` / `ws://127.0.0.1` servers are accepted: playing on
+the public ladder (`sim.smogon.com`) is a separate, explicitly approved
+step (README, Phase 5.4) and needs an account; this client never logs in
+with a password.
+
+The battle state comes from `pikapro.rl.ChannelSession` reading the
+room's text; its token observation is identical to the training
+environment's (`tests/test_showdown_client.py`). Search needs the full
+engine state, which a Showdown room does not give, so this client plays
+the raw policy (README, deviations).
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from urllib.parse import urlparse
+
+import numpy as np
+import pikapro.rl as rl
+import torch
+
+from . import battle_adapter as ba
+from .tokenizer import FORMAT
+
+SLOT = ba.SLOT
+JOINT = SLOT * SLOT
+LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
+
+
+def session_decision(sess) -> ba.Decision:
+    m = np.asarray(sess.mask, dtype=bool)
+    if "preview" in str(sess.request_kind).lower():
+        return ba.Decision("preview", pmask=m[JOINT:])
+    joint = m[:JOINT].reshape(SLOT, SLOT)
+    return ba.Decision("move", mask0=joint.any(1), joint=joint)
+
+
+class PolicyPlayer:
+    """Chooses `/choose` texts for a ChannelSession with the raw policy."""
+
+    def __init__(self, net, greedy: bool = True, device: str = "cpu", seed: int = 0):
+        self.net, self.greedy, self.device = net.eval(), greedy, device
+        self.rng = np.random.default_rng(seed)
+
+    @torch.no_grad()
+    def choose(self, sess) -> str:
+        d = session_decision(sess)
+        pairs, probs = ba.policy_pairs(self.net, d, sess.obs, top=SLOT * SLOT, device=self.device)
+        k = int(np.argmax(probs)) if self.greedy else int(self.rng.choice(len(pairs), p=probs))
+        a0, a1 = pairs[k]
+        idx = JOINT + a0 if d.kind == "preview" else a0 * SLOT + a1
+        return sess.choice(idx)
+
+
+def new_session(team: str | None, username: str | None, fmt: str = FORMAT):
+    return rl.ChannelSession(fmt, observation="tokens", masks="joint", switch_by="row", team=team, username=username)
+
+
+@dataclass
+class RoomHandler:
+    """Feeds one battle room's messages to a session; returns what to send."""
+
+    player: PolicyPlayer
+    team: str | None
+    username: str | None
+    room: str = ""
+    sess: object = None
+    result: str | None = None
+    log: list = field(default_factory=list)
+
+    def handle(self, lines: list[str]) -> list[str]:
+        if self.sess is None:
+            self.sess = new_session(self.team, self.username)
+        out = []
+        for line in lines:
+            if not line.startswith("|"):
+                continue
+            self.log.append(line)
+            if line.startswith("|request|"):
+                if len(line) <= len("|request|"):
+                    continue
+                self.sess.feed(line)
+            elif line.startswith("|win|"):
+                self.result = "win" if self.username and line[5:].strip() == self.username else "loss"
+                self.sess.feed(line)
+            elif line == "|tie" or line.startswith("|tie|"):
+                self.result = "tie"
+                self.sess.feed(line)
+            elif line.startswith("|error|"):
+                out.append(f"error:{line}")
+            else:
+                self.sess.feed(line)
+        if self.result is None and self.sess.needs_action:
+            out.append(f"{self.room}|/choose {self.player.choose(self.sess)}")
+        if self.result is not None:
+            out.append(f"|/leave {self.room}")
+        return out
+
+
+class ShowdownClient:
+    def __init__(self, uri: str, username: str, player: PolicyPlayer, team: str, fmt: str = FORMAT):
+        host = urlparse(uri).hostname
+        if host not in LOCAL_HOSTS:
+            raise SystemExit(f"refusing {uri}: this client plays on a local server only")
+        self.uri, self.username, self.player, self.team, self.fmt = uri, username, player, team, fmt
+        self.rooms: dict[str, RoomHandler] = {}
+        self.results: list[dict] = []
+
+    async def run(self, challenge: str | None, games: int, accept: bool = False, timeout: float = 3600):
+        import websockets  # optional dependency: pip install websockets
+
+        async with websockets.connect(self.uri, max_size=None) as ws:
+            done = asyncio.Event()
+            started = 0
+
+            async def send(msg):
+                await ws.send(msg)
+
+            async def next_game():
+                nonlocal started
+                if challenge and started < games:
+                    started += 1
+                    await send(f"|/utm {self._packed()}")
+                    await send(f"|/challenge {challenge}, {self.fmt}")
+
+            t_end = time.time() + timeout
+            async for raw in ws:
+                if time.time() > t_end:
+                    break
+                lines = raw.split("\n")
+                room = lines[0][1:] if lines and lines[0].startswith(">") else ""
+                body = lines[1:] if room else lines
+                if not room:
+                    for ln in body:
+                        if ln.startswith("|challstr|"):
+                            await send(f"|/trn {self.username},0,")
+                        elif ln.startswith("|updateuser|") and ln.split("|")[2].strip().lstrip(" ") == self.username:
+                            await next_game()
+                        elif ln.startswith("|updatechallenges|") and accept:
+                            ch = json.loads(ln.split("|", 2)[2]).get("challengesFrom", {})
+                            for who in ch:
+                                await send(f"|/utm {self._packed()}")
+                                await send(f"|/accept {who}")
+                    continue
+                if not room.startswith("battle-"):
+                    continue
+                h = self.rooms.get(room)
+                if h is None:
+                    h = self.rooms[room] = RoomHandler(self.player, self.team, self.username, room=room)
+                for msg in h.handle(body):
+                    if msg.startswith("error:"):
+                        print(room, msg[6:], flush=True)
+                    else:
+                        await send(msg)
+                if h.result is not None and not getattr(h, "_counted", False):
+                    h._counted = True
+                    self.results.append({"room": room, "result": h.result, "turns": h.sess.turn})
+                    print(f"[{len(self.results)}/{games}] {room}: {h.result}", flush=True)
+                    if len(self.results) >= games:
+                        done.set()
+                        break
+                    await next_game()
+
+    def _packed(self) -> str:
+        import pikapro
+
+        return pikapro.pack(self.team, self.fmt) if hasattr(pikapro, "pack") else self.team
+
+
+def load_net(path: str | Path, device: str = "cpu"):
+    from .model import ModelConfig, VgcNet
+
+    ck = torch.load(path, map_location=device, weights_only=False)
+    model_kw = (ck.get("cfg") or {}).get("model", {}) if isinstance(ck, dict) else {}
+    net = VgcNet(ModelConfig.from_engine(**model_kw)).to(device)
+    state = ck["model"] if isinstance(ck, dict) and "model" in ck else ck
+    net.load_state_dict({k.replace("_orig_mod.", ""): v for k, v in state.items()})
+    return net.eval()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--checkpoint", required=True)
+    ap.add_argument("--uri", default="ws://localhost:8000/showdown/websocket")
+    ap.add_argument("--username", default="miku-l4-local")
+    ap.add_argument("--team", default=None, help="export-text team file (default: first held-out eval team)")
+    ap.add_argument("--challenge", help="opponent username to challenge")
+    ap.add_argument("--accept", action="store_true", help="accept incoming challenges instead")
+    ap.add_argument("--games", type=int, default=10)
+    ap.add_argument("--sample", action="store_true", help="sample from the policy instead of greedy")
+    ap.add_argument("--out", default="runs/showdown/results.json")
+    args = ap.parse_args()
+    if args.team:
+        team = Path(args.team).read_text()
+    else:
+        root = Path(__file__).resolve().parents[1]
+        team = json.loads((root / "benchmarks/team_pools/regmc_eval_50.json").read_text())["teams"][0]["text"]
+    client = ShowdownClient(args.uri, args.username, PolicyPlayer(load_net(args.checkpoint), greedy=not args.sample), team)
+    asyncio.run(client.run(args.challenge, args.games, accept=args.accept))
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(client.results, indent=2))
+    wins = sum(r["result"] == "win" for r in client.results)
+    print(f"{wins}/{len(client.results)} wins")
+
+
+if __name__ == "__main__":
+    main()

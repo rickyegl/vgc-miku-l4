@@ -9,6 +9,7 @@ vendor/*/
 !vendor/README.md
 runs/*
 !runs/parity/
+!runs/gauntlet_smoke/
 !runs/README.md
 *.pt
 *.ckpt
