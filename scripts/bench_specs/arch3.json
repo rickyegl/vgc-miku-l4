@@ -1,0 +1,15 @@
+[
+ {"label": "s1_baseline_head", "root": "/content/vgc_main"},
+ {"label": "s2_fast_arch_patch", "root": "/content/vgc_fa", "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\""]},
+ {"label": "s3_patch3_dense", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=1.0", "model={\"n_experts\": 1, \"kv_heads\": 8}"]},
+ {"label": "s4_plus_moe", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=1.0", "model={\"n_experts\": 4, \"kv_heads\": 8}"]},
+ {"label": "s5_plus_gqa", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=1.0"]},
+ {"label": "s6_plus_epochs1", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=1", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=1.0"]},
+ {"label": "s7_plus_train_frac_half", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=1", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=0.5"]},
+ {"label": "s8_patch3_preset_muon", "root": "/content/vgc"},
+ {"label": "l1_baseline", "root": "/content/vgc_main", "learn_minutes": 30},
+ {"label": "l2_fast_arch_e2_adamw", "root": "/content/vgc_fa", "learn_minutes": 30, "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\""]},
+ {"label": "l3_patch3_arch_e2_adamw", "root": "/content/vgc", "learn_minutes": 30, "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\"", "train_frac=1.0"]},
+ {"label": "l4_patch3_preset", "root": "/content/vgc", "learn_minutes": 30},
+ {"label": "l5_patch3_preset_full_data", "root": "/content/vgc", "learn_minutes": 30, "set": ["train_frac=1.0"]}
+]
