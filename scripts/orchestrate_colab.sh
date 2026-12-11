@@ -78,7 +78,29 @@ colab $AUTH_FLAG new -s "$SESSION" --gpu L4
 git ls-files -z | tar --null -T - -czf "$TMP/vgc_src.tar.gz"
 colab $AUTH_FLAG upload -s "$SESSION" "$TMP/vgc_src.tar.gz" /content/vgc_src.tar.gz
 if [ -f "$RUN/latest.pt" ]; then
-  colab $AUTH_FLAG upload -s "$SESSION" "$RUN/latest.pt" /content/latest.pt
+  # Large single uploads time out, so send the checkpoint in 32 MB parts
+  # (each retried), then join them on the VM and check the checksum.
+  rm -rf "$TMP/ckpt_parts"; mkdir -p "$TMP/ckpt_parts"
+  split -b 32M -d -a 3 "$RUN/latest.pt" "$TMP/ckpt_parts/part."
+  for f in "$TMP"/ckpt_parts/part.*; do
+    for i in 1 2 3 4; do
+      colab $AUTH_FLAG upload -s "$SESSION" "$f" "/content/ckpt_$(basename "$f")" && break
+      [ "$i" = 4 ] && { log "upload of $(basename "$f") failed"; exit 1; }
+      sleep $((5 * i))
+    done
+  done
+  SUM="$(sha256sum "$RUN/latest.pt" | cut -d' ' -f1)"
+  printf '%s\n' \
+    'import glob, hashlib, shutil' \
+    'parts = sorted(glob.glob("/content/ckpt_part.*"))' \
+    'with open("/content/latest.pt", "wb") as out:' \
+    '    for p in parts:' \
+    '        out.write(open(p, "rb").read())' \
+    'got = hashlib.sha256(open("/content/latest.pt", "rb").read()).hexdigest()' \
+    "assert got == \"$SUM\", 'checkpoint checksum mismatch ' + got" \
+    '[__import__("os").remove(p) for p in parts]' \
+    'print("[join] checkpoint ok,", len(parts), "parts", flush=True)' > "$TMP/join.py"
+  colab $AUTH_FLAG exec -s "$SESSION" --timeout 300 -f "$TMP/join.py"
 fi
 
 # 3. Rust, maturin, engine wheel, env benchmark.
