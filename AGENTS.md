@@ -41,6 +41,15 @@ before relying on it (see README, "Plan deviations").
 | model budget | `pytest tests/test_model.py` | 8.0M to 10.5M params |
 | compile (L4) | `python scripts/check_compile.py --batch 4096` | bf16 fwd+bwd compiles |
 | team leakage | `python scripts/check_team_leakage.py` | 0 eval teams in training pool |
+| belief sampler | `pytest tests/test_belief.py` | samples keep revealed info; actor view unchanged; true team violates <= 5% of speed facts |
+| search | `pytest tests/test_search.py` | legal choices; Battle tokens equal VecEnv observations |
+| Showdown client | `pytest tests/test_showdown_client.py` | plays from room text; local servers only |
+| gauntlet | `python benchmarks/run_oss_gauntlet.py --checkpoint <ckpt>` | heuristic >= 90%; OSS gates in README |
+
+## Commits
+
+End every commit message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+Do not rewrite or force-push existing history.
 
 ## Licensing
 

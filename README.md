@@ -16,27 +16,44 @@ every number in it was measured in this repo unless marked otherwise.
 |---|---|---|
 | 0. Engine parity | 0 divergences over 10,000 Reg M-C turns vs Showdown | **pass**: 12,898 turns, 800 battles, 0 divergences, draw for draw (`runs/parity/parity_report.json`) |
 | 0. Engine speed | >= 3,000 battles/s on one core; >= 15k env steps/s vectorized | **pass**: 6,506 battles/s on one core; 87,141 env steps/s on 4 cores with token observations for both players (`runs/parity/bench_env.json`) |
-| 1. Model | 8.0M to 10.5M params | **pass**: 10.4M (`tests/test_model.py`) |
+| 1. Model | 8.0M to 10.5M params | **pass**: 10.39M (`tests/test_model.py`) |
 | 1. Fog of war | actor logit delta exactly 0.0 when hidden foe info changes | **pass** (`tests/test_fog_of_war.py`) |
-| 1. Compile | bf16 fwd+bwd at batch 4096 under `torch.compile` | needs the L4 (`scripts/check_compile.py`) |
-| 2. Team pool, priors | | in progress |
-| 3. L4 training | | needs Google sign-in (see below) |
-| 4. Belief + Nash search | | in progress |
-| 5. OSS gauntlet | | not started |
-| 5.4 Live ladder | | **gated**: needs the owner's go-ahead and Showdown account |
+| 1. Compile | bf16 fwd+bwd at batch 4096 under `torch.compile` | **pass on CPU** at batch 128, fp32 (compiled loss equals eager); the bf16 batch-4096 run needs the L4 (`scripts/check_compile.py`) |
+| 2. Team pool | 300 to 1,000 teams, 10 to 20% perturbed, >= 10% anti-bot archetypes, no leakage | **pass**: 600 valid teams (360 generated, 150 perturbed, 90 archetype = 15% over 10 archetypes); 0 leaks and 0 near-duplicates vs the 50 held-out eval teams (`scripts/check_team_leakage.py`) |
+| 2. Usage priors | per-species set, item, ability, move, spread and tera priors | **done**: 278 species (`data/usage_priors/regmc_priors.json`); Smogon chaos stats can be merged in with `--smogon` |
+| 2. BC warm start | optional, `--init-mode bc` | **done**: clones the built-in heuristic (`scripts/train_bc.py`); no human replays were reachable here |
+| 3. PPO league | trainer, league, KL magnet, resumable chunks | **done, learning on CPU**: a 12-minute tiny-model smoke run reaches 98% vs random and 38% vs the heuristic. The L4 run needs your Google sign-in (below) |
+| 4. Belief + Nash search | K seeds, reveal and speed constraints, top-M x top-M matrix, RM+, 85/15 mix, depth 2 at <= 4 mons | **done**: on the smoke model, search lifts the heuristic win rate from 38% to 56% and beats the raw policy 64% head to head (`runs/gauntlet_smoke/report.json`, 50 games each) |
+| 5. OSS gauntlet | Nolelle >= 70%, openVGCengine >= 65%, vgc-bench >= 75%, vgc.bot and heuristic >= 90% | **harness done** (`benchmarks/run_oss_gauntlet.py`, `vgc_ai/showdown_client.py`); waits on a trained L4 checkpoint |
+| 5.4 Live ladder, pkmn.ai | | **gated**: needs the owner's go-ahead and Showdown account |
 
 ## Layout
 
 ```text
-engine_rs/            Rust: the `tokens` observation encoder (vgc-tokens crate) and
-                      the build that links it into the pikapro engine's PyO3 wheel
+engine_rs/            Rust: the `tokens` observation encoder (vgc-tokens crate), the
+                      search patches (Battle.determinize, Battle.encode_tokens) and the
+                      build that links both into the pikapro engine's PyO3 wheel
 vgc_ai/
   tokenizer.py        observation contract; critic (full-state) tokens from both views
   model.py            entity Transformer, autoregressive 2v2 head, team-preview head
+  policy.py           two-stage sampling and log-probs for the factored action space
+  ppo_league.py       PPO league trainer (75% latest / 25% PFSP, KL magnet, snapshots)
+  teams.py            Showdown export parse and format
+  battle_adapter.py   the policy on a single pikapro.Battle (row <-> position actions)
+  belief_sampler.py   K hypothetical foe teams consistent with what was revealed
+  nash_search.py      payoff matrix over determinised worlds, RM+ solve, 85/15 mix
+  agents.py           raw, search and built-in agents, mirrored matches, Wilson CI
+  showdown_client.py  raw policy over the Showdown protocol (local server only)
 scripts/
-  parity_fuzz.py      differential fuzzer vs Pokemon Showdown (Phase 0 gate)
-  bench_env.py        env throughput benchmark (Phase 0 gate)
-tests/                unit tests, fog-of-war gate
+  parity_fuzz.py, bench_env.py          Phase 0 gates
+  check_compile.py                      Phase 1 compile gate
+  build_team_pool.py, check_team_leakage.py, build_usage_priors.py, train_bc.py   Phase 2
+  colab_train_chunk.py, colab_bootstrap.py, orchestrate_colab.sh                   Phase 3
+benchmarks/
+  team_pools/regmc_eval_50.json         held-out evaluation teams
+  run_oss_gauntlet.py                   Phase 5 gauntlet
+data/                 training team pool, usage priors
+tests/                unit tests and gates (pytest -q: 21 tests)
 vendor/               fetch.sh clones pinned references (not committed)
 runs/                 reports; checkpoints are gitignored
 ```
@@ -85,6 +102,33 @@ python scripts/bench_env.py --threads 1 4
 * **Double buffering** is left to the training loop: pikapro's `VecEnv`
   can be split into two halves stepped alternately (`StepOut.split_battles`
   in Rust; two envs in Python), see `vgc_ai/ppo_league.py`.
+* **Team pool from generated sets, not pokepast.es or Smogon.** Both sites
+  refuse connections from the build environment, so the 600-team pool uses
+  pikapro's Reg M-C set generator plus support sets (Tailwind, Trick Room,
+  Follow Me, Perish Song, ...) from its uniform generator, and the usage
+  priors come from those sets. `build_team_pool.py --pokepaste-list` and
+  `build_usage_priors.py --smogon` take real data where it is reachable
+  (for example on Colab).
+* **BC teacher.** With no replay data, the optional warm start clones
+  pikapro's `simple_heuristics` policy instead of ladder players.
+* **Search needs a full engine state.** `Battle.determinize` (our engine
+  patch) swaps the opponent's hidden sets for sampled ones while keeping
+  everything public, so search runs on any `pikapro.Battle`: local matches
+  and the gauntlet. A Showdown room gives only text, so
+  `showdown_client.py` plays the raw policy; search over Showdown would
+  need the battle state rebuilt from the room log.
+* **Belief constraints.** Reveal constraints (moves, items, abilities, item
+  clause) and move-order speed constraints are applied; damage-roll
+  constraints are not yet. Speed facts come only from turns with no field
+  effect, priority change, Speed change, paralysis, Mega Evolution or
+  speed ability in play, so the true foe team violates almost none of them
+  (`tests/test_belief.py`).
+* **Search budget.** The plan's K = 64 seeds and M = 24 candidates per side
+  are the defaults (`SearchConfig`); on CPU the smoke gauntlet ran with
+  K = 4 and M = 6 to finish in minutes.
+* **Metrics.** `metrics.jsonl` logs env steps/s, GPU utilisation, explained
+  variance, approximate KL, entropy, win rate vs the league and periodic
+  win rate vs the heuristic; team-preview win rate is not split out.
 * **`google-colab-cli` and its flags are unverified** in this environment
   (no Colab CLI, no Google sign-in). The orchestration scripts follow the
   plan's commands; check `colab --help` before the first run.
@@ -98,6 +142,41 @@ uv tool install "google-colab-cli>=0.7.4"
 gcloud auth application-default login \
   --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory
 ```
+
+Then, from the repo root:
+
+```bash
+scripts/orchestrate_colab.sh --smoke      # about 15 min: build the engine on the L4, 10-min chunk, stop
+scripts/orchestrate_colab.sh --hours 4    # one 4-hour chunk; rerun to continue from runs/l4/latest.pt
+```
+
+The orchestrator checks compute units, creates the `vgc-l4` VM, uploads
+tracked files only, builds the engine (`colab_bootstrap.py`), starts the
+chunk detached on the VM, polls it and pulls `latest.pt` and
+`metrics.jsonl` every few minutes. On any exit it downloads the latest
+checkpoint, stops the VM and lists sessions, so nothing is left running.
+Check `colab --help` once first; the CLI could not be tried here.
+
+Locally (CPU smoke):
+
+```bash
+python scripts/colab_train_chunk.py --run /tmp/smoke --preset smoke --minutes 10
+```
+
+## Search and evaluation (Phases 4 and 5)
+
+```bash
+# raw vs search vs the built-ins, mirrored pairs on the held-out teams
+python benchmarks/run_oss_gauntlet.py --checkpoint runs/l4/latest.pt --pairs 100 \
+  --search-samples 64 --search-top 24
+
+# an open-source bot on a LOCAL Showdown server (node pokemon-showdown start --no-security)
+python -m vgc_ai.showdown_client --checkpoint runs/l4/latest.pt --challenge <BotName> --games 100 \
+  --out runs/showdown/nolelle.json
+python benchmarks/run_oss_gauntlet.py --checkpoint runs/l4/latest.pt --external nolelle=runs/showdown/nolelle.json
+```
+
+`showdown_client.py` refuses any server other than localhost.
 
 ## Fair play
 
