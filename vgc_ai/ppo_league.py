@@ -63,7 +63,7 @@ class PPOConfig:
     kl_alpha: float = 0.02
     anchor_every: int = 100
     hp_shaping: float = 0.02
-    hp_anneal_steps: int = 500_000_000
+    hp_anneal_steps: int = 200_000_000  # plan: shaping annealed to 0 by 200M steps
     latest_frac: float = 0.75
     snapshot_every: int = 50_000_000
     max_snapshots: int = 32
@@ -479,7 +479,12 @@ class Trainer:
             self.next_snapshot += cfg.snapshot_every
         for k in stats:
             stats[k] /= max(1, nb)
-        stats.update(decisions=N, ent_coef=ent_coef, hp_coef=self.hp_coef())
+        with torch.no_grad():
+            ret_all = buf["ret"][buf["learn"]].float()
+            val_all = buf["value"][buf["learn"]].float()
+            var = ret_all.var()
+            ev = float(1.0 - (ret_all - val_all).var() / var) if var > 1e-8 else float("nan")
+        stats.update(decisions=N, ent_coef=ent_coef, hp_coef=self.hp_coef(), explained_variance=ev)
         self.metrics.update(stats)
 
     def iterate(self):
@@ -496,6 +501,16 @@ class Trainer:
 
     def log_row(self):
         row = {"time": time.time(), "env_steps": self.env_steps, "updates": self.updates, **self.metrics}
+        prev = getattr(self, "_last_log", None)
+        if prev is not None and row["time"] > prev[0]:
+            row["env_steps_per_sec"] = (self.env_steps - prev[1]) / (row["time"] - prev[0])
+        self._last_log = (row["time"], self.env_steps)
+        row["approx_kl"] = row.get("kl_old")
+        if self.device.type == "cuda":
+            try:
+                row["gpu_util"] = torch.cuda.utilization(self.device)
+            except Exception:  # noqa: BLE001 - needs pynvml; optional
+                pass
         if self.recent:
             r = np.array(self.recent, dtype=np.float64)
             row["ep_len"] = float(r[:, 0].mean())
