@@ -17,6 +17,9 @@
         sheets[side.index()] = sheet;
         let mut g = Game::from_battle(battle, self.game.space.clone(), Arc::new(sheets));
         g.players = self.game.players.clone();
+        // The other side's memory of its own team (benched PP) is unchanged.
+        let keep = side.foe().index();
+        g.team[keep] = self.game.team[keep];
         Ok(PyBattle { game: g })
     }
 
