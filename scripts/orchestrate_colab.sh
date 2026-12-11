@@ -50,6 +50,17 @@ TMP="$(mktemp -d)"
 
 log() { echo "[orchestrator $(date +%H:%M:%S)] $*"; }
 
+# Run a short script on the VM; the exec stream sometimes drops ("Connection was lost"), so retry.
+vm_exec() {
+  local f="$1" i
+  for i in 1 2 3 4; do
+    timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$f" && return 0
+    log "exec of $(basename "$f") failed (try $i); retrying"
+    sleep $((10 * i))
+  done
+  return 1
+}
+
 pull() {
   colab $AUTH_FLAG download -s "$SESSION" /content/work/ckpt/latest.pt "$RUN/latest.pt.part" \
     && mv "$RUN/latest.pt.part" "$RUN/latest.pt" || true
@@ -111,7 +122,7 @@ colab $AUTH_FLAG exec -s "$SESSION" --timeout 1800 -f scripts/colab_bootstrap.py
 else
   log "attaching to $SESSION"
   echo 'print(open("/content/work/bootstrap_done.json").read())' > "$TMP/attach.py"
-  timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/attach.py"
+  vm_exec "$TMP/attach.py"
 fi
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
@@ -121,7 +132,12 @@ if [ "$BENCH_UPDATE" = 1 ]; then ARGS+=(--overrides /content/work/update_best.js
 python3 - "$TMP/launch.py" "$BENCH_UPDATE" "$PRESET" "${ARGS[@]}" <<'EOF'
 import json, shlex, sys
 out, bench, preset, args = sys.argv[1], sys.argv[2] == "1", sys.argv[3], sys.argv[4:]
-open(out, "w").write(f'''import shlex, subprocess, sys
+open(out, "w").write(f'''import os, shlex, subprocess, sys
+if os.path.exists("/content/work/chunk.pid"):  # a retried launch must not start a second chunk
+    pid = int(open("/content/work/chunk.pid").read())
+    if os.path.exists(f"/proc/{{pid}}") and open(f"/proc/{{pid}}/stat").read().split()[2] != "Z":
+        print("[launch] already running, pid", pid, flush=True)
+        sys.exit(0)
 chunk = [sys.executable, "/content/vgc/scripts/colab_train_chunk.py"] + {json.dumps(args)}
 bench = [sys.executable, "/content/vgc/scripts/bench_update.py", "--preset", {json.dumps(preset)},
          "--teams", "/content/vgc/data/teams/regmc_train_pool.json",
@@ -151,8 +167,8 @@ print("STATUS", json.dumps({"alive": alive, "done": done}), flush=True)
 print(tail, last, flush=True)
 EOF
 rm -f "$TMP/clear.py"; echo 'import os; [os.remove(p) for p in ("/content/work/chunk_done.json",) if os.path.exists(p)]' > "$TMP/clear.py"
-timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/clear.py"
-timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/launch.py"
+vm_exec "$TMP/clear.py"
+vm_exec "$TMP/launch.py"
 
 # 5. Poll until the chunk finishes; pull the checkpoint every poll.
 while :; do
