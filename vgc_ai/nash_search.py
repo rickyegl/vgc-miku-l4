@@ -216,7 +216,7 @@ class NashSearch:
             foe = np.stack([b.encode_tokens(1 - side) for b in chunk])
             own_t = torch.as_tensor(own, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
             foe_t = torch.as_tensor(foe, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
-            v, _ = self.net.value(tk.critic_from_pair(own_t, foe_t))
+            v, _ = self.net.value(tk.critic_from_pair(own_t, foe_t), own_t)
             out.append(v.float().cpu().numpy())
         return np.concatenate(out)
 

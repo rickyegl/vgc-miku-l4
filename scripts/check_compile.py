@@ -71,7 +71,7 @@ def step(net, obs, foe, masks, mask1, act, bf16, device):
     ctx = torch.autocast("cuda", dtype=torch.bfloat16) if (bf16 and device.type == "cuda") else torch.autocast("cpu", dtype=torch.bfloat16, enabled=bf16)
     with ctx:
         logp, ent, _, _ = pol.evaluate_logp(net, obs, masks, mask1, act)
-        v, _ = net.value(tk.critic_from_pair(obs, foe))
+        v, _ = net.value(tk.critic_from_pair(obs, foe), obs)
     loss = -(logp.float().mean()) - 0.01 * ent.float().mean() + 0.5 * v.float().pow(2).mean()
     net.zero_grad(set_to_none=True)
     loss.backward()

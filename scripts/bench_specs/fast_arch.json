@@ -1,0 +1,11 @@
+[
+ {"label": "s1_baseline", "root": "/content/vgc_main"},
+ {"label": "s2_new_head", "root": "/content/vgc", "set": ["fast_critic=false", "epochs=2", "micro_batch=2048", "optimizer=\"adamw\""]},
+ {"label": "s3_new_head_fast_critic", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=2", "micro_batch=2048", "optimizer=\"adamw\""]},
+ {"label": "s4_plus_micro4096", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\""]},
+ {"label": "s5_plus_epochs1", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=1", "micro_batch=4096", "optimizer=\"adamw\""]},
+ {"label": "s6_patch_preset_muon", "root": "/content/vgc", "set": ["fast_critic=true", "epochs=1", "micro_batch=4096", "optimizer=\"muon\""]},
+ {"label": "l1_baseline", "root": "/content/vgc_main", "learn_minutes": 35},
+ {"label": "l2_fast_arch_epochs2_adamw", "root": "/content/vgc", "learn_minutes": 35, "set": ["fast_critic=true", "epochs=2", "micro_batch=4096", "optimizer=\"adamw\""]},
+ {"label": "l3_patch_preset", "root": "/content/vgc", "learn_minutes": 35, "set": ["fast_critic=true", "epochs=1", "micro_batch=4096", "optimizer=\"muon\""]}
+]

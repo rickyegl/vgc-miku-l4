@@ -207,3 +207,125 @@ def test_ema_anchor_waits_for_first_refresh(monkeypatch):
         assert isinstance(tr.opt, torch.optim.AdamW)  # Muon is opt-in
     finally:
         tr.close()
+
+
+def test_fast_critic_fog_of_war_and_field_prefix():
+    torch.manual_seed(0)
+    net = VgcNet(ModelConfig(d_model=32, n_layers=2, n_heads=2, d_ff=64)).eval()
+    b = 4
+    tokens = torch.zeros(b, tk.TOKENS, tk.TOKEN)
+    tokens[:, :6, 0] = 1.0
+    tokens[:, :12, tk.PRESENT] = 1.0
+    tokens[:, :6, tk.OWN] = 1.0
+    tokens[:, 0, tk.ACTIVE] = 1.0
+    tokens[:, 0, tk.SLOT] = 1.0
+    tokens[:, 1, tk.ACTIVE] = 1.0
+    tokens[:, 1, tk.SLOT + 1] = 1.0
+    tokens[:, 12, tk.TOKEN_KIND] = 1.0
+    crit1 = tokens.clone()
+    crit1[:, 6:12, tk.TRUTH] = 1.0
+    crit2 = crit1.clone()
+    crit2[:, 6:12, tk.MOVES] = 42.0
+    crit2[:, 6:12, 52:58] = 0.5
+    mask0 = torch.ones(b, 47, dtype=torch.bool)
+    pmask = torch.ones(b, 360, dtype=torch.bool)
+    with torch.no_grad():
+        h1, g1, l0a, _, lpa = net(tokens, mask0, pmask)
+        h2, g2, l0b, _, lpb = net(tokens, mask0, pmask)
+        v1, _ = net.value_from_actor(h1, tokens, crit1)
+        v2, _ = net.value_from_actor(h2, tokens, crit2)
+    assert (l0a - l0b).abs().max().item() == 0.0
+    assert (lpa - lpb).abs().max().item() == 0.0
+    assert (v1 - v2).abs().max().item() > 0.0
+
+    # Field token slots 0..7 reach the trunk cleanly via field_prefix.
+    tok_f = tokens.clone()
+    tok_f[:, 12, 3] = 1.0
+    with torch.no_grad():
+        _, gf1 = net.encode(tokens)
+        _, gf2 = net.encode(tok_f)
+    assert (gf1 - gf2).abs().max().item() > 0.0
+
+
+def test_fast_critic_trainer_update_and_kl_skip(monkeypatch):
+    _patch_no_pikapro(monkeypatch)
+    torch.manual_seed(0)
+    cfg = PPOConfig(
+        n_envs=8, n_buffers=1, horizon=4, minibatch=16, epochs=1, bf16=False,
+        fast_critic=True, optimizer="muon", anchor_every=10,
+        model=dict(d_model=32, n_layers=2, n_heads=2, d_ff=64),
+    )
+    tr = Trainer(cfg, device="cpu")
+    try:
+        T, n = cfg.horizon, cfg.n_envs
+        obs = torch.zeros(T, n, 2, tk.TOKENS, tk.TOKEN)
+        obs[:, :, :, :6, 0] = 1.0
+        obs[:, :, :, :12, tk.PRESENT] = 1.0
+        obs[:, :, :, :6, tk.OWN] = 1.0
+        obs[:, :, :, 0, tk.ACTIVE] = 1.0
+        obs[:, :, :, 0, tk.SLOT] = 1.0
+        obs[:, :, :, 1, tk.ACTIVE] = 1.0
+        obs[:, :, :, 1, tk.SLOT + 1] = 1.0
+        obs[:, :, :, 12, tk.TOKEN_KIND] = 1.0
+        masks = torch.ones(T, n, 2, 2 * pol.SLOT + 360, dtype=torch.bool)
+        masks[:, :, :, 2 * pol.SLOT :] = False
+        buf = {
+            "obs": obs, "masks": masks,
+            "mask1": torch.ones(T, n, 2, pol.SLOT, dtype=torch.bool),
+            "act": torch.zeros(T, n, 2, 2, dtype=torch.long),
+            "logp": torch.full((T, n, 2), -1.0),
+            "value": torch.zeros(T, n, 2),
+            "reward": torch.zeros(T, n, 2),
+            "done": torch.zeros(T, n, dtype=torch.bool),
+            "valid": torch.ones(T, n, 2, dtype=torch.bool),
+            "learn": torch.ones(T, n, 2, dtype=torch.bool),
+            "phi": torch.zeros(T + 1, n, 2),
+            "reset": torch.zeros(T, n, dtype=torch.bool),
+            "last_value": torch.zeros(n, 2),
+        }
+        buf["reward"][-1, :, 0] = 1.0
+        buf["done"][-1, :] = True
+        tr.advantages(buf)
+        tr.update(buf)
+        assert tr.updates == 1
+        assert tr.metrics["kl_anchor"] == 0.0
+        assert np.isfinite(tr.metrics["loss_pi"]) and np.isfinite(tr.metrics["loss_v"])
+    finally:
+        tr.close()
+
+
+def test_fast_critic_bootstrap_value_matches_rollout_value():
+    """With fast_critic, `net.value` (used for the end-of-rollout bootstrap and in search)
+    must be the same function the rollout and the update train, not a full trunk pass."""
+    torch.manual_seed(0)
+    net = VgcNet(ModelConfig(d_model=32, n_layers=2, n_heads=2, d_ff=64, fast_critic=True)).eval()
+    n = 4
+    obs = np.zeros((n, 2, tk.SIZE), dtype=np.float32)
+    obs_t = torch.as_tensor(obs).view(n, 2, tk.TOKENS, tk.TOKEN)
+    obs_t[:, :, :6, 0] = 1.0
+    obs_t[:, :, :12, tk.PRESENT] = 1.0
+    obs_t[:, :, :6, tk.OWN] = 1.0
+    obs_t[:, :, 0, tk.ACTIVE] = 1.0
+    obs_t[:, :, 0, tk.SLOT] = 1.0
+    obs_t[:, :, 1, tk.ACTIVE] = 1.0
+    obs_t[:, :, 1, tk.SLOT + 1] = 1.0
+    obs_t[:, :, 6:12, 0] = 5.0
+    obs_t[:, 1, 6:12, 0] = 7.0
+    obs_t[:, :, 12, tk.TOKEN_KIND] = 1.0
+    masks = np.ones((n, 2, 2 * pol.SLOT + 360), dtype=bool)
+    masks[:, :, 2 * pol.SLOT :] = False
+    min_sw = np.zeros((n, 2), dtype=np.int64)
+    rows = torch.arange(n * 2)
+    crit = tk.critic_tokens_torch(obs_t).view(n * 2, tk.TOKENS, tk.TOKEN)
+    with torch.no_grad():
+        _, _, _, v_roll = pol.act_and_value_env(
+            [(net, rows)], obs, masks, min_sw, lambda m, ms, a0: np.ones((n, 2, pol.SLOT), dtype=bool),
+            torch.device("cpu"), crit, greedy=True, fast_critic=True,
+        )
+        v_boot, _ = net.value(crit, obs_t.reshape(n * 2, tk.TOKENS, tk.TOKEN))
+    assert torch.allclose(v_roll, v_boot.view(n, 2), atol=1e-6)
+    try:
+        net.value(crit)
+        raise AssertionError("a fast-critic value without actor tokens must fail loudly")
+    except ValueError:
+        pass

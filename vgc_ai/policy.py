@@ -134,8 +134,8 @@ def act_env(nets_rows, obs: np.ndarray, masks: np.ndarray, min_switches: np.ndar
 
 @torch.no_grad()
 def act_and_value_env(nets_rows, obs: np.ndarray, masks: np.ndarray, min_switches: np.ndarray, pair_mask, device,
-                      crit_learner: torch.Tensor, greedy: bool = False):
-    """Like `act_env`, but fuses the learner's actor + critic `encode()` into one call."""
+                      crit_learner: torch.Tensor, greedy: bool = False, fast_critic: bool = False):
+    """Like `act_env`, but fuses the learner's actor + critic pass into one call."""
     n = obs.shape[0]
     obs_t = torch.as_tensor(obs, device=device).view(n * 2, tk.TOKENS, tk.TOKEN)
     masks_t = torch.as_tensor(masks, device=device).view(n * 2, -1)
@@ -147,10 +147,16 @@ def act_and_value_env(nets_rows, obs: np.ndarray, masks: np.ndarray, min_switche
             s1s.append(None)
             continue
         if i == 0:
-            m = rows.numel()
-            h_all, g_all = net.encode(torch.cat([obs_t[rows], crit_learner], 0))
-            s1 = _stage1_from(net, h_all[:m], g_all[:m], obs_t[rows], masks_t[rows], greedy)
-            v_l, _ = net.value_from_g(g_all[m:])
+            if fast_critic:
+                tok_l = obs_t[rows]
+                h_l, g_l = net.encode(tok_l)
+                s1 = _stage1_from(net, h_l, g_l, tok_l, masks_t[rows], greedy)
+                v_l, _ = net.value_from_actor(h_l, tok_l, crit_learner)
+            else:
+                m = rows.numel()
+                h_all, g_all = net.encode(torch.cat([obs_t[rows], crit_learner], 0))
+                s1 = _stage1_from(net, h_all[:m], g_all[:m], obs_t[rows], masks_t[rows], greedy)
+                v_l, _ = net.value_from_g(g_all[m:])
             values[rows] = v_l.float()
         else:
             s1 = stage1(net, obs_t[rows], masks_t[rows], greedy)

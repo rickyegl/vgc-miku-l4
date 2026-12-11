@@ -55,6 +55,8 @@ class PPOConfig:
     micro_batch: int = 0  # >0: split each minibatch into chunks with gradient accumulation (saves GPU memory)
     anchor_once: bool = True  # anchor (KL magnet) log-probs once per rollout, not once per epoch
     fused_encode: bool = True  # actor and critic tokens through the trunk in one batch
+    fast_critic: bool = False  # 1-block asymmetric truth critic over actor h (saves ~40% fwd+bwd FLOPs)
+    fp8: bool = False  # optional torchao dynamic FP8 linear layers on Ada/Hopper CUDA GPUs
     compile_update: bool = False  # torch.compile the per-micro-batch loss (static shapes)
     anchor_chunk: int = 8192  # batch size of the once-per-rollout anchor pass
     optimizer: str = "adamw"  # "adamw", or "muon" (opt-in, not yet benchmarked against AdamW here)
@@ -84,7 +86,10 @@ class PPOConfig:
     model: dict = field(default_factory=dict)  # ModelConfig overrides
 
     def model_config(self) -> ModelConfig:
-        return ModelConfig.from_engine(**self.model)
+        kw = dict(self.model)
+        if self.fast_critic:
+            kw["fast_critic"] = True
+        return ModelConfig.from_engine(**kw)
 
 
 def _autocast(device: torch.device, enabled: bool):
@@ -223,6 +228,14 @@ class Trainer:
         if init_state is not None:
             self.net.load_state_dict(init_state)
         self.anchor = copy.deepcopy(self.net).eval().requires_grad_(False)
+        if cfg.fp8 and self.device.type == "cuda":
+            try:
+                from torchao.float8 import convert_to_float8_training
+                convert_to_float8_training(
+                    self.net, module_filter_fn=lambda m, fqn: fqn.startswith("blocks.")
+                )
+            except ImportError:
+                pass
         if cfg.optimizer == "muon":
             muon_p, adamw_p = split_muon_adamw_params(self.net)
             self.opt = MuonWithAdamW(
@@ -302,7 +315,8 @@ class Trainer:
             groups.append((net, rows[:, 1][opp == sid]))
         with _autocast(dev, self.cfg.bf16):
             act, logp, mask1, val = pol.act_and_value_env(
-                groups, out.obs, out.masks, out.min_switches, h.env.pair_mask, dev, crit_learner
+                groups, out.obs, out.masks, out.min_switches, h.env.pair_mask, dev, crit_learner,
+                fast_critic=self.cfg.fast_critic,
             )
         return act, logp, mask1, val
 
@@ -312,7 +326,8 @@ class Trainer:
         crit = tk.critic_tokens_torch(obs_t)
         n = obs_t.shape[0]
         with _autocast(self.device, self.cfg.bf16):
-            v, _ = self.net.value(crit.view(n * 2, tk.TOKENS, tk.TOKEN))
+            # Same critic path as training (the bootstrap value at the end of each rollout).
+            v, _ = self.net.value(crit.view(n * 2, tk.TOKENS, tk.TOKEN), obs_t.reshape(n * 2, tk.TOKENS, tk.TOKEN))
         return v.float().view(n, 2)
 
     def collect(self):
@@ -465,7 +480,11 @@ class Trainer:
         """PPO loss of one micro-batch and its stats (a (6,) tensor, no host sync)."""
         cfg = self.cfg
         with _autocast(self.device, cfg.bf16):
-            if cfg.fused_encode:
+            if cfg.fast_critic:
+                h_a, g_a = net.encode(tokens)
+                logp, entropy, heads, _ = pol.evaluate_logp_from(net, h_a, g_a, tokens, masks, mask1, act)
+                v, v_logits = net.value_from_actor(h_a, tokens, crit)
+            elif cfg.fused_encode:
                 b = tokens.shape[0]
                 h_all, g_all = net.encode(torch.cat([tokens, crit], 0))
                 logp, entropy, heads, _ = pol.evaluate_logp_from(net, h_all[:b], g_all[:b], tokens, masks, mask1, act)
@@ -486,9 +505,12 @@ class Trainer:
         if cfg.c51_coef > 0:
             tgt = self._c51_target(ret)
             loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
-        fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
-        kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
-        loss = loss + kl_coef * kl_a
+        if len(a_heads) == 0:
+            kl_a = torch.zeros_like(loss_pi)
+        else:
+            fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
+            kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
+            loss = loss + kl_coef * kl_a
         stats = torch.stack([loss_pi, loss_v, entropy.mean(), (old_logp - logp).mean(), kl_a,
                              ((ratio - 1).abs() > cfg.clip).float().mean()]).detach()
         return loss, stats
@@ -536,14 +558,15 @@ class Trainer:
         if N == 0:
             return
         ent_coef = torch.tensor(self.ent_coef(), device=dev)
-        kl_coef = torch.tensor(self.kl_coef(), device=dev)
+        kl_val = self.kl_coef()
+        kl_coef = torch.tensor(kl_val, device=dev)
         keys = ("loss_pi", "loss_v", "entropy", "kl_old", "kl_anchor", "clipfrac")
         acc = torch.zeros(len(keys), device=dev)
         nb = 0
         mb = min(cfg.minibatch, N)
         micro = cfg.micro_batch if 0 < cfg.micro_batch < mb else mb
         flat = self._flatten(buf, idx)
-        anchor_all = self._anchor_heads(flat, max(micro, cfg.anchor_chunk)) if cfg.anchor_once else None
+        anchor_all = self._anchor_heads(flat, max(micro, cfg.anchor_chunk)) if (cfg.anchor_once and kl_val > 0.0) else None
         step = self._micro_loss
         compiled_encode = None
         if cfg.compile_update:
@@ -563,9 +586,12 @@ class Trainer:
                     for c in range(0, mb, micro):
                         sel = sel_all[c : c + micro]
                         w = sel.shape[0] / mb
-                        a_heads = None
-                        if anchor_all is not None:
+                        if kl_val == 0.0:
+                            a_heads = ()
+                        elif anchor_all is not None:
                             a_heads = (flat["preview"][sel], anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
+                        else:
+                            a_heads = None
                         loss, st = step(self.net, self.anchor, flat["tokens"][sel], flat["crit"][sel], flat["masks"][sel],
                                         flat["mask1"][sel], flat["act"][sel], flat["logp"][sel],
                                         (flat["adv"][sel] - adv_mu) / adv_sd, flat["ret"][sel], ent_coef, a_heads, kl_coef)

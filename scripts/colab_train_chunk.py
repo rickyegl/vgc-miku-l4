@@ -34,7 +34,7 @@ from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin  # noqa: E402
 
 PRESETS = {
     # The plan's L4 configuration.
-    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=2, bf16=True, compile=True,
+    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=4096, epochs=1, fast_critic=True, optimizer="muon", bf16=True, compile=True,
                # epochs 2, not the plan's 3: same GPU time per hour buys ~35% more fresh self-play data
                compile_update=True,  # fastest on the L4 (runs/l4_smoke_results/update_bench_l4_round2.json)
                threads=10),  # leave 2 of the 12 vCPUs for the notebook kernel so polls answer

@@ -1,4 +1,4 @@
-"""Entity Transformer with an autoregressive 2v2 action head (~9M parameters).
+"""Entity Transformer with an autoregressive 2v2 action head (~10.3M parameters).
 
 Inputs are the 13-token observations of `vgc_ai.tokenizer`. One shared
 pre-norm Transformer trunk (SwiGLU FFN, PyTorch SDPA attention) encodes
@@ -6,7 +6,8 @@ pre-norm Transformer trunk (SwiGLU FFN, PyTorch SDPA attention) encodes
 * the **actor** observation (the player's own fog-of-war view) for the
   policy heads, and
 * the **critic** observation (own view + the foe's true tokens) for the
-  value heads.
+  value heads — either via a full trunk pass (`value`) or a fast 1-block
+  truth-refinement pass over the actor's hidden states (`value_from_actor`).
 
 Because the policy heads read only the actor pass, hidden opponent
 information can change the value but never the policy logits
@@ -18,10 +19,11 @@ Policy factorisation, for a move request in doubles:
 
 with exact legality: slot 0 uses the engine's factored mask, slot 1 the
 engine's pairing mask given a0 (`VecEnv.pair_mask`), so double switches to
-one Pokemon and double Mega Evolution never get probability. Team preview
-(bring 4, lead 2) is one 360-way decision over ordered selections, scored
-as per-position terms plus lead-pair and back-pair interactions, so the
-policy and value learn the matchup end to end from win/loss.
+one Pokemon and double Mega Evolution never get probability. Action scores
+use the bilinear decomposition of the inner product over (user, move, target,
+switch, static) parts, avoiding materialising a (B, 47, d) tensor. Team
+preview (bring 4, lead 2) is one 360-way decision over ordered selections,
+scored as per-position terms plus lead-pair and back-pair interactions.
 """
 
 from __future__ import annotations
@@ -51,6 +53,7 @@ class ModelConfig:
     moves: int = tk.DEFAULT_VOCAB.moves
     slot_size: int = 47
     preview_size: int = 360
+    fast_critic: bool = False  # value = 1 block over the actor pass (`value_from_actor`), not a full trunk pass
 
     @staticmethod
     def from_engine(**kw) -> "ModelConfig":
@@ -102,6 +105,8 @@ class VgcNet(nn.Module):
         self.abilities = nn.Embedding(cfg.abilities, d, padding_idx=0)
         self.moves = nn.Embedding(cfg.moves, d, padding_idx=0)
         self.floats = nn.Linear(tk.TOKEN - tk.ID_SLOTS, d)
+        # Field token stores float features (team size, fainted, mega/tera, first 4 side conditions) in slots 0..7.
+        self.field_prefix = nn.Linear(tk.ID_SLOTS, d)
         # 0 own, 1 foe (public), 2 foe (truth, critic only), 3 field
         self.kind = nn.Embedding(4, d)
         self.row = nn.Embedding(tk.TOKENS, d)
@@ -109,14 +114,13 @@ class VgcNet(nn.Module):
         self.norm = nn.LayerNorm(d)
         self.pool = nn.Linear(2 * d, d)
 
-        # Action representations: sum of projected parts, then an MLP.
+        # Factored bilinear action representations (no (B, 47, d) dense MLP).
         self.null = nn.Parameter(torch.zeros(d))
         self.a_user = nn.Linear(d, d, bias=False)
-        self.a_move = nn.Linear(2 * d, d, bias=False)  # (move embedding, user hidden)
+        self.a_move = nn.Linear(2 * d + 4, d, bias=False)  # (move emb, user hidden, pp/disabled/bp/prio)
         self.a_target = nn.Linear(d, d, bias=False)
         self.a_switch = nn.Linear(d, d, bias=False)
         self.a_static = nn.Embedding(4 * 8, d)  # kind x gimmick
-        self.a_out = nn.Sequential(nn.GELU(), nn.Linear(d, d))
         self.q0 = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d))
         self.q1 = nn.Sequential(nn.Linear(3 * d, d), nn.GELU(), nn.Linear(d, d))
 
@@ -181,9 +185,9 @@ class VgcNet(nn.Module):
         return self
 
     # ------------------------------------------------------------------ trunk
-    def encode(self, tokens: torch.Tensor):
-        """tokens (B, 13, 128) -> hidden (B, 13, d), pooled (B, d)."""
-        ids = tokens[..., : tk.ID_SLOTS].round().long()
+    def _embed_tokens(self, tokens: torch.Tensor, row_ids: torch.Tensor):
+        field = tokens[..., tk.TOKEN_KIND] > 0.5
+        ids = torch.where(field.unsqueeze(-1), 0, tokens[..., : tk.ID_SLOTS].round().long())
         fl = tokens[..., tk.ID_SLOTS :]
         x = (
             self.species(ids[..., tk.SPECIES])
@@ -191,28 +195,61 @@ class VgcNet(nn.Module):
             + self.abilities(ids[..., tk.ABILITY])
             + self.moves(ids[..., tk.MOVES : tk.MOVES + 4]).sum(-2)
             + self.floats(fl)
+            + self.field_prefix(tokens[..., : tk.ID_SLOTS]) * field.unsqueeze(-1).to(fl.dtype)
         )
-        field = tokens[..., tk.TOKEN_KIND] > 0.5
         own = tokens[..., tk.OWN] > 0.5
         truth = tokens[..., tk.TRUTH] > 0.5
         kind = torch.where(field, 3, torch.where(own, 0, torch.where(truth, 2, 1)))
-        x = x + self.kind(kind) + self.row(self.rows_arange)
+        x = x + self.kind(kind) + self.row(row_ids)
         present = (tokens[..., tk.PRESENT] > 0.5) | field
+        return x, present
+
+    def _pool(self, h: torch.Tensor, present: torch.Tensor) -> torch.Tensor:
+        pm = present.unsqueeze(-1).to(h.dtype)
+        mean = (h * pm).sum(1) / pm.sum(1).clamp_min(1.0)
+        return self.pool(torch.cat([h[:, -1], mean], -1))
+
+    def encode(self, tokens: torch.Tensor):
+        """tokens (B, 13, 128) -> hidden (B, 13, d), pooled (B, d)."""
+        x, present = self._embed_tokens(tokens, self.rows_arange)
         for blk in self.blocks:
             x = blk(x, present)
         h = self.norm(x)
-        pm = present.unsqueeze(-1).to(h.dtype)
-        mean = (h * pm).sum(1) / pm.sum(1).clamp_min(1.0)
-        g = self.pool(torch.cat([h[:, -1], mean], -1))
-        return h, g
+        return h, self._pool(h, present)
 
     # ------------------------------------------------------------- values
-    def value(self, critic_tokens: torch.Tensor):
-        h, g = self.encode(critic_tokens)
+    def value(self, critic_tokens: torch.Tensor, actor_tokens: torch.Tensor | None = None):
+        """Critic value. A fast-critic model needs the matching actor tokens too."""
+        if self.cfg.fast_critic:
+            if actor_tokens is None:
+                raise ValueError("a fast-critic model computes values from the actor pass: pass actor_tokens")
+            h, _ = self.encode(actor_tokens)
+            return self.value_from_actor(h, actor_tokens, critic_tokens)
+        _, g = self.encode(critic_tokens)
         return self.value_from_g(g)
 
     def value_from_g(self, g: torch.Tensor):
         return torch.tanh(self.v(g).squeeze(-1)), self.v_dist(g)
+
+    def value_from_actor(self, h_actor: torch.Tensor, actor_tokens: torch.Tensor, critic_tokens: torch.Tensor):
+        """Fast asymmetric critic: inject ground-truth foe token embeddings into
+        the actor's contextualized hidden states and run only the final block.
+
+        Cuts critic trunk FLOPs by `n_layers`x (6x at L4) with 0 extra params
+        and exact fog-of-war isolation (actor never reads `critic_tokens`).
+        """
+        foe_slice = slice(tk.ROWS, 2 * tk.ROWS)
+        foe_rows = self.rows_arange[foe_slice]
+        truth_emb, foe_present = self._embed_tokens(critic_tokens[:, foe_slice], foe_rows)
+        own_present = actor_tokens[:, : tk.ROWS, tk.PRESENT] > 0.5
+        field_present = torch.ones((actor_tokens.shape[0], 1), dtype=torch.bool, device=actor_tokens.device)
+        present = torch.cat([own_present, foe_present, field_present], 1)
+        x = torch.cat(
+            [h_actor[:, : tk.ROWS], h_actor[:, foe_slice] + truth_emb.to(h_actor.dtype), h_actor[:, 2 * tk.ROWS :]],
+            1,
+        )
+        h_c = self.norm(self.blocks[-1](x, present))
+        return self.value_from_g(self._pool(h_c, present))
 
     # ------------------------------------------------------------ policy
     @staticmethod
@@ -230,7 +267,7 @@ class VgcNet(nn.Module):
         return torch.stack(rows, -1)  # (B, 2)
 
     def _action_parts(self, h, tokens):
-        """The parts of the action vectors that do not depend on which slot acts."""
+        """The parts of the action representations that do not depend on which slot acts."""
         b, _, d = h.shape
         null = self.null.to(h.dtype).expand(b, 1, d)
         own_h = torch.cat([h[:, : tk.ROWS], null], 1)  # (B, 7, d)
@@ -240,6 +277,12 @@ class VgcNet(nn.Module):
         own_ids = torch.cat(
             [tokens[:, : tk.ROWS, tk.MOVES : tk.MOVES + 4], tokens.new_zeros(b, 1, 4)], 1
         ).round().long()
+        # Per-move scalar features already encoded in vgc-tokens: PP (59..63), disabled (63..67), BP (71..75), prio (75..79).
+        own_tok = tokens[:, : tk.ROWS]
+        m_feats = torch.stack(
+            [own_tok[..., 59:63], own_tok[..., 63:67], own_tok[..., 71:75], own_tok[..., 75:79]], -1
+        )  # (B, 6, 4, 4)
+        own_mfeats = torch.cat([m_feats, tokens.new_zeros(b, 1, 4, 4)], 1)  # (B, 7, 4, 4)
         # Targets: 0 none, 1/2 foe slots, 3/4 own slots (absolute).
         tgt_rows_h = torch.stack(
             [
@@ -251,38 +294,63 @@ class VgcNet(nn.Module):
             ],
             1,
         )  # (B, 5, d)
-        tgt_p = self.a_target(tgt_rows_h)
+        tgt_p = self.a_target(tgt_rows_h)  # (B, 5, d)
         sw_p = self.a_switch(own_h)  # (B, 7, d), index 6 = not a switch
-        # Everything that does not depend on the user, gathered per action: (B, A, d).
-        base = tgt_p[:, self.idx_target] + sw_p[:, self.idx_switch] + self.a_static(self.idx_static)[None].to(h.dtype)
-        return own_h, own_rows, own_ids, base
+        static = self.a_static(self.idx_static).to(h.dtype)  # (47, d)
+        return own_h, own_rows, own_ids, own_mfeats, tgt_p, sw_p, static
 
-    def _action_vectors(self, h, tokens, slot: int, parts=None):
-        """Action representations of every slot action, (B, A, d)."""
+    def _slot_parts(self, h, tokens, slot: int, parts=None):
         b, _, d = h.shape
-        own_h, own_rows, own_ids, base = parts if parts is not None else self._action_parts(h, tokens)
+        own_h, own_rows, own_ids, own_mfeats, tgt_p, sw_p, static = (
+            parts if parts is not None else self._action_parts(h, tokens)
+        )
         user_row = own_rows[:, slot]
         user_h = own_h.gather(1, user_row[:, None, None].expand(b, 1, d)).squeeze(1)  # (B, d)
         user_moves = own_ids.gather(1, user_row[:, None, None].expand(b, 1, 4)).squeeze(1)  # (B, 4)
+        user_mf = own_mfeats.gather(1, user_row[:, None, None, None].expand(b, 1, 4, 4)).squeeze(1)  # (B, 4, 4)
         move_e = self.moves(user_moves)  # (B, 4, d)
-        move_p = self.a_move(torch.cat([move_e, user_h[:, None].expand(b, 4, d)], -1))  # (B, 4, d)
-        move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # index 4 = not a move
-        a = self.a_user(user_h)[:, None] + move_p[:, self.idx_move] + base
-        return self.a_out(a), user_h  # (B, A, d)
+        move_in = torch.cat([move_e, user_h[:, None].expand(b, 4, d), user_mf.to(move_e.dtype)], -1)
+        move_p = self.a_move(move_in)  # (B, 4, d)
+        move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # (B, 5, d), index 4 = not a move
+        user_p = self.a_user(user_h)  # (B, d)
+        return user_h, user_p, move_p, tgt_p, sw_p, static
+
+    def _bilinear_logits(self, q, user_p, move_p, tgt_p, sw_p, static, mask):
+        s_user = (user_p * q).sum(-1, keepdim=True)
+        s_move = torch.einsum("bkd,bd->bk", move_p, q)
+        s_tgt = torch.einsum("bkd,bd->bk", tgt_p, q)
+        s_sw = torch.einsum("bkd,bd->bk", sw_p, q)
+        s_stat = torch.einsum("ad,bd->ba", static, q)
+        logits = (
+            s_user
+            + s_move[:, self.idx_move]
+            + s_tgt[:, self.idx_target]
+            + s_sw[:, self.idx_switch]
+            + s_stat
+        ) / math.sqrt(self.cfg.d_model)
+        return logits.float().masked_fill(~mask, NEG)
 
     def slot0_logits(self, h, g, tokens, mask0, parts=None):
-        av0, user0 = self._action_vectors(h, tokens, 0, parts)
+        user0, user_p, move_p, tgt_p, sw_p, static = self._slot_parts(h, tokens, 0, parts)
         q = self.q0(torch.cat([g, user0], -1))
-        logits = torch.einsum("bad,bd->ba", av0, q) / math.sqrt(self.cfg.d_model)
-        return logits.float().masked_fill(~mask0, NEG), av0
+        logits = self._bilinear_logits(q, user_p, move_p, tgt_p, sw_p, static, mask0)
+        # Compact (B, 18, d) pack so slot1_logits can reconstruct a0_vec in O(1) without a (B, 47, d) tensor.
+        av0 = torch.cat([user_p[:, None], move_p, tgt_p, sw_p], 1)
+        return logits, av0
 
     def slot1_logits(self, h, g, tokens, a0, av0, mask1, parts=None):
         b, _, d = h.shape
-        av1, user1 = self._action_vectors(h, tokens, 1, parts)
-        a0_vec = av0.gather(1, a0.clamp_min(0)[:, None, None].expand(b, 1, d)).squeeze(1)
+        user1, user_p, move_p, tgt_p, sw_p, static = self._slot_parts(h, tokens, 1, parts)
+        a0c = a0.clamp_min(0)
+        a0_vec = (
+            av0[:, 0]
+            + av0[:, 1:6].gather(1, self.idx_move[a0c][:, None, None].expand(b, 1, d)).squeeze(1)
+            + av0[:, 6:11].gather(1, self.idx_target[a0c][:, None, None].expand(b, 1, d)).squeeze(1)
+            + av0[:, 11:18].gather(1, self.idx_switch[a0c][:, None, None].expand(b, 1, d)).squeeze(1)
+            + static[a0c]
+        )
         q = self.q1(torch.cat([g, user1, a0_vec], -1))
-        logits = torch.einsum("bad,bd->ba", av1, q) / math.sqrt(self.cfg.d_model)
-        return logits.float().masked_fill(~mask1, NEG)
+        return self._bilinear_logits(q, user_p, move_p, tgt_p, sw_p, static, mask1)
 
     def preview_logits(self, h, g, pmask):
         own = h[:, : tk.ROWS]  # (B, 6, d)
