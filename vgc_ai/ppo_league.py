@@ -1,0 +1,569 @@
+"""Phase 3: self-play PPO with a league, on pikapro's vectorized environment.
+
+* Two environment halves (double buffering): while one half's battles step
+  on the CPU (pikapro releases the GIL), the GPU computes the other half's
+  actions.
+* Player 0 of every battle is the learner. Player 1 is the learner too
+  (`latest_frac`, both seats train) or a frozen league snapshot chosen by
+  prioritized fictitious self-play (PFSP, weight (1 - win rate)^p).
+* Rewards: +1/-1 terminal from the engine, plus optional potential-based
+  HP shaping (coefficient annealed to 0).
+* Loss: clipped PPO surrogate, scalar value MSE (+ optional C51 head),
+  entropy bonus annealed from `ent_start` to `ent_end`, and a KL "magnet"
+  toward an anchor copy of the policy refreshed every `anchor_every`
+  updates.
+
+Training state lives in `Trainer` and is saved/restored with `save` /
+`load` so a Colab chunk can stop and resume anywhere.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import math
+import os
+import time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+
+from . import policy as pol
+from . import tokenizer as tk
+from .model import ModelConfig, VgcNet
+
+
+@dataclass
+class PPOConfig:
+    fmt: str = tk.FORMAT
+    n_envs: int = 4096  # battles in total, split over `n_buffers` halves
+    n_buffers: int = 2
+    threads: int | None = None
+    horizon: int = 32
+    max_turns: int | None = 100
+    teams: str | None = None  # directory of team export texts, else random "sets"
+    gamma: float = 0.999
+    lam: float = 0.95
+    epochs: int = 3
+    minibatch: int = 8192
+    lr: float = 3e-4
+    weight_decay: float = 0.0
+    clip: float = 0.2
+    vf_coef: float = 0.5
+    c51_coef: float = 0.0  # >0 trains the 51-atom value distribution too
+    max_grad_norm: float = 1.0
+    ent_start: float = 0.03
+    ent_end: float = 0.005
+    total_steps: int = 2_000_000_000  # env steps (battle request rounds) for schedules
+    kl_alpha: float = 0.02
+    anchor_every: int = 100
+    hp_shaping: float = 0.02
+    hp_anneal_steps: int = 500_000_000
+    latest_frac: float = 0.75
+    snapshot_every: int = 50_000_000
+    max_snapshots: int = 32
+    league_active: int = 4
+    pfsp_power: float = 2.0
+    bf16: bool = True
+    compile: bool = False
+    seed: int = 0
+    model: dict = field(default_factory=dict)  # ModelConfig overrides
+
+    def model_config(self) -> ModelConfig:
+        return ModelConfig.from_engine(**self.model)
+
+
+def _autocast(device: torch.device, enabled: bool):
+    if device.type == "cuda" and enabled:
+        return torch.autocast("cuda", dtype=torch.bfloat16)
+    return torch.autocast("cpu", enabled=False)
+
+
+def load_team_pool(fmt: str, path: str | None):
+    if not path:
+        return "sets"
+    import pikapro.rl as rl
+
+    p = Path(path)
+    if p.is_file() and p.suffix == ".json":
+        teams = json.loads(p.read_text())
+        texts = [t["text"] if isinstance(t, dict) else t for t in (teams["teams"] if isinstance(teams, dict) else teams)]
+        pool = rl.teams.from_export_texts(fmt, texts)
+    else:
+        pool = rl.teams.from_dir(fmt, p)
+    if len(pool) == 0:
+        raise ValueError(f"no valid teams in {path}: {pool.rejected[:3]}")
+    return pool
+
+
+class League:
+    """Frozen snapshots of the learner and the learner's results against them."""
+
+    def __init__(self, cfg: PPOConfig, device):
+        self.cfg = cfg
+        self.device = device
+        self.snaps: list[dict] = []  # {"id", "step", "state" (cpu), "wins", "games"}
+        self.loaded: dict[int, VgcNet] = {}
+        self.active: list[int] = []
+
+    def add(self, net: VgcNet, step: int):
+        state = {k: v.detach().to("cpu", torch.bfloat16 if v.is_floating_point() else v.dtype).clone() for k, v in net.state_dict().items()}
+        sid = (self.snaps[-1]["id"] + 1) if self.snaps else 0
+        self.snaps.append({"id": sid, "step": step, "state": state, "wins": 0.0, "games": 0.0})
+        if len(self.snaps) > self.cfg.max_snapshots:
+            self.snaps.pop(0)
+
+    def win_rate(self, s) -> float:
+        # Beta(1, 1) prior: a new snapshot starts at 0.5.
+        return (s["wins"] + 1.0) / (s["games"] + 2.0)
+
+    def weights(self):
+        p = self.cfg.pfsp_power
+        w = np.array([(1.0 - self.win_rate(s)) ** p for s in self.snaps], dtype=np.float64) + 1e-3
+        return w / w.sum()
+
+    def choose_active(self, rng: np.random.Generator, template: VgcNet):
+        """Pick the snapshots used in the next rollout and load them on the device."""
+        if not self.snaps:
+            self.active = []
+            return
+        k = min(self.cfg.league_active, len(self.snaps))
+        idx = rng.choice(len(self.snaps), size=k, replace=False, p=self.weights())
+        self.active = [self.snaps[i]["id"] for i in idx]
+        keep = {}
+        for sid in self.active:
+            net = self.loaded.get(sid)
+            if net is None:
+                s = self._by_id(sid)
+                net = copy.deepcopy(template).to(self.device)
+                net.load_state_dict({k: v.to(torch.float32) if v.is_floating_point() else v for k, v in s["state"].items()})
+                net.eval().requires_grad_(False)
+            keep[sid] = net
+        self.loaded = keep
+
+    def _by_id(self, sid):
+        for s in self.snaps:
+            if s["id"] == sid:
+                return s
+        raise KeyError(sid)
+
+    def sample_opponents(self, rng: np.random.Generator, n: int) -> np.ndarray:
+        """-1 = the learner itself, else a snapshot id from the active set."""
+        out = np.full(n, -1, dtype=np.int64)
+        if not self.active:
+            return out
+        use = rng.random(n) >= self.cfg.latest_frac
+        w = np.array([(1.0 - self.win_rate(self._by_id(s))) ** self.cfg.pfsp_power + 1e-3 for s in self.active])
+        out[use] = rng.choice(self.active, size=int(use.sum()), p=w / w.sum())
+        return out
+
+    def record(self, sid: int, learner_score: float):
+        for s in self.snaps:
+            if s["id"] == sid:
+                s["wins"] += learner_score
+                s["games"] += 1.0
+                return
+
+    def state_dict(self):
+        return {"snaps": self.snaps}
+
+    def load_state_dict(self, d):
+        self.snaps = d["snaps"]
+        self.loaded = {}
+        self.active = []
+
+
+class Half:
+    """One environment buffer of the double-buffered collector."""
+
+    def __init__(self, cfg: PPOConfig, n: int, seed: int, teams):
+        import pikapro.rl as rl
+
+        self.env = rl.VecEnv(
+            cfg.fmt,
+            n=n,
+            threads=cfg.threads,
+            seed=seed,
+            observation="tokens",
+            opponent="external",
+            teams=teams,
+            side_randomization=True,
+            max_turns=cfg.max_turns,
+        )
+        self.n = n
+        self.out = self.env.reset(seed=seed)
+        self.future = None
+        self.ep_len = np.zeros(n, dtype=np.int64)
+
+
+class Trainer:
+    def __init__(self, cfg: PPOConfig, device: str | torch.device | None = None, init_state: dict | None = None):
+        self.cfg = cfg
+        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+        if self.device.type == "cuda":
+            torch.backends.cuda.matmul.allow_tf32 = True
+            torch.backends.cudnn.allow_tf32 = True
+        torch.manual_seed(cfg.seed)
+        self.rng = np.random.default_rng(cfg.seed)
+        self.net = VgcNet(cfg.model_config()).load_action_table().to(self.device)
+        if init_state is not None:
+            self.net.load_state_dict(init_state)
+        self.anchor = copy.deepcopy(self.net).eval().requires_grad_(False)
+        self.opt = torch.optim.AdamW(self.net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay, eps=1e-5)
+        self.league = League(cfg, self.device)
+        self.env_steps = 0
+        self.updates = 0
+        self.next_snapshot = cfg.snapshot_every
+        self.atoms = torch.linspace(-1.0, 1.0, self.net.cfg.n_atoms, device=self.device)
+        self.train_forward = self.net
+        if cfg.compile:
+            self.net.encode = torch.compile(self.net.encode, dynamic=True)
+        self.halves: list[Half] | None = None
+        self.pool = ThreadPoolExecutor(max_workers=cfg.n_buffers)
+        self.recent = deque(maxlen=2000)  # finished episodes (len, learner score vs who)
+        self.metrics: dict = {}
+
+    # --------------------------------------------------------------- envs
+    def _make_envs(self):
+        cfg = self.cfg
+        teams = load_team_pool(cfg.fmt, cfg.teams)
+        per = cfg.n_envs // cfg.n_buffers
+        self.halves = [Half(cfg, per, cfg.seed * 1000 + 17 * b + self.updates, teams) for b in range(cfg.n_buffers)]
+        for h in self.halves:
+            h.opp = self.league.sample_opponents(self.rng, h.n)
+
+    # ------------------------------------------------------------ schedules
+    def frac(self) -> float:
+        return min(1.0, self.env_steps / max(1, self.cfg.total_steps))
+
+    def ent_coef(self) -> float:
+        return self.cfg.ent_start + (self.cfg.ent_end - self.cfg.ent_start) * self.frac()
+
+    def hp_coef(self) -> float:
+        if self.cfg.hp_shaping <= 0:
+            return 0.0
+        return self.cfg.hp_shaping * max(0.0, 1.0 - self.env_steps / max(1, self.cfg.hp_anneal_steps))
+
+    # ------------------------------------------------------------- rollout
+    def _act(self, h: Half):
+        """Actions for one half; returns actions (n,2,2) numpy and training data."""
+        out = h.out
+        n = h.n
+        dev = self.device
+        rows = torch.arange(n * 2, device=dev).view(n, 2)
+        opp = torch.as_tensor(h.opp, device=dev)
+        learner_rows = torch.cat([rows[:, 0], rows[:, 1][opp < 0]])
+        groups = [(self.net, learner_rows)]
+        for sid, net in self.league.loaded.items():
+            groups.append((net, rows[:, 1][opp == sid]))
+        with _autocast(dev, self.cfg.bf16):
+            act, logp, mask1 = pol.act_env(groups, out.obs, out.masks, out.min_switches, h.env.pair_mask, dev)
+        return act, logp, mask1
+
+    @torch.no_grad()
+    def _values(self, obs_t: torch.Tensor) -> torch.Tensor:
+        """obs_t (n, 2, TOKENS, TOKEN) -> learner critic values (n, 2)."""
+        crit = tk.critic_tokens_torch(obs_t)
+        n = obs_t.shape[0]
+        with _autocast(self.device, self.cfg.bf16):
+            v, _ = self.net.value(crit.view(n * 2, tk.TOKENS, tk.TOKEN))
+        return v.float().view(n, 2)
+
+    def collect(self):
+        cfg = self.cfg
+        if self.halves is None:
+            self._make_envs()
+        self.net.eval()
+        self.league.choose_active(self.rng, self.net)
+        for h in self.halves:
+            # Seats of a snapshot that left the active set go back to the learner.
+            stale = (h.opp >= 0) & ~np.isin(h.opp, self.league.active)
+            h.opp[stale] = -1
+        T, dev = cfg.horizon, self.device
+        n = cfg.n_envs // cfg.n_buffers * cfg.n_buffers
+        B = len(self.halves)
+        per = self.halves[0].n
+        buf = {
+            "obs": torch.zeros(T, n, 2, tk.TOKENS, tk.TOKEN, device=dev),
+            "masks": torch.zeros(T, n, 2, self.halves[0].env.mask_width, dtype=torch.bool, device=dev),
+            "mask1": torch.zeros(T, n, 2, pol.SLOT, dtype=torch.bool, device=dev),
+            "act": torch.zeros(T, n, 2, 2, dtype=torch.long, device=dev),
+            "logp": torch.zeros(T, n, 2, device=dev),
+            "value": torch.zeros(T, n, 2, device=dev),
+            "reward": torch.zeros(T, n, 2, device=dev),
+            "done": torch.zeros(T, n, dtype=torch.bool, device=dev),
+            "valid": torch.zeros(T, n, 2, dtype=torch.bool, device=dev),
+            "learn": torch.zeros(T, n, 2, dtype=torch.bool, device=dev),
+            "phi": torch.zeros(T + 1, n, 2, device=dev),
+            "reset": torch.zeros(T, n, dtype=torch.bool, device=dev),
+        }
+        t0 = time.perf_counter()
+        for t in range(T):
+            for b, h in enumerate(self.halves):
+                sl = slice(b * per, (b + 1) * per)
+                if h.future is not None:
+                    h.out = h.future.result()
+                    h.future = None
+                    self._after_step(buf, t - 1, sl, h)
+                out = h.out
+                obs_t = torch.as_tensor(out.obs, device=dev).view(per, 2, tk.TOKENS, tk.TOKEN)
+                pre_done = torch.as_tensor(out.done, device=dev)
+                valid = torch.as_tensor(out.needs_action, device=dev) & ~pre_done[:, None]
+                learn = valid.clone()
+                learn[:, 1] &= torch.as_tensor(h.opp < 0, device=dev)
+                act, logp, mask1 = self._act(h)
+                buf["obs"][t, sl] = obs_t
+                buf["masks"][t, sl] = torch.as_tensor(out.masks, device=dev)
+                buf["mask1"][t, sl] = mask1
+                buf["act"][t, sl] = torch.as_tensor(act, device=dev)
+                buf["logp"][t, sl] = logp.float()
+                buf["value"][t, sl] = self._values(obs_t)
+                buf["valid"][t, sl] = valid
+                buf["learn"][t, sl] = learn
+                buf["reset"][t, sl] = pre_done
+                buf["phi"][t, sl] = tk.hp_potential(obs_t.view(per * 2, tk.TOKENS, tk.TOKEN)).view(per, 2)
+                act = np.ascontiguousarray(act, dtype=np.int64)
+                h.future = self.pool.submit(h.env.step, act)
+        for b, h in enumerate(self.halves):
+            sl = slice(b * per, (b + 1) * per)
+            h.out = h.future.result()
+            h.future = None
+            self._after_step(buf, T - 1, sl, h)
+        # Bootstrap values from the observation after the rollout.
+        last = []
+        for b, h in enumerate(self.halves):
+            obs_t = torch.as_tensor(h.out.obs, device=dev).view(per, 2, tk.TOKENS, tk.TOKEN)
+            last.append(self._values(obs_t))
+            buf["phi"][T, b * per : (b + 1) * per] = tk.hp_potential(obs_t.view(per * 2, tk.TOKENS, tk.TOKEN)).view(per, 2)
+        buf["last_value"] = torch.cat(last, 0)
+        steps = T * n
+        self.env_steps += steps
+        self.metrics["collect_s"] = time.perf_counter() - t0
+        self.metrics["env_steps_per_s"] = steps / self.metrics["collect_s"]
+        return buf
+
+    def _after_step(self, buf, t, sl, h: Half):
+        out = h.out
+        dev = self.device
+        buf["reward"][t, sl] = torch.as_tensor(out.reward, device=dev)
+        done = torch.as_tensor(out.done, device=dev)
+        buf["done"][t, sl] = done
+        h.ep_len += 1
+        if out.done.any():
+            idx = np.nonzero(out.done)[0]
+            for e in idx:
+                w = int(out.winner[e])
+                score = 1.0 if w == 0 else (0.0 if w == 1 else 0.5)
+                sid = int(h.opp[e])
+                self.recent.append((int(h.ep_len[e]), score, sid, int(out.end_reason[e])))
+                if sid >= 0:
+                    self.league.record(sid, score)
+            h.ep_len[idx] = 0
+            # The next step starts a new episode: pick its opponent now.
+            h.opp[idx] = self.league.sample_opponents(self.rng, len(idx))
+
+    # ----------------------------------------------------------------- GAE
+    @torch.no_grad()
+    def advantages(self, buf):
+        cfg = self.cfg
+        T = cfg.horizon
+        c = self.hp_coef()
+        reward = buf["reward"].clone()
+        if c > 0:
+            phi, phi_next = buf["phi"][:-1], buf["phi"][1:].clone()
+            done = buf["done"][:, :, None]
+            phi_next = torch.where(done, torch.zeros_like(phi_next), phi_next)
+            shaped = c * (cfg.gamma * phi_next - phi)
+            # No shaping on the step that resets a finished battle.
+            shaped = torch.where(buf["reset"][:, :, None], torch.zeros_like(shaped), shaped)
+            reward = reward + shaped
+        adv = torch.zeros_like(reward)
+        next_v = buf["last_value"].clone()
+        next_adv = torch.zeros_like(next_v)
+        pend = torch.zeros_like(next_v)
+        for t in reversed(range(T)):
+            done = buf["done"][t][:, None].expand_as(next_v)
+            next_v = torch.where(done, torch.zeros_like(next_v), next_v)
+            next_adv = torch.where(done, torch.zeros_like(next_adv), next_adv)
+            pend = torch.where(done, torch.zeros_like(pend), pend)
+            pend = pend + reward[t]
+            valid = buf["valid"][t]
+            delta = pend + cfg.gamma * next_v - buf["value"][t]
+            a = delta + cfg.gamma * cfg.lam * next_adv
+            adv[t] = torch.where(valid, a, torch.zeros_like(a))
+            next_v = torch.where(valid, buf["value"][t], next_v)
+            next_adv = torch.where(valid, a, next_adv)
+            pend = torch.where(valid, torch.zeros_like(pend), pend)
+        buf["adv"] = adv
+        buf["ret"] = adv + buf["value"]
+
+    # -------------------------------------------------------------- update
+    def _c51_target(self, ret):
+        z = ret.clamp(-1.0, 1.0)
+        n = self.atoms.numel()
+        pos = (z + 1.0) / 2.0 * (n - 1)
+        lo = pos.floor().long().clamp(0, n - 1)
+        hi = (lo + 1).clamp(max=n - 1)
+        w_hi = pos - lo.float()
+        tgt = torch.zeros(z.shape[0], n, device=z.device)
+        tgt.scatter_add_(1, lo[:, None], (1 - w_hi)[:, None])
+        tgt.scatter_add_(1, hi[:, None], w_hi[:, None])
+        return tgt
+
+    def update(self, buf):
+        cfg = self.cfg
+        dev = self.device
+        self.net.train()
+        idx = buf["learn"].nonzero(as_tuple=False)  # (N, 3): t, env, player
+        N = idx.shape[0]
+        if N == 0:
+            return
+        ent_coef = self.ent_coef()
+        stats = {"loss_pi": 0.0, "loss_v": 0.0, "entropy": 0.0, "kl_old": 0.0, "kl_anchor": 0.0, "clipfrac": 0.0}
+        nb = 0
+        mb = min(cfg.minibatch, N)
+        for _ in range(cfg.epochs):
+            perm = torch.randperm(N, device=dev)
+            for s in range(0, N - mb + 1, mb):
+                j = idx[perm[s : s + mb]]
+                t, e, p = j[:, 0], j[:, 1], j[:, 2]
+                tokens = buf["obs"][t, e, p]
+                crit = tk.critic_from_pair(tokens, buf["obs"][t, e, 1 - p])
+                masks = buf["masks"][t, e, p]
+                mask1 = buf["mask1"][t, e, p]
+                act = buf["act"][t, e, p]
+                old_logp = buf["logp"][t, e, p]
+                adv = buf["adv"][t, e, p]
+                ret = buf["ret"][t, e, p]
+                adv = (adv - adv.mean()) / (adv.std() + 1e-8)
+                with _autocast(dev, cfg.bf16):
+                    logp, entropy, heads, _ = pol.evaluate_logp(self.net, tokens, masks, mask1, act)
+                    v, v_logits = self.net.value(crit)
+                    with torch.no_grad():
+                        _, _, a_heads, _ = pol.evaluate_logp(self.anchor, tokens, masks, mask1, act)
+                logp, entropy, v = logp.float(), entropy.float(), v.float()
+                ratio = (logp - old_logp).exp()
+                s1 = ratio * adv
+                s2 = ratio.clamp(1 - cfg.clip, 1 + cfg.clip) * adv
+                loss_pi = -torch.min(s1, s2).mean()
+                loss_v = F.mse_loss(v, ret.clamp(-1.5, 1.5))
+                loss = loss_pi + cfg.vf_coef * loss_v - ent_coef * entropy.mean()
+                if cfg.c51_coef > 0:
+                    tgt = self._c51_target(ret)
+                    loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
+                kl_a = pol.kl_to(tuple(x.float() if x.is_floating_point() else x for x in a_heads), tuple(x.float() if x.is_floating_point() else x for x in heads)).mean()
+                if cfg.kl_alpha > 0:
+                    loss = loss + cfg.kl_alpha * kl_a
+                self.opt.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(self.net.parameters(), cfg.max_grad_norm)
+                self.opt.step()
+                with torch.no_grad():
+                    stats["loss_pi"] += loss_pi.item()
+                    stats["loss_v"] += loss_v.item()
+                    stats["entropy"] += entropy.mean().item()
+                    stats["kl_old"] += (old_logp - logp).mean().item()
+                    stats["kl_anchor"] += kl_a.item()
+                    stats["clipfrac"] += ((ratio - 1).abs() > cfg.clip).float().mean().item()
+                nb += 1
+        self.updates += 1
+        if self.updates % cfg.anchor_every == 0:
+            self.anchor.load_state_dict(self.net.state_dict())
+        if self.env_steps >= self.next_snapshot:
+            self.league.add(self.net, self.env_steps)
+            self.next_snapshot += cfg.snapshot_every
+        for k in stats:
+            stats[k] /= max(1, nb)
+        stats.update(decisions=N, ent_coef=ent_coef, hp_coef=self.hp_coef())
+        self.metrics.update(stats)
+
+    def iterate(self):
+        """One rollout and one PPO update; returns the metrics row."""
+        t0 = time.perf_counter()
+        buf = self.collect()
+        self.advantages(buf)
+        t1 = time.perf_counter()
+        self.update(buf)
+        self.metrics["update_s"] = time.perf_counter() - t1
+        self.metrics["iter_s"] = time.perf_counter() - t0
+        del buf
+        return self.log_row()
+
+    def log_row(self):
+        row = {"time": time.time(), "env_steps": self.env_steps, "updates": self.updates, **self.metrics}
+        if self.recent:
+            r = np.array(self.recent, dtype=np.float64)
+            row["ep_len"] = float(r[:, 0].mean())
+            vs = r[:, 2] >= 0
+            if vs.any():
+                row["win_vs_league"] = float(r[vs, 1].mean())
+            row["turn_limit_frac"] = float((r[:, 3] >= 2).mean())
+        row["league"] = [{"id": s["id"], "step": s["step"], "win": round(self.league.win_rate(s), 3), "games": s["games"]} for s in self.league.snaps[-8:]]
+        return row
+
+    # --------------------------------------------------------- checkpoints
+    def state_dict(self):
+        return {
+            "cfg": asdict(self.cfg),
+            "model": self.net.state_dict(),
+            "anchor": self.anchor.state_dict(),
+            "opt": self.opt.state_dict(),
+            "league": self.league.state_dict(),
+            "env_steps": self.env_steps,
+            "updates": self.updates,
+            "next_snapshot": self.next_snapshot,
+            "rng": self.rng.bit_generator.state,
+            "torch_rng": torch.get_rng_state(),
+        }
+
+    def save(self, path: str | os.PathLike):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        torch.save(self.state_dict(), tmp)
+        os.replace(tmp, path)
+
+    def load(self, path: str | os.PathLike):
+        d = torch.load(path, map_location=self.device, weights_only=False)
+        self.net.load_state_dict(d["model"])
+        self.anchor.load_state_dict(d["anchor"])
+        self.opt.load_state_dict(d["opt"])
+        self.league.load_state_dict(d["league"])
+        self.env_steps = d["env_steps"]
+        self.updates = d["updates"]
+        self.next_snapshot = d["next_snapshot"]
+        self.rng.bit_generator.state = d["rng"]
+        torch.set_rng_state(d["torch_rng"])
+        self.halves = None  # environments restart from new battles
+
+    def close(self):
+        self.pool.shutdown(wait=True)
+
+
+@torch.no_grad()
+def evaluate_builtin(net: VgcNet, opponent: str = "simple_heuristics", battles: int = 512, n: int = 256, seed: int = 12345,
+                     teams="sets", greedy: bool = False, device=None, fmt: str = tk.FORMAT, bf16: bool = True):
+    """Win rate of `net` (player 0) against a built-in pikapro policy."""
+    import pikapro.rl as rl
+
+    device = torch.device(device or next(net.parameters()).device)
+    env = rl.VecEnv(fmt, n=n, seed=seed, observation="tokens", opponent=opponent, teams=teams, side_randomization=True, max_turns=100)
+    out = env.reset(seed=seed)
+    net.eval()
+    rows = torch.arange(0, n * 2, 2, device=device)
+    wins = ties = games = 0
+    while games < battles:
+        with _autocast(device, bf16):
+            act, _, _ = pol.act_env([(net, rows)], out.obs, out.masks, out.min_switches, env.pair_mask, device, greedy=greedy)
+        out = env.step(np.ascontiguousarray(act[:, 0], dtype=np.int64))
+        if out.done.any():
+            w = out.winner[out.done]
+            wins += int((w == 0).sum())
+            ties += int((w == 2).sum())
+            games += int(out.done.sum())
+    return {"opponent": opponent, "games": games, "win_rate": (wins + 0.5 * ties) / max(1, games)}

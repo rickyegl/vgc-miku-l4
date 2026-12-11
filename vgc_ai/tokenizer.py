@@ -27,6 +27,7 @@ ID_SLOTS = 7
 SPECIES, ITEM, ABILITY, MOVES = 0, 1, 2, 3
 PRESENT, OWN, ACTIVE, FAINTED, HP = 7, 8, 9, 10, 11
 SLOT = 44
+BROUGHT, REVEALED, PREVIEWED = 46, 47, 48
 TOKEN_KIND = 127
 # A float free in every token, set to 1 on foe tokens of a critic
 # observation (ground truth); always 0 in actor observations.
@@ -126,3 +127,36 @@ class ActionTable:
         self.switch = np.asarray(t["switch"][:n], dtype=np.int64)
         self.preview_orders = np.asarray(t["preview_orders"], dtype=np.int64)  # (360, 4)
         self.mask_width = self.active * self.slot_size + self.preview_size
+
+
+def critic_from_pair(own, foe):
+    """Critic tokens of one player from its own and its opponent's actor tokens.
+
+    `own`, `foe`: torch (B, TOKENS, TOKEN). Same result as `critic_tokens` for
+    the player whose view is `own`.
+    """
+    out = own.clone()
+    truth = foe[:, :ROWS].clone()
+    truth[..., OWN] = 0.0
+    truth[..., TRUTH] = (truth[..., PRESENT] > 0).to(truth.dtype)
+    out[:, ROWS : 2 * ROWS] = truth
+    return out
+
+
+def torch_where(cond, x):
+    return x * cond.to(x.dtype)
+
+
+def hp_potential(tokens):
+    """Public HP potential: own HP left over the 4 brought minus the foe's, in [-1, 1], (B,).
+
+    The foe's unrevealed brought Pokemon count as full HP (4 brought minus
+    the revealed ones).
+    """
+    own = tokens[:, :ROWS]
+    foe = tokens[:, ROWS : 2 * ROWS]
+    own_hp = (own[..., HP] * (own[..., BROUGHT] > 0)).sum(-1)
+    rev = (foe[..., REVEALED] > 0) & (foe[..., PRESENT] > 0)
+    foe_hp = (foe[..., HP] * rev).sum(-1) + (4 - rev.sum(-1)).clamp_min(0)
+    started = (own[..., BROUGHT] > 0).any(-1)
+    return torch_where(started, (own_hp - foe_hp) / 4.0)
