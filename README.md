@@ -16,13 +16,13 @@ every number in it was measured in this repo unless marked otherwise.
 |---|---|---|
 | 0. Engine parity | 0 divergences over 10,000 Reg M-C turns vs Showdown | **pass**: 12,898 turns, 800 battles, 0 divergences, draw for draw (`runs/parity/parity_report.json`) |
 | 0. Engine speed | >= 3,000 battles/s on one core; >= 15k env steps/s vectorized | **pass**: 6,506 battles/s on one core; 87,141 env steps/s on 4 cores with token observations for both players (`runs/parity/bench_env.json`) |
-| 1. Model | 8.0M to 10.5M params | **pass**: 10.39M (`tests/test_model.py`) |
+| 1. Model | 8.0M to 10.5M params | **pass**: 10.11M, MoE feed-forward (4 experts) with grouped-query attention (`tests/test_model.py`) |
 | 1. Fog of war | actor logit delta exactly 0.0 when hidden foe info changes | **pass** (`tests/test_fog_of_war.py`) |
 | 1. Compile | bf16 fwd+bwd at batch 4096 under `torch.compile` | **pass on CPU** at batch 128, fp32 (compiled loss equals eager); the bf16 batch-4096 run needs the L4 (`scripts/check_compile.py`) |
 | 2. Team pool | 300 to 1,000 teams, 10 to 20% perturbed, >= 10% anti-bot archetypes, no leakage | **pass**: 600 valid teams (360 generated, 150 perturbed, 90 archetype = 15% over 10 archetypes); 0 leaks and 0 near-duplicates vs the 50 held-out eval teams (`scripts/check_team_leakage.py`) |
 | 2. Usage priors | per-species set, item, ability, move, spread and tera priors | **done**: 278 species (`data/usage_priors/regmc_priors.json`); Smogon chaos stats can be merged in with `--smogon` |
 | 2. BC warm start | optional, `--init-mode bc` | **done**: clones the built-in heuristic (`scripts/train_bc.py`); no human replays were reachable here |
-| 3. PPO league | trainer, league, KL magnet, resumable chunks | **done, learning on CPU**: a 12-minute tiny-model smoke run reaches 98% vs random and 38% vs the heuristic. The L4 run needs your Google sign-in (below) |
+| 3. PPO league | trainer, league, KL magnet, resumable chunks | **training on the L4**: 102.9M steps in 3.9 hours at about 8,200 steps/s; 85% vs the heuristic (greedy, 50 held-out Reg M-C teams, 1,033 games), 82% sampled, 99.6% vs random (`runs/l4_v2`, not in git). Equal-time comparison of trainer variants: `benchmarks/arch3_bench` |
 | 4. Belief + Nash search | K seeds, reveal and speed constraints, top-M x top-M matrix, RM+, 85/15 mix, depth 2 at <= 4 mons | **done**: on the smoke model, search lifts the heuristic win rate from 38% to 56% and beats the raw policy 64% head to head (`runs/gauntlet_smoke/report.json`, 50 games each) |
 | 5. OSS gauntlet | Nolelle >= 70%, openVGCengine >= 65%, vgc-bench >= 75%, vgc.bot and heuristic >= 90% | **harness done** (`benchmarks/run_oss_gauntlet.py`, `vgc_ai/showdown_client.py`); waits on a trained L4 checkpoint |
 | 5.4 Live ladder, pkmn.ai | | **gated**: needs the owner's go-ahead and Showdown account |
@@ -131,6 +131,12 @@ python scripts/bench_env.py --threads 1 4
 * **Search budget.** The plan's K = 64 seeds and M = 24 candidates per side
   are the defaults (`SearchConfig`); on CPU the smoke gauntlet ran with
   K = 4 and M = 6 to finish in minutes.
+* **Trainer setup chosen by an equal-time L4 benchmark** (`benchmarks/arch3_bench`):
+  one PPO epoch over every sample, Muon for matrices, a critic that reads the
+  actor's hidden state (`fast_critic`), a bilinear action head, and an MoE +
+  GQA model. After 30 minutes from scratch it won 69% vs the heuristic,
+  against 54% for the plan's 2-epoch AdamW setup. Using half the samples per
+  update (`train_frac 0.5`) was faster but learned less (59%), so it is off.
 * **Metrics.** `metrics.jsonl` logs env steps/s, GPU utilisation, explained
   variance, approximate KL, entropy, win rate vs the league and periodic
   win rate vs the heuristic; team-preview win rate is not split out.
