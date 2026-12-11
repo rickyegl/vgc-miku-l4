@@ -34,8 +34,10 @@ from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin  # noqa: E402
 
 PRESETS = {
     # The plan's L4 configuration.
-    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=4096, epochs=1, train_frac=0.5, fast_critic=True, optimizer="muon", bf16=True, compile=True,
-               # epochs 2, not the plan's 3: same GPU time per hour buys ~35% more fresh self-play data
+    # One epoch over all samples (train_frac 1.0), Muon, fast critic, MoE + GQA model: the best of the
+    # equal-time L4 benchmark (benchmarks/arch3_bench: 69% greedy vs heuristic after 30 minutes, vs 54% for
+    # the old preset and 59% for train_frac 0.5, whose policy stayed far less decided).
+    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=4096, epochs=1, train_frac=1.0, fast_critic=True, optimizer="muon", bf16=True, compile=True,
                compile_update=True,  # fastest on the L4 (runs/l4_smoke_results/update_bench_l4_round2.json)
                threads=10),  # leave 2 of the 12 vCPUs for the notebook kernel so polls answer
     # A CPU smoke test: tiny model, a few hundred battles.
