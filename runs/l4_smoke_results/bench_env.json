@@ -1,0 +1,22 @@
+{
+  "env": [
+    {
+      "threads": 12,
+      "n": 4096,
+      "env_steps_per_s": 78873.82295688697,
+      "battles_per_s": 5460.606529540826
+    }
+  ],
+  "engine": {
+    "engine_single_thread_battles_per_s": 3637.3795300126994,
+    "raw": {
+      "battles": 2000,
+      "turns": 18968,
+      "decisions": 49434,
+      "p1_wins": 987,
+      "p2_wins": 1013,
+      "ties": 0,
+      "elapsed": 0.549846389
+    }
+  }
+}

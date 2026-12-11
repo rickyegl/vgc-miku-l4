@@ -20,7 +20,7 @@ RUN="runs/l4"
 PRESET="l4"
 POLL=300
 SMOKE=0
-AUTH_FLAG="--auth=adc"
+AUTH_FLAG="${COLAB_AUTH_FLAG---auth=adc}"
 EXTRA=()
 
 while [ $# -gt 0 ]; do
@@ -80,7 +80,7 @@ if [ -f "$RUN/latest.pt" ]; then
 fi
 
 # 3. Rust, maturin, engine wheel, env benchmark.
-colab $AUTH_FLAG exec -s "$SESSION" -f scripts/colab_bootstrap.py
+colab $AUTH_FLAG exec -s "$SESSION" --timeout 1800 -f scripts/colab_bootstrap.py
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
 ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams /content/vgc/data/teams/regmc_train_pool.json "${EXTRA[@]}")
@@ -119,7 +119,7 @@ colab $AUTH_FLAG exec -s "$SESSION" -f "$TMP/launch.py"
 # 5. Poll until the chunk finishes; pull the checkpoint every poll.
 while :; do
   sleep "$POLL"
-  OUT="$(colab $AUTH_FLAG exec -s "$SESSION" -f "$TMP/poll.py" 2>&1 || true)"
+  OUT="$(colab $AUTH_FLAG exec -s "$SESSION" --timeout 120 -f "$TMP/poll.py" 2>&1 || true)"
   echo "$OUT" | tail -n 6
   pull
   if echo "$OUT" | grep -q '"alive": false'; then log "chunk process ended"; break; fi

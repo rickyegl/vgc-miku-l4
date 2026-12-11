@@ -1,0 +1,9 @@
+W1211 12:46:53.423000 2440 torch/_inductor/utils.py:1806] [0/0_1] Not enough SMs to use max_autotune_gemm mode
+upd 1 steps 131,072 sps 4,113 pi -0.0056 v 0.4636 ent 3.617 ep_len 14.8 eval -
+upd 2 steps 262,144 sps 14,609 pi -0.0087 v 0.4383 ent 3.423 ep_len 14.9 eval -
+upd 3 steps 393,216 sps 14,641 pi -0.0101 v 0.4281 ent 3.402 ep_len 15.0 eval -
+upd 4 steps 524,288 sps 14,737 pi -0.0116 v 0.3933 ent 3.377 ep_len 14.8 eval -
+upd 5 steps 655,360 sps 14,683 pi -0.0109 v 0.3509 ent 3.372 ep_len 14.2 eval -
+upd 6 steps 786,432 sps 14,615 pi -0.0108 v 0.3700 ent 3.319 ep_len 14.2 eval -
+upd 7 steps 917,504 sps 14,627 pi -0.0097 v 0.3705 ent 3.282 ep_len 14.1 eval -
+chunk done
