@@ -141,6 +141,13 @@ class VgcNet(nn.Module):
         )
         self._tables_loaded = False
         self.apply(self._init)
+        # The action tables are non-persistent buffers (they come from the
+        # engine, not the checkpoint): load them at construction so every
+        # net, including one rebuilt from a checkpoint, can act.
+        try:
+            self.load_action_table()
+        except ImportError:
+            pass
 
     @staticmethod
     def _init(m):

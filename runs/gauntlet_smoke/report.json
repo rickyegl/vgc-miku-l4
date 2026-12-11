@@ -1,21 +1,21 @@
 {
   "checkpoint": "/tmp/smoke/ckpt/latest.pt",
   "teams": "/home/user/vgc-miku-l4/benchmarks/team_pools/regmc_eval_50.json",
-  "pairs": 15,
-  "seconds": 389.38661789894104,
+  "pairs": 25,
+  "seconds": 353.9504187107086,
   "results": [
     {
       "agent": "raw",
       "opponent": "simple_heuristics",
-      "games": 30,
-      "win_rate": 0.03333333333333333,
+      "games": 50,
+      "win_rate": 0.38,
       "ci95": [
-        0.0059084379948573795,
-        0.16670751396958874
+        0.2586259584257722,
+        0.5184980497760643
       ],
-      "mean_turns": 4.766666666666667,
+      "mean_turns": 4.86,
       "end_reasons": {
-        "AllFainted": 30
+        "AllFainted": 50
       },
       "gate": 0.9,
       "gate_pass": false
@@ -23,29 +23,29 @@
     {
       "agent": "raw",
       "opponent": "random",
-      "games": 30,
-      "win_rate": 0.4666666666666667,
+      "games": 50,
+      "win_rate": 0.98,
       "ci95": [
-        0.30232127224128236,
-        0.6385798671847496
+        0.8950431352816304,
+        0.9964608319110235
       ],
-      "mean_turns": 9.4,
+      "mean_turns": 6.04,
       "end_reasons": {
-        "AllFainted": 30
+        "AllFainted": 50
       }
     },
     {
       "agent": "search",
       "opponent": "simple_heuristics",
-      "games": 30,
-      "win_rate": 0.23333333333333334,
+      "games": 50,
+      "win_rate": 0.56,
       "ci95": [
-        0.11792239210501232,
-        0.40928672330324267
+        0.4230578680014353,
+        0.6883801278976466
       ],
-      "mean_turns": 4.833333333333333,
+      "mean_turns": 4.84,
       "end_reasons": {
-        "AllFainted": 30
+        "AllFainted": 50
       },
       "gate": 0.9,
       "gate_pass": false
@@ -53,29 +53,29 @@
     {
       "agent": "search",
       "opponent": "random",
-      "games": 30,
-      "win_rate": 0.7666666666666667,
+      "games": 50,
+      "win_rate": 0.96,
       "ci95": [
-        0.5907132766967574,
-        0.8820776078949878
+        0.8653966212204534,
+        0.9889613473391734
       ],
-      "mean_turns": 9.566666666666666,
+      "mean_turns": 4.58,
       "end_reasons": {
-        "AllFainted": 30
+        "AllFainted": 50
       }
     },
     {
       "agent": "search",
       "opponent": "raw",
-      "games": 30,
-      "win_rate": 0.6333333333333333,
+      "games": 50,
+      "win_rate": 0.64,
       "ci95": [
-        0.45513246433604937,
-        0.7812629779598231
+        0.5014076201030195,
+        0.7586143703281711
       ],
-      "mean_turns": 10.133333333333333,
+      "mean_turns": 5.36,
       "end_reasons": {
-        "AllFainted": 30
+        "AllFainted": 50
       }
     }
   ]

@@ -1,0 +1,38 @@
+{
+  "checkpoint": "/tmp/bc/model.pt",
+  "teams": "/home/user/vgc-miku-l4/benchmarks/team_pools/regmc_eval_50.json",
+  "pairs": 25,
+  "seconds": 4.005442142486572,
+  "results": [
+    {
+      "agent": "raw",
+      "opponent": "simple_heuristics",
+      "games": 50,
+      "win_rate": 0.2,
+      "ci95": [
+        0.11243629945973886,
+        0.3303737210448524
+      ],
+      "mean_turns": 4.78,
+      "end_reasons": {
+        "AllFainted": 50
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "raw",
+      "opponent": "random",
+      "games": 50,
+      "win_rate": 0.9,
+      "ci95": [
+        0.7863950966521162,
+        0.956524876008429
+      ],
+      "mean_turns": 5.9,
+      "end_reasons": {
+        "AllFainted": 50
+      }
+    }
+  ]
+}

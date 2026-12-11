@@ -85,6 +85,7 @@ def main():
         if not args.bc_checkpoint:
             raise SystemExit("--init-mode bc needs --bc-checkpoint")
         init = torch.load(args.bc_checkpoint, map_location="cpu", weights_only=True)
+        init = init.get("model", init)  # scripts/train_bc.py saves {"model": state_dict, ...}
     tr = Trainer(cfg, device=args.device, init_state=init)
     if latest.exists():
         tr.load(latest)
