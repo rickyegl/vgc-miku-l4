@@ -344,11 +344,15 @@ class Trainer:
             "reset": torch.zeros(T, n, dtype=torch.bool, device=dev),
         }
         t0 = time.perf_counter()
+        self._engine_s = []  # seconds inside env.step (pool threads; overlaps the GPU work of the other half)
+        wait_s = 0.0  # seconds the main thread sat waiting for the engine
         for t in range(T):
             for b, h in enumerate(self.halves):
                 sl = slice(b * per, (b + 1) * per)
                 if h.future is not None:
+                    tw = time.perf_counter()
                     h.out = h.future.result()
+                    wait_s += time.perf_counter() - tw
                     h.future = None
                     self._after_step(buf, t - 1, sl, h)
                 out = h.out
@@ -369,10 +373,12 @@ class Trainer:
                 buf["reset"][t, sl] = pre_done
                 buf["phi"][t, sl] = tk.hp_potential(obs_t.view(per * 2, tk.TOKENS, tk.TOKEN)).view(per, 2)
                 act = np.ascontiguousarray(act, dtype=np.int64)
-                h.future = self.pool.submit(h.env.step, act)
+                h.future = self.pool.submit(self._timed_step, h.env, act)
         for b, h in enumerate(self.halves):
             sl = slice(b * per, (b + 1) * per)
+            tw = time.perf_counter()
             h.out = h.future.result()
+            wait_s += time.perf_counter() - tw
             h.future = None
             self._after_step(buf, T - 1, sl, h)
         # Bootstrap values from the observation after the rollout.
@@ -386,7 +392,15 @@ class Trainer:
         self.env_steps += steps
         self.metrics["collect_s"] = time.perf_counter() - t0
         self.metrics["env_steps_per_s"] = steps / self.metrics["collect_s"]
+        self.metrics["collect_engine_s"] = float(sum(self._engine_s))
+        self.metrics["collect_wait_s"] = wait_s
         return buf
+
+    def _timed_step(self, env, act):
+        t = time.perf_counter()
+        out = env.step(act)
+        self._engine_s.append(time.perf_counter() - t)
+        return out
 
     def _after_step(self, buf, t, sl, h: Half):
         out = h.out
