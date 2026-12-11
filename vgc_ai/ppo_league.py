@@ -52,6 +52,9 @@ class PPOConfig:
     epochs: int = 3
     minibatch: int = 8192
     micro_batch: int = 0  # >0: split each minibatch into chunks with gradient accumulation (saves GPU memory)
+    anchor_once: bool = True  # anchor (KL magnet) log-probs once per rollout, not once per epoch
+    fused_encode: bool = True  # actor and critic tokens through the trunk in one batch
+    compile_update: bool = False  # torch.compile the per-micro-batch loss (static shapes)
     lr: float = 3e-4
     weight_decay: float = 0.0
     clip: float = 0.2
@@ -416,6 +419,56 @@ class Trainer:
         tgt.scatter_add_(1, hi[:, None], w_hi[:, None])
         return tgt
 
+    def _micro_loss(self, net, anchor, tokens, crit, masks, mask1, act, old_logp, adv, ret, ent_coef, a_heads):
+        """PPO loss of one micro-batch and its stats (a (6,) tensor, no host sync)."""
+        cfg = self.cfg
+        with _autocast(self.device, cfg.bf16):
+            if cfg.fused_encode:
+                b = tokens.shape[0]
+                h_all, g_all = net.encode(torch.cat([tokens, crit], 0))
+                logp, entropy, heads, _ = pol.evaluate_logp_from(net, h_all[:b], g_all[:b], tokens, masks, mask1, act)
+                v, v_logits = net.value_from_g(g_all[b:])
+            else:
+                logp, entropy, heads, _ = pol.evaluate_logp(net, tokens, masks, mask1, act)
+                v, v_logits = net.value(crit)
+            if a_heads is None:
+                with torch.no_grad():
+                    _, _, a_heads, _ = pol.evaluate_logp(anchor, tokens, masks, mask1, act)
+        logp, entropy, v = logp.float(), entropy.float(), v.float()
+        ratio = (logp - old_logp).exp()
+        s1 = ratio * adv
+        s2 = ratio.clamp(1 - cfg.clip, 1 + cfg.clip) * adv
+        loss_pi = -torch.min(s1, s2).mean()
+        loss_v = F.mse_loss(v, ret.clamp(-1.5, 1.5))
+        loss = loss_pi + cfg.vf_coef * loss_v - ent_coef * entropy.mean()
+        if cfg.c51_coef > 0:
+            tgt = self._c51_target(ret)
+            loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
+        fl = lambda xs: tuple(x.float() if x.is_floating_point() else x for x in xs)  # noqa: E731
+        kl_a = pol.kl_to(fl(a_heads), fl(heads)).mean()
+        if cfg.kl_alpha > 0:
+            loss = loss + cfg.kl_alpha * kl_a
+        stats = torch.stack([loss_pi, loss_v, entropy.mean(), (old_logp - logp).mean(), kl_a,
+                             ((ratio - 1).abs() > cfg.clip).float().mean()]).detach()
+        return loss, stats
+
+    def _anchor_heads(self, buf, idx, chunk):
+        """Anchor log-probs (ls0, ls1, lsp) of every learn sample, in `idx` order (float32)."""
+        cfg = self.cfg
+        out = None
+        with torch.no_grad(), _autocast(self.device, cfg.bf16):
+            for c in range(0, idx.shape[0], chunk):
+                j = idx[c : c + chunk]
+                t, e, p = j[:, 0], j[:, 1], j[:, 2]
+                _, _, (_, ls0, ls1, lsp), _ = pol.evaluate_logp(
+                    self.anchor, buf["obs"][t, e, p], buf["masks"][t, e, p], buf["mask1"][t, e, p], buf["act"][t, e, p])
+                if out is None:
+                    n = idx.shape[0]
+                    out = [torch.empty(n, x.shape[-1], device=x.device, dtype=torch.float32) for x in (ls0, ls1, lsp)]
+                for o, x in zip(out, (ls0, ls1, lsp)):
+                    o[c : c + j.shape[0]] = x.float()
+        return out
+
     def update(self, buf):
         cfg = self.cfg
         dev = self.device
@@ -424,60 +477,46 @@ class Trainer:
         N = idx.shape[0]
         if N == 0:
             return
-        ent_coef = self.ent_coef()
-        stats = {"loss_pi": 0.0, "loss_v": 0.0, "entropy": 0.0, "kl_old": 0.0, "kl_anchor": 0.0, "clipfrac": 0.0}
+        ent_coef = torch.tensor(self.ent_coef(), device=dev)
+        keys = ("loss_pi", "loss_v", "entropy", "kl_old", "kl_anchor", "clipfrac")
+        acc = torch.zeros(len(keys), device=dev)
         nb = 0
         mb = min(cfg.minibatch, N)
+        micro = cfg.micro_batch if 0 < cfg.micro_batch < mb else mb
+        anchor_all = self._anchor_heads(buf, idx, micro) if cfg.anchor_once else None
+        step = self._micro_loss
+        if cfg.compile_update:
+            if getattr(self, "_compiled_micro", None) is None:
+                self._compiled_micro = torch.compile(self._micro_loss, dynamic=False)
+            step = self._compiled_micro
         for _ in range(cfg.epochs):
             perm = torch.randperm(N, device=dev)
             for s in range(0, N - mb + 1, mb):
-                j_all = idx[perm[s : s + mb]]
+                sel_all = perm[s : s + mb]
+                j_all = idx[sel_all]
                 adv_all = buf["adv"][j_all[:, 0], j_all[:, 1], j_all[:, 2]]
                 adv_mu, adv_sd = adv_all.mean(), adv_all.std() + 1e-8
-                micro = cfg.micro_batch if 0 < cfg.micro_batch < mb else mb
                 self.opt.zero_grad(set_to_none=True)
                 for c in range(0, mb, micro):
+                    sel = sel_all[c : c + micro]
                     j = j_all[c : c + micro]
                     w = j.shape[0] / mb
                     t, e, p = j[:, 0], j[:, 1], j[:, 2]
                     tokens = buf["obs"][t, e, p]
                     crit = tk.critic_from_pair(tokens, buf["obs"][t, e, 1 - p])
-                    masks = buf["masks"][t, e, p]
-                    mask1 = buf["mask1"][t, e, p]
-                    act = buf["act"][t, e, p]
-                    old_logp = buf["logp"][t, e, p]
-                    adv = (buf["adv"][t, e, p] - adv_mu) / adv_sd
-                    ret = buf["ret"][t, e, p]
-                    with _autocast(dev, cfg.bf16):
-                        logp, entropy, heads, _ = pol.evaluate_logp(self.net, tokens, masks, mask1, act)
-                        v, v_logits = self.net.value(crit)
-                        with torch.no_grad():
-                            _, _, a_heads, _ = pol.evaluate_logp(self.anchor, tokens, masks, mask1, act)
-                    logp, entropy, v = logp.float(), entropy.float(), v.float()
-                    ratio = (logp - old_logp).exp()
-                    s1 = ratio * adv
-                    s2 = ratio.clamp(1 - cfg.clip, 1 + cfg.clip) * adv
-                    loss_pi = -torch.min(s1, s2).mean()
-                    loss_v = F.mse_loss(v, ret.clamp(-1.5, 1.5))
-                    loss = loss_pi + cfg.vf_coef * loss_v - ent_coef * entropy.mean()
-                    if cfg.c51_coef > 0:
-                        tgt = self._c51_target(ret)
-                        loss = loss + cfg.c51_coef * -(tgt * torch.log_softmax(v_logits.float(), -1)).sum(-1).mean()
-                    kl_a = pol.kl_to(tuple(x.float() if x.is_floating_point() else x for x in a_heads), tuple(x.float() if x.is_floating_point() else x for x in heads)).mean()
-                    if cfg.kl_alpha > 0:
-                        loss = loss + cfg.kl_alpha * kl_a
+                    a_heads = None
+                    if anchor_all is not None:
+                        preview = pol.split_masks(buf["masks"][t, e, p])[0]
+                        a_heads = (preview, anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
+                    loss, st = step(self.net, self.anchor, tokens, crit, buf["masks"][t, e, p], buf["mask1"][t, e, p],
+                                    buf["act"][t, e, p], buf["logp"][t, e, p], (buf["adv"][t, e, p] - adv_mu) / adv_sd,
+                                    buf["ret"][t, e, p], ent_coef, a_heads)
                     (loss * w).backward()
-                    with torch.no_grad():
-                        stats["loss_pi"] += w * loss_pi.item()
-                        stats["loss_v"] += w * loss_v.item()
-                        stats["entropy"] += w * entropy.mean().item()
-                        stats["kl_old"] += w * (old_logp - logp).mean().item()
-                        stats["kl_anchor"] += w * kl_a.item()
-                        stats["clipfrac"] += w * ((ratio - 1).abs() > cfg.clip).float().mean().item()
-                    del heads, a_heads, logp, entropy, v, v_logits, loss
+                    acc += w * st
                 torch.nn.utils.clip_grad_norm_(self.net.parameters(), cfg.max_grad_norm)
                 self.opt.step()
                 nb += 1
+        stats = dict(zip(keys, acc.tolist()))
         self.updates += 1
         if self.updates % cfg.anchor_every == 0:
             self.anchor.load_state_dict(self.net.state_dict())
@@ -491,7 +530,7 @@ class Trainer:
             val_all = buf["value"][buf["learn"]].float()
             var = ret_all.var()
             ev = float(1.0 - (ret_all - val_all).var() / var) if var > 1e-8 else float("nan")
-        stats.update(decisions=N, ent_coef=ent_coef, hp_coef=self.hp_coef(), explained_variance=ev)
+        stats.update(decisions=N, ent_coef=float(ent_coef), hp_coef=self.hp_coef(), explained_variance=ev)
         self.metrics.update(stats)
 
     def iterate(self):

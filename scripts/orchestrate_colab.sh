@@ -20,12 +20,14 @@ RUN="runs/l4"
 PRESET="l4"
 POLL=300
 SMOKE=0
+BENCH_UPDATE=0
 AUTH_FLAG="${COLAB_AUTH_FLAG---auth=adc}"
 EXTRA=()
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --smoke) SMOKE=1; HOURS=0.17; shift ;;
+    --bench-update) BENCH_UPDATE=1; shift ;;
     --hours) HOURS="$2"; shift 2 ;;
     --session) SESSION="$2"; shift 2 ;;
     --run) RUN="$2"; shift 2 ;;
@@ -56,7 +58,7 @@ cleanup() {
   set +e
   log "pulling the latest checkpoint and stopping $SESSION"
   pull
-  for f in chunk.log chunk_done.json bootstrap_done.json bench_env.json config.json; do
+  for f in chunk.log chunk_done.json bootstrap_done.json bench_env.json config.json update_bench.json update_best.json; do
     colab $AUTH_FLAG download -s "$SESSION" "/content/work/$f" "$RUN/$f" >/dev/null 2>&1
   done
   colab $AUTH_FLAG log -s "$SESSION" -o "$RUN/session_$(date +%Y%m%d_%H%M%S).ipynb"
@@ -85,11 +87,17 @@ colab $AUTH_FLAG exec -s "$SESSION" --timeout 1800 -f scripts/colab_bootstrap.py
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
 ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams /content/vgc/data/teams/regmc_train_pool.json "${EXTRA[@]}")
 if [ "$SMOKE" = 1 ]; then ARGS+=(--eval-every 20 --eval-battles 256); fi
-python3 - "$TMP/launch.py" "${ARGS[@]}" <<'EOF'
-import json, sys
-out, args = sys.argv[1], sys.argv[2:]
-open(out, "w").write(f'''import subprocess, sys
-cmd = [sys.executable, "/content/vgc/scripts/colab_train_chunk.py"] + {json.dumps(args)}
+if [ "$BENCH_UPDATE" = 1 ]; then ARGS+=(--overrides /content/work/update_best.json); fi
+python3 - "$TMP/launch.py" "$BENCH_UPDATE" "$PRESET" "${ARGS[@]}" <<'EOF'
+import json, shlex, sys
+out, bench, preset, args = sys.argv[1], sys.argv[2] == "1", sys.argv[3], sys.argv[4:]
+open(out, "w").write(f'''import shlex, subprocess, sys
+chunk = [sys.executable, "/content/vgc/scripts/colab_train_chunk.py"] + {json.dumps(args)}
+bench = [sys.executable, "/content/vgc/scripts/bench_update.py", "--preset", {json.dumps(preset)},
+         "--teams", "/content/vgc/data/teams/regmc_train_pool.json",
+         "--out", "/content/work/update_bench.json", "--overrides-out", "/content/work/update_best.json"]
+# The benchmark picks the fastest update settings; the chunk runs even if it fails (then with the preset's).
+cmd = ["bash", "-c", (shlex.join(bench) + "; " if {bench} else "") + shlex.join(chunk)]
 log = open("/content/work/chunk.log", "ab")
 p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True, cwd="/content/vgc")
 open("/content/work/chunk.pid", "w").write(str(p.pid))
@@ -119,7 +127,7 @@ colab $AUTH_FLAG exec -s "$SESSION" -f "$TMP/launch.py"
 # 5. Poll until the chunk finishes; pull the checkpoint every poll.
 while :; do
   sleep "$POLL"
-  OUT="$(colab $AUTH_FLAG exec -s "$SESSION" --timeout 120 -f "$TMP/poll.py" 2>&1 || true)"
+  OUT="$(timeout 300 colab $AUTH_FLAG exec -s "$SESSION" --timeout 120 -f "$TMP/poll.py" 2>&1 || true)"
   echo "$OUT" | tail -n 6
   pull
   if echo "$OUT" | grep -q '"alive": false'; then log "chunk process ended"; break; fi

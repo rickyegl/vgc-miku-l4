@@ -131,8 +131,15 @@ def evaluate_logp(net, tokens, masks, mask1, act):
 
     Returns log-prob (B,), entropy (B,), and the per-head logits for KL.
     """
+    h, g = net.encode(tokens)
+    return evaluate_logp_from(net, h, g, tokens, masks, mask1, act)
+
+
+def evaluate_logp_from(net, h, g, tokens, masks, mask1, act):
+    """`evaluate_logp` on an already-encoded batch (h, g = net.encode(tokens))."""
     preview, mask0, pmask = split_masks(masks)
-    h, g, l0, av0, lp = net(tokens, mask0, pmask)
+    l0, av0 = net.slot0_logits(h, g, tokens, mask0)
+    lp = net.preview_logits(h, g, pmask)
     a0 = act[:, 0]
     a_slot = torch.where(preview, torch.full_like(a0, PASS), a0)
     a_prev = torch.where(preview, a0, torch.zeros_like(a0))

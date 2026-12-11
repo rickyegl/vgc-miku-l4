@@ -200,6 +200,9 @@ class VgcNet(nn.Module):
     # ------------------------------------------------------------- values
     def value(self, critic_tokens: torch.Tensor):
         h, g = self.encode(critic_tokens)
+        return self.value_from_g(g)
+
+    def value_from_g(self, g: torch.Tensor):
         return torch.tanh(self.v(g).squeeze(-1)), self.v_dist(g)
 
     # ------------------------------------------------------------ policy

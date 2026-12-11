@@ -34,7 +34,8 @@ from vgc_ai.ppo_league import PPOConfig, Trainer, evaluate_builtin  # noqa: E402
 
 PRESETS = {
     # The plan's L4 configuration.
-    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=3, bf16=True, compile=True),
+    "l4": dict(n_envs=4096, n_buffers=2, horizon=32, minibatch=8192, micro_batch=2048, epochs=3, bf16=True, compile=True,
+               threads=10),  # leave 2 of the 12 vCPUs for the notebook kernel so polls answer
     # A CPU smoke test: tiny model, a few hundred battles.
     "smoke": dict(n_envs=256, n_buffers=2, horizon=16, minibatch=1024, epochs=2, bf16=False,
                   snapshot_every=50_000, model=dict(d_model=64, n_layers=2, n_heads=4, d_ff=128)),
@@ -53,6 +54,7 @@ def parse():
     ap.add_argument("--bc-checkpoint", help="model state_dict from scripts/train_bc.py, with --init-mode bc")
     ap.add_argument("--teams", help="team pool (directory of export texts or a JSON list)")
     ap.add_argument("--device")
+    ap.add_argument("--overrides", help="JSON file of PPOConfig overrides (e.g. from scripts/bench_update.py); ignored if missing")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="override a PPOConfig field (JSON value), e.g. --set lr=1e-4")
     return ap.parse_args()
@@ -63,6 +65,11 @@ def build_config(args) -> PPOConfig:
     if args.teams:
         kw["teams"] = args.teams
     names = {f.name for f in fields(PPOConfig)}
+    if args.overrides and Path(args.overrides).exists():
+        for k, v in json.loads(Path(args.overrides).read_text()).items():
+            if k not in names:
+                raise SystemExit(f"unknown PPOConfig field {k!r} in {args.overrides}")
+            kw[k] = v
     for item in args.set:
         k, _, v = item.partition("=")
         if k not in names:
