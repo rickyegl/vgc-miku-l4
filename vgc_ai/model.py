@@ -139,6 +139,12 @@ class VgcNet(nn.Module):
         self.register_buffer(
             "preview_orders", torch.zeros(cfg.preview_size, 4, dtype=torch.long), persistent=False
         )
+        # Derived index tables (filled by load_action_table).
+        self.register_buffer("idx_move", torch.full((cfg.slot_size,), 4, dtype=torch.long), persistent=False)
+        self.register_buffer("idx_target", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("idx_switch", torch.full((cfg.slot_size,), 6, dtype=torch.long), persistent=False)
+        self.register_buffer("idx_static", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("rows_arange", torch.arange(tk.TOKENS), persistent=False)
         self._tables_loaded = False
         self.apply(self._init)
         # The action tables are non-persistent buffers (they come from the
@@ -167,6 +173,10 @@ class VgcNet(nn.Module):
         for name in ("kind", "move_slot", "target", "gimmick", "switch"):
             getattr(self, f"act_{name}").copy_(torch.as_tensor(getattr(table, name), device=dev))
         self.preview_orders.copy_(torch.as_tensor(table.preview_orders, device=dev))
+        self.idx_move.copy_(torch.where(self.act_move_slot >= 0, self.act_move_slot, 4))
+        self.idx_target.copy_(self.act_target.clamp_min(0))
+        self.idx_switch.copy_(torch.where(self.act_switch >= 0, self.act_switch.clamp_max(5), 6))
+        self.idx_static.copy_(self.act_kind.clamp_min(0) * 8 + self.act_gimmick.clamp_min(0).clamp_max(7))
         self._tables_loaded = True
         return self
 
@@ -186,8 +196,7 @@ class VgcNet(nn.Module):
         own = tokens[..., tk.OWN] > 0.5
         truth = tokens[..., tk.TRUTH] > 0.5
         kind = torch.where(field, 3, torch.where(own, 0, torch.where(truth, 2, 1)))
-        rows = torch.arange(tk.TOKENS, device=tokens.device)
-        x = x + self.kind(kind) + self.row(rows)
+        x = x + self.kind(kind) + self.row(self.rows_arange)
         present = (tokens[..., tk.PRESENT] > 0.5) | field
         for blk in self.blocks:
             x = blk(x, present)
@@ -220,24 +229,17 @@ class VgcNet(nn.Module):
             rows.append(torch.where(any_, idx, torch.full_like(idx, tk.ROWS)))
         return torch.stack(rows, -1)  # (B, 2)
 
-    def _action_vectors(self, h, tokens, slot: int):
-        """Action representations of every slot action, (B, A, d)."""
+    def _action_parts(self, h, tokens):
+        """The parts of the action vectors that do not depend on which slot acts."""
         b, _, d = h.shape
         null = self.null.to(h.dtype).expand(b, 1, d)
         own_h = torch.cat([h[:, : tk.ROWS], null], 1)  # (B, 7, d)
         foe_h = torch.cat([h[:, tk.ROWS : 2 * tk.ROWS], null], 1)
         own_rows = self._slot_rows(tokens, 0)
         foe_rows = self._slot_rows(tokens, 1)
-        user_row = own_rows[:, slot]
-        user_h = own_h.gather(1, user_row[:, None, None].expand(b, 1, d)).squeeze(1)  # (B, d)
-        # Moves of the user: ids from its token (row 6 = none -> zeros).
         own_ids = torch.cat(
             [tokens[:, : tk.ROWS, tk.MOVES : tk.MOVES + 4], tokens.new_zeros(b, 1, 4)], 1
         ).round().long()
-        user_moves = own_ids.gather(1, user_row[:, None, None].expand(b, 1, 4)).squeeze(1)  # (B, 4)
-        move_e = self.moves(user_moves)  # (B, 4, d)
-        move_p = self.a_move(torch.cat([move_e, user_h[:, None].expand(b, 4, d)], -1))  # (B, 4, d)
-        move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # index 4 = not a move
         # Targets: 0 none, 1/2 foe slots, 3/4 own slots (absolute).
         tgt_rows_h = torch.stack(
             [
@@ -251,28 +253,32 @@ class VgcNet(nn.Module):
         )  # (B, 5, d)
         tgt_p = self.a_target(tgt_rows_h)
         sw_p = self.a_switch(own_h)  # (B, 7, d), index 6 = not a switch
-        ms = torch.where(self.act_move_slot >= 0, self.act_move_slot, 4)
-        tg = self.act_target.clamp_min(0)
-        sw = torch.where(self.act_switch >= 0, self.act_switch.clamp_max(5), 6)
-        static = self.a_static(self.act_kind.clamp_min(0) * 8 + self.act_gimmick.clamp_min(0).clamp_max(7))
-        a = (
-            self.a_user(user_h)[:, None]
-            + move_p[:, ms]
-            + tgt_p[:, tg]
-            + sw_p[:, sw]
-            + static[None].to(h.dtype)
-        )
+        # Everything that does not depend on the user, gathered per action: (B, A, d).
+        base = tgt_p[:, self.idx_target] + sw_p[:, self.idx_switch] + self.a_static(self.idx_static)[None].to(h.dtype)
+        return own_h, own_rows, own_ids, base
+
+    def _action_vectors(self, h, tokens, slot: int, parts=None):
+        """Action representations of every slot action, (B, A, d)."""
+        b, _, d = h.shape
+        own_h, own_rows, own_ids, base = parts if parts is not None else self._action_parts(h, tokens)
+        user_row = own_rows[:, slot]
+        user_h = own_h.gather(1, user_row[:, None, None].expand(b, 1, d)).squeeze(1)  # (B, d)
+        user_moves = own_ids.gather(1, user_row[:, None, None].expand(b, 1, 4)).squeeze(1)  # (B, 4)
+        move_e = self.moves(user_moves)  # (B, 4, d)
+        move_p = self.a_move(torch.cat([move_e, user_h[:, None].expand(b, 4, d)], -1))  # (B, 4, d)
+        move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # index 4 = not a move
+        a = self.a_user(user_h)[:, None] + move_p[:, self.idx_move] + base
         return self.a_out(a), user_h  # (B, A, d)
 
-    def slot0_logits(self, h, g, tokens, mask0):
-        av0, user0 = self._action_vectors(h, tokens, 0)
+    def slot0_logits(self, h, g, tokens, mask0, parts=None):
+        av0, user0 = self._action_vectors(h, tokens, 0, parts)
         q = self.q0(torch.cat([g, user0], -1))
         logits = torch.einsum("bad,bd->ba", av0, q) / math.sqrt(self.cfg.d_model)
         return logits.float().masked_fill(~mask0, NEG), av0
 
-    def slot1_logits(self, h, g, tokens, a0, av0, mask1):
+    def slot1_logits(self, h, g, tokens, a0, av0, mask1, parts=None):
         b, _, d = h.shape
-        av1, user1 = self._action_vectors(h, tokens, 1)
+        av1, user1 = self._action_vectors(h, tokens, 1, parts)
         a0_vec = av0.gather(1, a0.clamp_min(0)[:, None, None].expand(b, 1, d)).squeeze(1)
         q = self.q1(torch.cat([g, user1, a0_vec], -1))
         logits = torch.einsum("bad,bd->ba", av1, q) / math.sqrt(self.cfg.d_model)

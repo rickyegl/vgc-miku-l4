@@ -26,11 +26,13 @@ from scripts.colab_train_chunk import PRESETS  # noqa: E402
 from vgc_ai.ppo_league import PPOConfig, Trainer  # noqa: E402
 
 VARIANTS = {
-    "baseline": dict(anchor_once=False, fused_encode=False, compile_update=False, micro_batch=2048),
-    "anchor_fused": dict(anchor_once=True, fused_encode=True, compile_update=False, micro_batch=2048),
-    "anchor_fused_compiled": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=2048),
-    "anchor_fused_compiled_4096": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=4096),
+    "eager_2048": dict(anchor_once=True, fused_encode=True, compile_update=False, micro_batch=2048),
+    "compiled_2048": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=2048),
+    "compiled_4096": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=4096),
+    "compiled_8192": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=0),
 }
+# Timed for the report only, never picked: fewer epochs changes the algorithm, not just its speed.
+REPORT_ONLY = {"compiled_2048_epochs2": dict(anchor_once=True, fused_encode=True, compile_update=True, micro_batch=2048, epochs=2)}
 
 
 def main():
@@ -53,7 +55,8 @@ def main():
     state = copy.deepcopy(tr.net.state_dict())
     opt_state = copy.deepcopy(tr.opt.state_dict())
     results = {}
-    for name, flags in VARIANTS.items():
+    base_epochs = tr.cfg.epochs
+    for name, flags in {**VARIANTS, **REPORT_ONLY}.items():
         for k, v in flags.items():
             setattr(tr.cfg, k, v)
         times = []
@@ -75,16 +78,17 @@ def main():
         except torch.OutOfMemoryError as e:
             results[name] = dict(flags=flags, error=f"OOM: {str(e)[:120]}")
         tr._compiled_micro = None
+        tr.cfg.epochs = base_epochs
         if dev.type == "cuda":
             torch.cuda.empty_cache()
         print(name, json.dumps(results[name]), flush=True)
-    ok = {k: v for k, v in results.items() if "update_s" in v}
+    ok = {k: v for k, v in results.items() if "update_s" in v and k in VARIANTS}
     best = min(ok, key=lambda k: ok[k]["update_s"])
     report = dict(collect_s=collect_s, env_steps=int(tr.cfg.n_envs * tr.cfg.horizon), decisions=tr.metrics.get("decisions"),
                   results=results, best=best, gpu=torch.cuda.get_device_name() if dev.type == "cuda" else "cpu")
     Path(args.out).write_text(json.dumps(report, indent=1))
     Path(args.overrides_out).write_text(json.dumps(VARIANTS[best]))
-    print("best", best, f"{ok[best]['update_s']:.1f}s vs baseline {ok.get('baseline', {}).get('update_s')}", flush=True)
+    print("best", best, f"{ok[best]['update_s']:.1f}s", flush=True)
     tr.close()
 
 

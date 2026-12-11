@@ -1,0 +1,61 @@
+{
+ "collect_s": 30.091351001999953,
+ "env_steps": 131072,
+ "decisions": 219017,
+ "results": {
+  "baseline": {
+   "flags": {
+    "anchor_once": false,
+    "fused_encode": false,
+    "compile_update": false,
+    "micro_batch": 2048
+   },
+   "update_s": 99.879154836,
+   "first_s": 99.879154836,
+   "peak_gib": 6.816973686218262,
+   "loss_pi": -0.005681529641151428,
+   "kl_anchor": 0.0053683087611809755
+  },
+  "anchor_fused": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": false,
+    "micro_batch": 2048
+   },
+   "update_s": 65.74572556400005,
+   "first_s": 65.74572556400005,
+   "peak_gib": 6.84181022644043,
+   "loss_pi": -0.005797061018454723,
+   "kl_anchor": 0.005482776424823663
+  },
+  "anchor_fused_compiled": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 2048
+   },
+   "update_s": 58.93253917800007,
+   "first_s": 105.11152422400005,
+   "peak_gib": 6.627606391906738,
+   "loss_pi": -0.004903227854997684,
+   "kl_anchor": 0.005050862446809426
+  },
+  "anchor_fused_compiled_4096": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 4096
+   },
+   "update_s": 59.14669362399991,
+   "first_s": 103.89109287499991,
+   "peak_gib": 10.714592933654785,
+   "loss_pi": -0.005461586209443899,
+   "kl_anchor": 0.005361515742081862
+  }
+ },
+ "best": "anchor_fused_compiled",
+ "gpu": "NVIDIA L4"
+}

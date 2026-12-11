@@ -138,13 +138,14 @@ def evaluate_logp(net, tokens, masks, mask1, act):
 def evaluate_logp_from(net, h, g, tokens, masks, mask1, act):
     """`evaluate_logp` on an already-encoded batch (h, g = net.encode(tokens))."""
     preview, mask0, pmask = split_masks(masks)
-    l0, av0 = net.slot0_logits(h, g, tokens, mask0)
+    parts = net._action_parts(h, tokens)  # shared by both slots
+    l0, av0 = net.slot0_logits(h, g, tokens, mask0, parts)
     lp = net.preview_logits(h, g, pmask)
     a0 = act[:, 0]
     a_slot = torch.where(preview, torch.full_like(a0, PASS), a0)
     a_prev = torch.where(preview, a0, torch.zeros_like(a0))
     a1 = act[:, 1].clamp_min(0)
-    l1 = net.slot1_logits(h, g, tokens, a_slot, av0, fix_mask1(mask1))
+    l1 = net.slot1_logits(h, g, tokens, a_slot, av0, fix_mask1(mask1), parts)
     ls0, ls1, lsp = (torch.log_softmax(x, -1) for x in (l0, l1, lp))
     lp_move = ls0.gather(-1, a_slot[:, None]).squeeze(-1) + ls1.gather(-1, a1[:, None]).squeeze(-1)
     lp_prev = lsp.gather(-1, a_prev[:, None]).squeeze(-1)

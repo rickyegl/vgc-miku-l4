@@ -55,6 +55,7 @@ class PPOConfig:
     anchor_once: bool = True  # anchor (KL magnet) log-probs once per rollout, not once per epoch
     fused_encode: bool = True  # actor and critic tokens through the trunk in one batch
     compile_update: bool = False  # torch.compile the per-micro-batch loss (static shapes)
+    anchor_chunk: int = 8192  # batch size of the once-per-rollout anchor pass
     lr: float = 3e-4
     weight_decay: float = 0.0
     clip: float = 0.2
@@ -218,15 +219,18 @@ class Trainer:
         if init_state is not None:
             self.net.load_state_dict(init_state)
         self.anchor = copy.deepcopy(self.net).eval().requires_grad_(False)
-        self.opt = torch.optim.AdamW(self.net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay, eps=1e-5)
+        self.opt = torch.optim.AdamW(self.net.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay, eps=1e-5,
+                                     fused=self.device.type == "cuda")
         self.league = League(cfg, self.device)
         self.env_steps = 0
         self.updates = 0
         self.next_snapshot = cfg.snapshot_every
         self.atoms = torch.linspace(-1.0, 1.0, self.net.cfg.n_atoms, device=self.device)
         self.train_forward = self.net
+        self._encode_eager = self.net.encode
         if cfg.compile:
             self.net.encode = torch.compile(self.net.encode, dynamic=True)
+            self.anchor.encode = torch.compile(self.anchor.encode, dynamic=True)
         self.halves: list[Half] | None = None
         self.pool = ThreadPoolExecutor(max_workers=cfg.n_buffers)
         self.recent = deque(maxlen=2000)  # finished episodes (len, learner score vs who)
@@ -452,22 +456,34 @@ class Trainer:
                              ((ratio - 1).abs() > cfg.clip).float().mean()]).detach()
         return loss, stats
 
-    def _anchor_heads(self, buf, idx, chunk):
-        """Anchor log-probs (ls0, ls1, lsp) of every learn sample, in `idx` order (float32)."""
+    def _anchor_heads(self, flat, chunk):
+        """Anchor log-probs (ls0, ls1, lsp) of every learn sample (float32)."""
         cfg = self.cfg
+        n = flat["tokens"].shape[0]
         out = None
         with torch.no_grad(), _autocast(self.device, cfg.bf16):
-            for c in range(0, idx.shape[0], chunk):
-                j = idx[c : c + chunk]
-                t, e, p = j[:, 0], j[:, 1], j[:, 2]
+            for c in range(0, n, chunk):
+                sl = slice(c, c + chunk)
                 _, _, (_, ls0, ls1, lsp), _ = pol.evaluate_logp(
-                    self.anchor, buf["obs"][t, e, p], buf["masks"][t, e, p], buf["mask1"][t, e, p], buf["act"][t, e, p])
+                    self.anchor, flat["tokens"][sl], flat["masks"][sl], flat["mask1"][sl], flat["act"][sl])
                 if out is None:
-                    n = idx.shape[0]
                     out = [torch.empty(n, x.shape[-1], device=x.device, dtype=torch.float32) for x in (ls0, ls1, lsp)]
                 for o, x in zip(out, (ls0, ls1, lsp)):
-                    o[c : c + j.shape[0]] = x.float()
+                    o[sl] = x.float()
         return out
+
+    def _flatten(self, buf, idx, chunk=16384):
+        """The learn samples as flat (N, ...) tensors, gathered once per update."""
+        t, e, p = idx[:, 0], idx[:, 1], idx[:, 2]
+        flat = {k: buf[k][t, e, p] for k in ("obs", "masks", "mask1", "act", "logp", "adv", "ret")}
+        flat["tokens"] = flat.pop("obs")
+        crit = torch.empty_like(flat["tokens"])
+        for c in range(0, idx.shape[0], chunk):
+            j = idx[c : c + chunk]
+            crit[c : c + chunk] = tk.critic_from_pair(flat["tokens"][c : c + chunk], buf["obs"][j[:, 0], j[:, 1], 1 - j[:, 2]])
+        flat["crit"] = crit
+        flat["preview"] = pol.split_masks(flat["masks"])[0]
+        return flat
 
     def update(self, buf):
         cfg = self.cfg
@@ -483,39 +499,42 @@ class Trainer:
         nb = 0
         mb = min(cfg.minibatch, N)
         micro = cfg.micro_batch if 0 < cfg.micro_batch < mb else mb
-        anchor_all = self._anchor_heads(buf, idx, micro) if cfg.anchor_once else None
+        flat = self._flatten(buf, idx)
+        anchor_all = self._anchor_heads(flat, max(micro, cfg.anchor_chunk)) if cfg.anchor_once else None
         step = self._micro_loss
+        compiled_encode = None
         if cfg.compile_update:
             if getattr(self, "_compiled_micro", None) is None:
                 self._compiled_micro = torch.compile(self._micro_loss, dynamic=False)
             step = self._compiled_micro
-        for _ in range(cfg.epochs):
-            perm = torch.randperm(N, device=dev)
-            for s in range(0, N - mb + 1, mb):
-                sel_all = perm[s : s + mb]
-                j_all = idx[sel_all]
-                adv_all = buf["adv"][j_all[:, 0], j_all[:, 1], j_all[:, 2]]
-                adv_mu, adv_sd = adv_all.mean(), adv_all.std() + 1e-8
-                self.opt.zero_grad(set_to_none=True)
-                for c in range(0, mb, micro):
-                    sel = sel_all[c : c + micro]
-                    j = j_all[c : c + micro]
-                    w = j.shape[0] / mb
-                    t, e, p = j[:, 0], j[:, 1], j[:, 2]
-                    tokens = buf["obs"][t, e, p]
-                    crit = tk.critic_from_pair(tokens, buf["obs"][t, e, 1 - p])
-                    a_heads = None
-                    if anchor_all is not None:
-                        preview = pol.split_masks(buf["masks"][t, e, p])[0]
-                        a_heads = (preview, anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
-                    loss, st = step(self.net, self.anchor, tokens, crit, buf["masks"][t, e, p], buf["mask1"][t, e, p],
-                                    buf["act"][t, e, p], buf["logp"][t, e, p], (buf["adv"][t, e, p] - adv_mu) / adv_sd,
-                                    buf["ret"][t, e, p], ent_coef, a_heads)
-                    (loss * w).backward()
-                    acc += w * st
-                torch.nn.utils.clip_grad_norm_(self.net.parameters(), cfg.max_grad_norm)
-                self.opt.step()
-                nb += 1
+            # One compile boundary: the update's graph traces the eager encode, not the rollout's compiled one.
+            compiled_encode, self.net.encode = self.net.encode, self._encode_eager
+        try:
+            for _ in range(cfg.epochs):
+                perm = torch.randperm(N, device=dev)
+                for s in range(0, N - mb + 1, mb):
+                    sel_all = perm[s : s + mb]
+                    adv_all = flat["adv"][sel_all]
+                    adv_mu, adv_sd = adv_all.mean(), adv_all.std() + 1e-8
+                    self.opt.zero_grad(set_to_none=True)
+                    for c in range(0, mb, micro):
+                        sel = sel_all[c : c + micro]
+                        w = sel.shape[0] / mb
+                        a_heads = None
+                        if anchor_all is not None:
+                            a_heads = (flat["preview"][sel], anchor_all[0][sel], anchor_all[1][sel], anchor_all[2][sel])
+                        loss, st = step(self.net, self.anchor, flat["tokens"][sel], flat["crit"][sel], flat["masks"][sel],
+                                        flat["mask1"][sel], flat["act"][sel], flat["logp"][sel],
+                                        (flat["adv"][sel] - adv_mu) / adv_sd, flat["ret"][sel], ent_coef, a_heads)
+                        (loss * w).backward()
+                        acc += w * st
+                    torch.nn.utils.clip_grad_norm_(self.net.parameters(), cfg.max_grad_norm)
+                    self.opt.step()
+                    nb += 1
+        finally:
+            if compiled_encode is not None:
+                self.net.encode = compiled_encode
+        del flat, anchor_all
         stats = dict(zip(keys, acc.tolist()))
         self.updates += 1
         if self.updates % cfg.anchor_every == 0:
@@ -593,7 +612,15 @@ class Trainer:
         d = torch.load(path, map_location=self.device, weights_only=False)
         self.net.load_state_dict(d["model"])
         self.anchor.load_state_dict(d["anchor"])
+        fused = [g.get("fused") for g in self.opt.param_groups]
         self.opt.load_state_dict(d["opt"])
+        for g, f in zip(self.opt.param_groups, fused):  # a checkpoint from another device keeps this run's choice
+            g["fused"] = f
+            if f:
+                for q in g["params"]:
+                    st = self.opt.state.get(q, {})
+                    if "step" in st:
+                        st["step"] = st["step"].to(device=q.device, dtype=torch.float32)
         self.league.load_state_dict(d["league"])
         self.env_steps = d["env_steps"]
         self.updates = d["updates"]
