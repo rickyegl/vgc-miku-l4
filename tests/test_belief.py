@@ -58,3 +58,22 @@ def test_true_team_rarely_violates_speed_facts():
         bad += sampler._violations(b, 0, truth, f) or 0
     assert facts > 10
     assert bad <= max(1, facts // 20)
+
+
+def test_base_keeps_species_that_contain_mega():
+    assert bs._base("Meganium, L50") == "meganium"
+    assert bs._base("Yanmega") == "yanmega"
+    assert bs._base("Meganium-Mega") == "meganium"
+    assert bs._base("Charizard-Mega-X, L50, M") == "charizard"
+    assert bs._base("Venusaur-Mega") == "venusaur"
+
+
+def test_field_condition_start_and_end_share_a_key():
+    start = "|-fieldstart|move: Trick Room|[of] p1a: Cresselia".split("|")
+    end = "|-fieldend|move: Trick Room".split("|")
+    assert bs._condition_key(start) == bs._condition_key(end)
+    t_start = "|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p2a: Pincurchin".split("|")
+    assert bs._condition_key(t_start) == bs._condition_key("|-fieldend|move: Electric Terrain".split("|"))
+    p1 = bs._condition_key("|-sidestart|p1: Alice|move: Tailwind".split("|"))
+    p2 = bs._condition_key("|-sideend|p2: Bob|move: Tailwind".split("|"))
+    assert p1 != p2 and p1 == bs._condition_key("|-sideend|p1: Alice|move: Tailwind".split("|"))

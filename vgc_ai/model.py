@@ -184,6 +184,15 @@ class VgcNet(nn.Module):
         self._tables_loaded = True
         return self
 
+    def load_state_dict(self, state_dict, strict: bool = True, assign: bool = False):
+        """Checkpoints from before `field_prefix` existed load with it at zero (their field token
+        then reads only the float features, as it should)."""
+        if "field_prefix.weight" not in state_dict and "floats.weight" in state_dict:
+            state_dict = dict(state_dict)
+            state_dict["field_prefix.weight"] = torch.zeros_like(self.field_prefix.weight)
+            state_dict["field_prefix.bias"] = torch.zeros_like(self.field_prefix.bias)
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
     # ------------------------------------------------------------------ trunk
     def _embed_tokens(self, tokens: torch.Tensor, row_ids: torch.Tensor):
         field = tokens[..., tk.TOKEN_KIND] > 0.5
