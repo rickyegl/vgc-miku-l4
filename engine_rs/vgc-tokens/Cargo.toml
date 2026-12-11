@@ -1,0 +1,16 @@
+[package]
+name = "vgc-tokens"
+description = "Entity-token fog-of-war observation encoder for pikapro-rl (vgc-miku-l4)"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+pikapro = "=0.3.0"
+pikapro-data = "=0.3.0"
+pikapro-view = "=0.3.0"
+pikapro-rl = "=0.3.0"
+
+[dev-dependencies]
+pikapro-teams = "=0.3.0"

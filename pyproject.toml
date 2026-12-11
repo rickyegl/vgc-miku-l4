@@ -1,0 +1,16 @@
+[project]
+name = "vgc-miku-l4"
+version = "0.1.0"
+description = "Self-play Transformer + Nash search VGC bot for Pokemon Champions Reg M-C"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["numpy>=2.0", "torch>=2.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "maturin>=1.9.4,<2"]
+client = ["websockets>=13"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a local Showdown server or Node"]
+addopts = "-m 'not integration'"

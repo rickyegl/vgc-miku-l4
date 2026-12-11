@@ -1,0 +1,300 @@
+"""Entity Transformer with an autoregressive 2v2 action head (~9M parameters).
+
+Inputs are the 13-token observations of `vgc_ai.tokenizer`. One shared
+pre-norm Transformer trunk (SwiGLU FFN, PyTorch SDPA attention) encodes
+
+* the **actor** observation (the player's own fog-of-war view) for the
+  policy heads, and
+* the **critic** observation (own view + the foe's true tokens) for the
+  value heads.
+
+Because the policy heads read only the actor pass, hidden opponent
+information can change the value but never the policy logits
+(`tests/test_fog_of_war.py`).
+
+Policy factorisation, for a move request in doubles:
+
+    pi(a0, a1 | s) = pi_0(a0 | s) * pi_1(a1 | s, emb(a0))
+
+with exact legality: slot 0 uses the engine's factored mask, slot 1 the
+engine's pairing mask given a0 (`VecEnv.pair_mask`), so double switches to
+one Pokemon and double Mega Evolution never get probability. Team preview
+(bring 4, lead 2) is one 360-way decision over ordered selections, scored
+as per-position terms plus lead-pair and back-pair interactions, so the
+policy and value learn the matchup end to end from win/loss.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import asdict, dataclass
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from . import tokenizer as tk
+
+NEG = -1e9
+
+
+@dataclass
+class ModelConfig:
+    d_model: int = 320
+    n_layers: int = 6
+    n_heads: int = 8
+    d_ff: int = 832  # 896 puts the full model at 10.76M, past the 10.5M gate
+    n_atoms: int = 51
+    species: int = tk.DEFAULT_VOCAB.species
+    items: int = tk.DEFAULT_VOCAB.items
+    abilities: int = tk.DEFAULT_VOCAB.abilities
+    moves: int = tk.DEFAULT_VOCAB.moves
+    slot_size: int = 47
+    preview_size: int = 360
+
+    @staticmethod
+    def from_engine(**kw) -> "ModelConfig":
+        v = tk.Vocab.from_engine()
+        return ModelConfig(species=v.species, items=v.items, abilities=v.abilities, moves=v.moves, **kw)
+
+
+class RMSNorm(nn.Module):
+    def __init__(self, d: int, eps: float = 1e-6):
+        super().__init__()
+        self.weight = nn.Parameter(torch.ones(d))
+        self.eps = eps
+
+    def forward(self, x):
+        return F.rms_norm(x, (x.shape[-1],), self.weight, self.eps)
+
+
+class Block(nn.Module):
+    def __init__(self, d: int, heads: int, ff: int):
+        super().__init__()
+        self.heads = heads
+        self.n1 = nn.LayerNorm(d)
+        self.qkv = nn.Linear(d, 3 * d, bias=False)
+        self.proj = nn.Linear(d, d, bias=False)
+        self.n2 = nn.LayerNorm(d)
+        self.w12 = nn.Linear(d, 2 * ff, bias=False)
+        self.w3 = nn.Linear(ff, d, bias=False)
+
+    def forward(self, x, key_mask):
+        b, t, d = x.shape
+        h = self.n1(x)
+        q, k, v = self.qkv(h).view(b, t, 3, self.heads, d // self.heads).permute(2, 0, 3, 1, 4)
+        # key_mask: (b, t) True where a token may be attended to.
+        attn_mask = key_mask[:, None, None, :]
+        a = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask)
+        x = x + self.proj(a.transpose(1, 2).reshape(b, t, d))
+        u, g = self.w12(self.n2(x)).chunk(2, dim=-1)
+        return x + self.w3(F.silu(g) * u)
+
+
+class VgcNet(nn.Module):
+    def __init__(self, cfg: ModelConfig | None = None):
+        super().__init__()
+        cfg = cfg or ModelConfig()
+        self.cfg = cfg
+        d = cfg.d_model
+        self.species = nn.Embedding(cfg.species, d, padding_idx=0)
+        self.items = nn.Embedding(cfg.items, d, padding_idx=0)
+        self.abilities = nn.Embedding(cfg.abilities, d, padding_idx=0)
+        self.moves = nn.Embedding(cfg.moves, d, padding_idx=0)
+        self.floats = nn.Linear(tk.TOKEN - tk.ID_SLOTS, d)
+        # 0 own, 1 foe (public), 2 foe (truth, critic only), 3 field
+        self.kind = nn.Embedding(4, d)
+        self.row = nn.Embedding(tk.TOKENS, d)
+        self.blocks = nn.ModuleList(Block(d, cfg.n_heads, cfg.d_ff) for _ in range(cfg.n_layers))
+        self.norm = nn.LayerNorm(d)
+        self.pool = nn.Linear(2 * d, d)
+
+        # Action representations: sum of projected parts, then an MLP.
+        self.null = nn.Parameter(torch.zeros(d))
+        self.a_user = nn.Linear(d, d, bias=False)
+        self.a_move = nn.Linear(2 * d, d, bias=False)  # (move embedding, user hidden)
+        self.a_target = nn.Linear(d, d, bias=False)
+        self.a_switch = nn.Linear(d, d, bias=False)
+        self.a_static = nn.Embedding(4 * 8, d)  # kind x gimmick
+        self.a_out = nn.Sequential(nn.GELU(), nn.Linear(d, d))
+        self.q0 = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, d))
+        self.q1 = nn.Sequential(nn.Linear(3 * d, d), nn.GELU(), nn.Linear(d, d))
+
+        # Team preview.
+        self.p_query = nn.Linear(d, d)
+        self.p_pos = nn.Parameter(torch.randn(4, d) / math.sqrt(d))
+        self.p_lead = nn.Linear(d, d, bias=False)
+        self.p_back = nn.Linear(d, d, bias=False)
+
+        # Values: scalar win expectancy in [-1, 1] and a C51 distribution.
+        self.v = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, 1))
+        self.v_dist = nn.Sequential(nn.Linear(d, d), nn.GELU(), nn.Linear(d, cfg.n_atoms))
+        self.register_buffer("atoms", torch.linspace(-1, 1, cfg.n_atoms), persistent=False)
+
+        self.register_buffer("act_kind", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("act_move_slot", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("act_target", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("act_gimmick", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer("act_switch", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
+        self.register_buffer(
+            "preview_orders", torch.zeros(cfg.preview_size, 4, dtype=torch.long), persistent=False
+        )
+        self._tables_loaded = False
+        self.apply(self._init)
+
+    @staticmethod
+    def _init(m):
+        if isinstance(m, nn.Linear):
+            nn.init.normal_(m.weight, std=0.02)
+            if m.bias is not None:
+                nn.init.zeros_(m.bias)
+        elif isinstance(m, nn.Embedding):
+            nn.init.normal_(m.weight, std=0.02)
+            if m.padding_idx is not None:
+                with torch.no_grad():
+                    m.weight[m.padding_idx].zero_()
+
+    def load_action_table(self, table: "tk.ActionTable | None" = None):
+        table = table or tk.ActionTable()
+        dev = self.act_kind.device
+        for name in ("kind", "move_slot", "target", "gimmick", "switch"):
+            getattr(self, f"act_{name}").copy_(torch.as_tensor(getattr(table, name), device=dev))
+        self.preview_orders.copy_(torch.as_tensor(table.preview_orders, device=dev))
+        self._tables_loaded = True
+        return self
+
+    # ------------------------------------------------------------------ trunk
+    def encode(self, tokens: torch.Tensor):
+        """tokens (B, 13, 128) -> hidden (B, 13, d), pooled (B, d)."""
+        ids = tokens[..., : tk.ID_SLOTS].round().long()
+        fl = tokens[..., tk.ID_SLOTS :]
+        x = (
+            self.species(ids[..., tk.SPECIES])
+            + self.items(ids[..., tk.ITEM])
+            + self.abilities(ids[..., tk.ABILITY])
+            + self.moves(ids[..., tk.MOVES : tk.MOVES + 4]).sum(-2)
+            + self.floats(fl)
+        )
+        field = tokens[..., tk.TOKEN_KIND] > 0.5
+        own = tokens[..., tk.OWN] > 0.5
+        truth = tokens[..., tk.TRUTH] > 0.5
+        kind = torch.where(field, 3, torch.where(own, 0, torch.where(truth, 2, 1)))
+        rows = torch.arange(tk.TOKENS, device=tokens.device)
+        x = x + self.kind(kind) + self.row(rows)
+        present = (tokens[..., tk.PRESENT] > 0.5) | field
+        for blk in self.blocks:
+            x = blk(x, present)
+        h = self.norm(x)
+        pm = present.unsqueeze(-1).to(h.dtype)
+        mean = (h * pm).sum(1) / pm.sum(1).clamp_min(1.0)
+        g = self.pool(torch.cat([h[:, -1], mean], -1))
+        return h, g
+
+    # ------------------------------------------------------------- values
+    def value(self, critic_tokens: torch.Tensor):
+        h, g = self.encode(critic_tokens)
+        return torch.tanh(self.v(g).squeeze(-1)), self.v_dist(g)
+
+    # ------------------------------------------------------------ policy
+    @staticmethod
+    def _slot_rows(tokens, side: int):
+        """Row (0..5, or 6 = none) of the Pokemon in each active slot of `side`."""
+        base = side * tk.ROWS
+        t = tokens[:, base : base + tk.ROWS]
+        act = (t[..., tk.ACTIVE] > 0.5) & (t[..., tk.FAINTED] < 0.5)
+        rows = []
+        for s in range(2):
+            hit = act & (t[..., tk.SLOT + s] > 0.5)
+            any_ = hit.any(-1)
+            idx = hit.float().argmax(-1)
+            rows.append(torch.where(any_, idx, torch.full_like(idx, tk.ROWS)))
+        return torch.stack(rows, -1)  # (B, 2)
+
+    def _action_vectors(self, h, tokens, slot: int):
+        """Action representations of every slot action, (B, A, d)."""
+        b, _, d = h.shape
+        null = self.null.to(h.dtype).expand(b, 1, d)
+        own_h = torch.cat([h[:, : tk.ROWS], null], 1)  # (B, 7, d)
+        foe_h = torch.cat([h[:, tk.ROWS : 2 * tk.ROWS], null], 1)
+        own_rows = self._slot_rows(tokens, 0)
+        foe_rows = self._slot_rows(tokens, 1)
+        user_row = own_rows[:, slot]
+        user_h = own_h.gather(1, user_row[:, None, None].expand(b, 1, d)).squeeze(1)  # (B, d)
+        # Moves of the user: ids from its token (row 6 = none -> zeros).
+        own_ids = torch.cat(
+            [tokens[:, : tk.ROWS, tk.MOVES : tk.MOVES + 4], tokens.new_zeros(b, 1, 4)], 1
+        ).round().long()
+        user_moves = own_ids.gather(1, user_row[:, None, None].expand(b, 1, 4)).squeeze(1)  # (B, 4)
+        move_e = self.moves(user_moves)  # (B, 4, d)
+        move_p = self.a_move(torch.cat([move_e, user_h[:, None].expand(b, 4, d)], -1))  # (B, 4, d)
+        move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # index 4 = not a move
+        # Targets: 0 none, 1/2 foe slots, 3/4 own slots (absolute).
+        tgt_rows_h = torch.stack(
+            [
+                null.squeeze(1),
+                foe_h.gather(1, foe_rows[:, 0, None, None].expand(b, 1, d)).squeeze(1),
+                foe_h.gather(1, foe_rows[:, 1, None, None].expand(b, 1, d)).squeeze(1),
+                own_h.gather(1, own_rows[:, 0, None, None].expand(b, 1, d)).squeeze(1),
+                own_h.gather(1, own_rows[:, 1, None, None].expand(b, 1, d)).squeeze(1),
+            ],
+            1,
+        )  # (B, 5, d)
+        tgt_p = self.a_target(tgt_rows_h)
+        sw_p = self.a_switch(own_h)  # (B, 7, d), index 6 = not a switch
+        ms = torch.where(self.act_move_slot >= 0, self.act_move_slot, 4)
+        tg = self.act_target.clamp_min(0)
+        sw = torch.where(self.act_switch >= 0, self.act_switch.clamp_max(5), 6)
+        static = self.a_static(self.act_kind.clamp_min(0) * 8 + self.act_gimmick.clamp_min(0).clamp_max(7))
+        a = (
+            self.a_user(user_h)[:, None]
+            + move_p[:, ms]
+            + tgt_p[:, tg]
+            + sw_p[:, sw]
+            + static[None].to(h.dtype)
+        )
+        return self.a_out(a), user_h  # (B, A, d)
+
+    def slot0_logits(self, h, g, tokens, mask0):
+        av0, user0 = self._action_vectors(h, tokens, 0)
+        q = self.q0(torch.cat([g, user0], -1))
+        logits = torch.einsum("bad,bd->ba", av0, q) / math.sqrt(self.cfg.d_model)
+        return logits.float().masked_fill(~mask0, NEG), av0
+
+    def slot1_logits(self, h, g, tokens, a0, av0, mask1):
+        b, _, d = h.shape
+        av1, user1 = self._action_vectors(h, tokens, 1)
+        a0_vec = av0.gather(1, a0.clamp_min(0)[:, None, None].expand(b, 1, d)).squeeze(1)
+        q = self.q1(torch.cat([g, user1, a0_vec], -1))
+        logits = torch.einsum("bad,bd->ba", av1, q) / math.sqrt(self.cfg.d_model)
+        return logits.float().masked_fill(~mask1, NEG)
+
+    def preview_logits(self, h, g, pmask):
+        own = h[:, : tk.ROWS]  # (B, 6, d)
+        q = self.p_query(g)  # (B, d)
+        # per-position score of each Pokemon: (B, 6, 4)
+        pos = torch.einsum("bid,jd,bd->bij", own, self.p_pos.to(own.dtype), q) / math.sqrt(self.cfg.d_model)
+        lead = torch.einsum("bid,bkd->bik", self.p_lead(own), own) / math.sqrt(self.cfg.d_model)
+        back = torch.einsum("bid,bkd->bik", self.p_back(own), own) / math.sqrt(self.cfg.d_model)
+        o = self.preview_orders  # (P, 4)
+        s = (
+            pos[:, o[:, 0], 0]
+            + pos[:, o[:, 1], 1]
+            + pos[:, o[:, 2], 2]
+            + pos[:, o[:, 3], 3]
+            + lead[:, o[:, 0], o[:, 1]]
+            + back[:, o[:, 2], o[:, 3]]
+        )
+        return s.float().masked_fill(~pmask, NEG)
+
+    def forward(self, tokens, mask0, pmask):
+        """Encode actor tokens, slot-0 and preview logits (the first stage of a decision)."""
+        h, g = self.encode(tokens)
+        l0, av0 = self.slot0_logits(h, g, tokens, mask0)
+        lp = self.preview_logits(h, g, pmask)
+        return h, g, l0, av0, lp
+
+    def num_params(self) -> int:
+        return sum(p.numel() for p in self.parameters())
+
+    def config_dict(self):
+        return asdict(self.cfg)

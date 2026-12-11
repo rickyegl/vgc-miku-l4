@@ -1,0 +1,28 @@
+{
+  "env": [
+    {
+      "threads": 1,
+      "n": 4096,
+      "env_steps_per_s": 37835.89349053652,
+      "battles_per_s": 2605.6823621717554
+    },
+    {
+      "threads": 4,
+      "n": 4096,
+      "env_steps_per_s": 87141.43854556383,
+      "battles_per_s": 6001.256703221305
+    }
+  ],
+  "engine": {
+    "engine_single_thread_battles_per_s": 6506.419816603616,
+    "raw": {
+      "battles": 20000,
+      "turns": 188773,
+      "decisions": 492941,
+      "p1_wins": 9908,
+      "p2_wins": 10092,
+      "ties": 0,
+      "elapsed": 3.073887109
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "battles": 800,
+  "turns": 12898,
+  "failed": 0,
+  "divergences": 0,
+  "seconds": 132.6,
+  "showdown_pin": "7aa073fb2e466ad984fa24619312f87e42543a46",
+  "batches": [
+    {
+      "mode": "fuzz",
+      "seed": 93000000,
+      "battles": 200,
+      "passed": 200,
+      "failed": 0,
+      "turns": 3472,
+      "failures": []
+    },
+    {
+      "mode": "legal",
+      "seed": 93000200,
+      "battles": 200,
+      "passed": 200,
+      "failed": 0,
+      "turns": 1876,
+      "failures": []
+    },
+    {
+      "mode": "mirror",
+      "seed": 93000400,
+      "battles": 200,
+      "passed": 200,
+      "failed": 0,
+      "turns": 4003,
+      "failures": []
+    },
+    {
+      "mode": "fuzz",
+      "seed": 93000600,
+      "battles": 200,
+      "passed": 200,
+      "failed": 0,
+      "turns": 3547,
+      "failures": []
+    }
+  ]
+}
