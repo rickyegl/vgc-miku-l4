@@ -626,7 +626,7 @@ class Trainer:
         self.updates = d["updates"]
         self.next_snapshot = d["next_snapshot"]
         self.rng.bit_generator.state = d["rng"]
-        torch.set_rng_state(d["torch_rng"])
+        torch.set_rng_state(d["torch_rng"].cpu())  # map_location may have moved it to the GPU
         self.halves = None  # environments restart from new battles
 
     def close(self):

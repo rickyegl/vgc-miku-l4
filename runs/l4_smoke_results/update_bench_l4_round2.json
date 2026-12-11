@@ -1,0 +1,71 @@
+{
+ "collect_s": 30.605914583999947,
+ "env_steps": 131072,
+ "decisions": 219015,
+ "results": {
+  "eager_2048": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": false,
+    "micro_batch": 2048
+   },
+   "update_s": 91.85458672700008,
+   "first_s": 91.85458672700008,
+   "peak_gib": 9.69509744644165,
+   "loss_pi": -0.005057934385079604,
+   "kl_anchor": 0.0052656959264706345
+  },
+  "compiled_2048": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 2048
+   },
+   "update_s": 57.21689588300001,
+   "first_s": 101.01020626899992,
+   "peak_gib": 9.31860876083374,
+   "loss_pi": -0.005704229458784446,
+   "kl_anchor": 0.0053539711695451
+  },
+  "compiled_4096": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 4096
+   },
+   "update_s": 57.48943223100002,
+   "first_s": 100.09363861600002,
+   "peak_gib": 13.395332336425781,
+   "loss_pi": -0.005156011153490116,
+   "kl_anchor": 0.004866465544089293
+  },
+  "compiled_8192": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 0
+   },
+   "error": "OOM: CUDA out of memory. Tried to allocate 236.00 MiB. GPU 0 has a total capacity of 22.03 GiB of which 171.12 MiB is free. I"
+  },
+  "compiled_2048_epochs2": {
+   "flags": {
+    "anchor_once": true,
+    "fused_encode": true,
+    "compile_update": true,
+    "micro_batch": 2048,
+    "epochs": 2
+   },
+   "update_s": 39.60229372699996,
+   "first_s": 40.09316688600006,
+   "peak_gib": 9.321624279022217,
+   "loss_pi": -0.00396738201379776,
+   "kl_anchor": 0.0045731380008734186
+  }
+ },
+ "best": "compiled_2048",
+ "gpu": "NVIDIA L4"
+}

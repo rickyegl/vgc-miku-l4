@@ -21,6 +21,7 @@ PRESET="l4"
 POLL=300
 SMOKE=0
 BENCH_UPDATE=0
+ATTACH=0
 AUTH_FLAG="${COLAB_AUTH_FLAG---auth=adc}"
 EXTRA=()
 
@@ -28,6 +29,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --smoke) SMOKE=1; HOURS=0.17; shift ;;
     --bench-update) BENCH_UPDATE=1; shift ;;
+    --attach) ATTACH=1; shift ;;  # session already created and bootstrapped: just launch and poll
     --hours) HOURS="$2"; shift 2 ;;
     --session) SESSION="$2"; shift 2 ;;
     --run) RUN="$2"; shift 2 ;;
@@ -71,6 +73,7 @@ cleanup() {
 colab $AUTH_FLAG usage
 
 trap cleanup EXIT
+if [ "$ATTACH" = 0 ]; then
 log "creating $SESSION (L4)"
 colab $AUTH_FLAG new -s "$SESSION" --gpu L4
 
@@ -105,6 +108,11 @@ fi
 
 # 3. Rust, maturin, engine wheel, env benchmark.
 colab $AUTH_FLAG exec -s "$SESSION" --timeout 1800 -f scripts/colab_bootstrap.py
+else
+  log "attaching to $SESSION"
+  echo 'print(open("/content/work/bootstrap_done.json").read())' > "$TMP/attach.py"
+  timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/attach.py"
+fi
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
 ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams /content/vgc/data/teams/regmc_train_pool.json "${EXTRA[@]}")
@@ -143,8 +151,8 @@ print("STATUS", json.dumps({"alive": alive, "done": done}), flush=True)
 print(tail, last, flush=True)
 EOF
 rm -f "$TMP/clear.py"; echo 'import os; [os.remove(p) for p in ("/content/work/chunk_done.json",) if os.path.exists(p)]' > "$TMP/clear.py"
-colab $AUTH_FLAG exec -s "$SESSION" -f "$TMP/clear.py"
-colab $AUTH_FLAG exec -s "$SESSION" -f "$TMP/launch.py"
+timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/clear.py"
+timeout 180 colab $AUTH_FLAG exec -s "$SESSION" --timeout 60 -f "$TMP/launch.py"
 
 # 5. Poll until the chunk finishes; pull the checkpoint every poll.
 while :; do
