@@ -122,6 +122,7 @@ class ShowdownClient:
         self.uri, self.username, self.player, self.team, self.fmt = uri, username, player, self.teams[0], fmt
         self.rooms: dict[str, RoomHandler] = {}
         self.results: list[dict] = []
+        self.log_dir: str | None = None  # save each battle's protocol log here when set
 
     async def run(self, challenge: str | None, games: int, accept: bool = False, timeout: float = 3600):
         import websockets  # optional dependency: pip install websockets
@@ -172,7 +173,11 @@ class ShowdownClient:
                         await send(msg)
                 if h.result is not None and not getattr(h, "_counted", False):
                     h._counted = True
-                    self.results.append({"room": room, "result": h.result, "turns": h.sess.turn})
+                    forfeit = any("forfeited" in ln or "|inactive|" in ln for ln in h.log)
+                    self.results.append({"room": room, "result": h.result, "turns": h.sess.turn, "forfeit_or_timer": forfeit})
+                    if self.log_dir:
+                        Path(self.log_dir).mkdir(parents=True, exist_ok=True)
+                        (Path(self.log_dir) / f"{room}.log").write_text("\n".join(h.log))
                     print(f"[{len(self.results)}/{games}] {room}: {h.result}", flush=True)
                     if len(self.results) >= games:
                         done.set()
@@ -214,6 +219,7 @@ def main():
     ap.add_argument("--pool", help="team pool JSON: play `--pairs` mirrored team pairs from it (overrides --team and --games)")
     ap.add_argument("--pairs", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--save-logs", default=None, help="directory for each battle's protocol log")
     args = ap.parse_args()
     if args.pool:
         import sys
@@ -229,6 +235,7 @@ def main():
         root = Path(__file__).resolve().parents[1]
         team = json.loads((root / "benchmarks/team_pools/regmc_eval_50.json").read_text())["teams"][0]["text"]
     client = ShowdownClient(args.uri, args.username, PolicyPlayer(load_net(args.checkpoint), greedy=not args.sample), team)
+    client.log_dir = args.save_logs
     asyncio.run(client.run(args.challenge, args.games, accept=args.accept))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

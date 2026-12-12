@@ -18,6 +18,6 @@ for mode in greedy sampled; do
   BOT=$!
   sleep 15  # the bot loads its usage priors before it logs in
   "$PY" -m vgc_ai.showdown_client --checkpoint "$CK" --challenge nolelle-local --pool benchmarks/team_pools/regmc_eval_50.json \
-    --pairs "$PAIRS" $flag --out "$OUT/nolelle_${mode}.json"
+    --pairs "$PAIRS" $flag --out "$OUT/nolelle_${mode}.json" --save-logs "$OUT/logs_${mode}"
   wait $BOT || true
 done

@@ -1,0 +1,1234 @@
+{
+ "opponent": "Nolelle/pokemon-vgc-ai @902bcf1, default VgcPlayer (rule/search bot; their RL checkpoint is not public)",
+ "server": "local Pokemon Showdown @7aa073fb, format gen9championsvgc2026regmc (their bot defaults to Reg M-D)",
+ "checkpoint": "runs/l4_v2 update 785, 102,891,520 steps",
+ "teams": "benchmarks/team_pools/regmc_eval_50.json, 50 mirrored pairs (each team pairing played from both sides)",
+ "wall_time_s_both_modes": 226,
+ "setup_time_s_fresh_clone": 22,
+ "results": {
+  "greedy": {
+   "games": 100,
+   "wins": 81,
+   "win_rate": 0.81,
+   "wilson95": [
+    0.722,
+    0.875
+   ],
+   "forfeits_or_timeouts": 0,
+   "games_detail": [
+    {
+     "room": "battle-gen9championsvgc2026regmc-9",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-10",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-11",
+     "result": "win",
+     "turns": 2,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-12",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-13",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-14",
+     "result": "win",
+     "turns": 10,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-15",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-16",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-17",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-18",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-19",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-20",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-21",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-22",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-23",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-24",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-25",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-26",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-27",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-28",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-29",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-30",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-31",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-32",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-33",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-34",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-35",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-36",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-37",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-38",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-39",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-40",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-41",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-42",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-43",
+     "result": "win",
+     "turns": 9,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-44",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-45",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-46",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-47",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-48",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-49",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-50",
+     "result": "loss",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-51",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-52",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-53",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-54",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-55",
+     "result": "win",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-56",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-57",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-58",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-59",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-60",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-61",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-62",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-63",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-64",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-65",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-66",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-67",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-68",
+     "result": "loss",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-69",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-70",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-71",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-72",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-73",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-74",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-75",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-76",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-77",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-78",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-79",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-80",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-81",
+     "result": "loss",
+     "turns": 2,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-82",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-83",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-84",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-85",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-86",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-87",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-88",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-89",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-90",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-91",
+     "result": "win",
+     "turns": 9,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-92",
+     "result": "win",
+     "turns": 9,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-93",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-94",
+     "result": "win",
+     "turns": 2,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-95",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-96",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-97",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-98",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-99",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-100",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-101",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-102",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-103",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-104",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-105",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-106",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-107",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-108",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    }
+   ]
+  },
+  "sampled": {
+   "games": 100,
+   "wins": 70,
+   "win_rate": 0.7,
+   "wilson95": [
+    0.604,
+    0.781
+   ],
+   "forfeits_or_timeouts": 0,
+   "games_detail": [
+    {
+     "room": "battle-gen9championsvgc2026regmc-109",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-110",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-111",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-112",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-113",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-114",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-115",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-116",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-117",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-118",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-119",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-120",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-121",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-122",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-123",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-124",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-125",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-126",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-127",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-128",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-129",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-130",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-131",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-132",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-133",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-134",
+     "result": "win",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-135",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-136",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-137",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-138",
+     "result": "loss",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-139",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-140",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-141",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-142",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-143",
+     "result": "loss",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-144",
+     "result": "win",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-145",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-146",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-147",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-148",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-149",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-150",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-151",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-152",
+     "result": "loss",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-153",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-154",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-155",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-156",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-157",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-158",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-159",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-160",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-161",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-162",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-163",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-164",
+     "result": "win",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-165",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-166",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-167",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-168",
+     "result": "win",
+     "turns": 9,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-169",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-170",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-171",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-172",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-173",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-174",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-175",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-176",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-177",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-178",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-179",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-180",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-181",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-182",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-183",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-184",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-185",
+     "result": "win",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-186",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-187",
+     "result": "loss",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-188",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-189",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-190",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-191",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-192",
+     "result": "win",
+     "turns": 6,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-193",
+     "result": "win",
+     "turns": 7,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-194",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-195",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-196",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-197",
+     "result": "win",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-198",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-199",
+     "result": "loss",
+     "turns": 5,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-200",
+     "result": "win",
+     "turns": 8,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-201",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-202",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-203",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-204",
+     "result": "loss",
+     "turns": 3,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-205",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-206",
+     "result": "win",
+     "turns": 4,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-207",
+     "result": "win",
+     "turns": 2,
+     "forfeit_or_timer": false
+    },
+    {
+     "room": "battle-gen9championsvgc2026regmc-208",
+     "result": "loss",
+     "turns": 4,
+     "forfeit_or_timer": false
+    }
+   ]
+  }
+ }
+}
