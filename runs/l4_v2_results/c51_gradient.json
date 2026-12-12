@@ -1,0 +1,26 @@
+{
+ "checkpoint": "runs/l4_v2/latest.pt (update 785, trained with c51_coef 0.5)",
+ "batch": "4,096 learner decisions from one CPU rollout of 512 envs on the training pool",
+ "trunk_grad_norm": {
+  "scalar_value_loss_x0.5": 0.3358,
+  "c51_ce_x0.5": 0.8119,
+  "ratio": 2.42,
+  "cosine": 0.572
+ },
+ "all_params_grad_norm": {
+  "scalar_value_loss_x0.5": 0.3391,
+  "c51_ce_x0.5": 0.8567,
+  "ratio": 2.53,
+  "cosine": 0.537
+ },
+ "weighted_loss": {
+  "scalar": 0.2348,
+  "c51": 1.2062
+ },
+ "explained_variance_on_batch": {
+  "scalar_head": 0.415,
+  "c51_mean": 0.414
+ },
+ "supersedes": "the earlier 0.22x figure, measured on runs/l4 whose C51 head was untrained (c51_coef 0)",
+ "script": "scripts/measure_c51_grad.py"
+}

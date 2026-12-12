@@ -1,0 +1,1237 @@
+{
+ "agent": "search",
+ "opponent": "raw_greedy",
+ "games": 200,
+ "win_rate": 0.585,
+ "ci95": [
+  0.5157378707263818,
+  0.6510583082675037
+ ],
+ "mean_turns": 4.73,
+ "end_reasons": {
+  "AllFainted": 200
+ },
+ "search": {
+  "checkpoint": "runs/l4_v2/latest.pt (update 785, 102,891,520 steps)",
+  "opponent": "raw_greedy",
+  "pairs": 100,
+  "workers": 4,
+  "samples": 8,
+  "top": 8,
+  "rolls": 2,
+  "iters": 200,
+  "endgame_mons": 4,
+  "depth2_top": 6,
+  "depth2_samples": 4,
+  "sample": false,
+  "max_turns": 100,
+  "seed": 1
+ },
+ "decisions": 1464,
+ "searched_decisions": 524,
+ "no_world_fallbacks": 0,
+ "seconds_per_decision": 7.104292059377044,
+ "wall_seconds": 2716.2536492347717,
+ "games_detail": [
+  {
+   "pair": 0,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 0,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 1,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 1,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 2,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 2,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 3,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 3,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 4,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 4,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 5,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 5,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 6,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 6,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 7,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 7,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 8,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 8,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 9,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 9,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 10,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 10,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 11,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 11,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 12,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 12,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 13,
+   "score": 1.0,
+   "turns": 20,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 13,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 14,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 14,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 15,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 15,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 16,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 16,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 17,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 17,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 18,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 18,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 19,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 19,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 20,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 20,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 21,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 21,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 22,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 22,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 23,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 23,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 24,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 24,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 25,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 25,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 26,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 26,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 27,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 27,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 28,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 28,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 29,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 29,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 30,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 30,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 31,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 31,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 32,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 32,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 33,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 33,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 34,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 34,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 35,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 35,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 36,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 36,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 37,
+   "score": 1.0,
+   "turns": 2,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 37,
+   "score": 0.0,
+   "turns": 2,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 38,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 38,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 39,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 39,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 40,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 40,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 41,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 41,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 42,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 42,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 43,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 43,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 44,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 44,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 45,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 45,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 46,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 46,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 47,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 47,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 48,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 48,
+   "score": 1.0,
+   "turns": 9,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 49,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 49,
+   "score": 0.0,
+   "turns": 9,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 50,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 50,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 51,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 51,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 52,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 52,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 53,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 53,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 54,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 54,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 55,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 55,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 56,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 56,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 57,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 57,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 58,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 58,
+   "score": 1.0,
+   "turns": 10,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 59,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 59,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 60,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 60,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 61,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 61,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 62,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 62,
+   "score": 1.0,
+   "turns": 2,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 63,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 63,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 64,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 64,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 65,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 65,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 66,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 66,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 67,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 67,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 68,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 68,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 69,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 69,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 70,
+   "score": 1.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 70,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 71,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 71,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 72,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 72,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 73,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 73,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 74,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 74,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 75,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 75,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 76,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 76,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 77,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 77,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 78,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 78,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 79,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 79,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 80,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 80,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 81,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 81,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 82,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 82,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 83,
+   "score": 0.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 83,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 84,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 84,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 85,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 85,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 86,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 86,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 87,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 87,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 88,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 88,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 89,
+   "score": 1.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 89,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 90,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 90,
+   "score": 0.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 91,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 91,
+   "score": 1.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 92,
+   "score": 1.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 92,
+   "score": 0.0,
+   "turns": 7,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 93,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 93,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 94,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 94,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 95,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 95,
+   "score": 1.0,
+   "turns": 5,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 96,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 96,
+   "score": 0.0,
+   "turns": 4,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 97,
+   "score": 1.0,
+   "turns": 2,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 97,
+   "score": 0.0,
+   "turns": 2,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 98,
+   "score": 1.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 98,
+   "score": 0.0,
+   "turns": 3,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 99,
+   "score": 0.0,
+   "turns": 8,
+   "reason": "AllFainted"
+  },
+  {
+   "pair": 99,
+   "score": 1.0,
+   "turns": 6,
+   "reason": "AllFainted"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "note": "raw greedy policy on the same 100 mirrored pairs and seeds as search_vs_heuristic.json",
+ "checkpoint": "runs/l4_v2/latest.pt",
+ "agent": "raw_greedy",
+ "opponent": "simple_heuristics",
+ "games": 200,
+ "win_rate": 0.815,
+ "ci95": [
+  0.7554281794988185,
+  0.8626988367726394
+ ],
+ "mean_turns": 4.695,
+ "end_reasons": {
+  "AllFainted": 200
+ },
+ "gate": 0.9,
+ "gate_pass": false
+}
