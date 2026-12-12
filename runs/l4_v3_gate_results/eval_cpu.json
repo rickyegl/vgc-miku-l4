@@ -1,0 +1,20 @@
+{
+ "/tmp/gate/v3_gate_end.pt": {
+  "env_steps": 202637312,
+  "regmc_eval_vgc_100": {
+   "opponent": "simple_heuristics",
+   "games": 2074,
+   "win_rate": 0.8500482160077145
+  },
+  "regmc_eval_50": {
+   "opponent": "simple_heuristics",
+   "games": 2049,
+   "win_rate": 0.851634943875061
+  },
+  "random_sets": {
+   "opponent": "simple_heuristics",
+   "games": 2065,
+   "win_rate": 0.8469733656174334
+  }
+ }
+}

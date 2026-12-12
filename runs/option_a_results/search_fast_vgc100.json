@@ -1,0 +1,64 @@
+{
+  "checkpoint": "/tmp/gate/ck_final.pt",
+  "teams": "benchmarks/team_pools/regmc_eval_vgc_100.json",
+  "pairs": 200,
+  "seconds": 2410.784798145294,
+  "results": [
+    {
+      "agent": "raw_greedy",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.8325,
+      "ci95": [
+        0.7927791128508475,
+        0.8658949811503649
+      ],
+      "mean_turns": 5.49,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "search",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.845,
+      "ci95": [
+        0.8062683334335345,
+        0.8771679445526859
+      ],
+      "mean_turns": 5.395,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "ms_per_move": {
+        "median": 52.336256500041145,
+        "p95": 970.0761712500243,
+        "n": 2710
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "search",
+      "opponent": "raw_greedy",
+      "games": 400,
+      "win_rate": 0.5725,
+      "ci95": [
+        0.5235544015629189,
+        0.6200662655501273
+      ],
+      "mean_turns": 7.84,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "ms_per_move": {
+        "median": 44.22357199985072,
+        "p95": 1362.378367000133,
+        "n": 3776
+      }
+    }
+  ]
+}

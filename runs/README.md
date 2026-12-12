@@ -71,3 +71,38 @@ per mode for both checkpoints, the first 50 pairs being the ones the earlier 100
 
 The earlier 81% greedy result for 103M (100 games, `l4_v2_results/gauntlet_nolelle.json`) was a lucky first 50
 pairs: over 400 games it is 72%. No forfeits or timeouts in any game. Battle logs are kept outside the repo.
+
+## Option A and option B gates, Dec 12 (branch `option-ab-v3`)
+
+### Option B: 30-minute L4 warm start of the v3 head from 192M (`l4_v3_gate_results/`)
+
+Settings: `--reset-opt`, `model={"mt_rank":64,"fast_critic_layers":2,"move_meta":true}`, cosine LR 1.5e-4 to 3e-5
+over 192.3M to 292.3M, entropy coefficient held at 0.0075 (the 192M run's last value), league_active 6, doubles
+training pool. 10.4M steps (192.3M to 202.6M), 2.17 compute units including setup.
+
+| Gate | Target | Result | Pass |
+|---|---|---|---|
+| Explained variance | above 0.62 | 0.571 first 10 updates, 0.567 last 10 (192M: 0.57) | no |
+| Speed vs 192M (6,800 steps/s) | drop at most 12% | 6,120 steps/s, 10% slower (collect 10.0 s vs 8.8 s, update 11.3 s vs 10.4 s) | yes |
+| Greedy vs heuristic, doubles pool (2,074 games) | above 86.24% | 85.0% | no |
+| Greedy vs heuristic, old pool (2,049 games) | above 84.23%, no regression | 85.2% | yes |
+| Greedy vs heuristic, random sets (2,065 games) | | 84.7% (192M 84.7%) | |
+
+The 2-block fast critic reruns the last two trunk blocks on the actor's final hidden state, so the value head shifts
+at warm start (mean |dv| 0.077 on real states, correlation 0.989) while the actor's logits stay identical.
+
+### Option A: batched NashSearch with the 192M checkpoint (`option_a_results/`)
+
+`pikapro.rl.ChannelSession` has no `to_battle()` and pikapro 0.3.0 cannot build a `Battle` from a Showdown room, so
+`SearchPlayer` always falls back to the policy on Showdown and a search rematch against Nolelle's bot is not possible
+yet. The gate ran in the engine instead (real battles, belief-sampled worlds, so no hidden information), CPU,
+2 threads, greedy, 400 games per row, same team pairs as the rule-bot rematches.
+
+| Matchup | Doubles pool (vgc_100) | Old pool (eval_50) |
+|---|---|---|
+| Policy vs heuristic | 83.3% [79.3, 86.6] | 86.5% [82.8, 89.5] |
+| Search (fast) vs heuristic | 84.5% [80.6, 87.7] | 87.0% [83.3, 89.9] |
+| Search (fast) vs policy | 57.3% [52.4, 62.0] | 53.5% [48.6, 58.3] |
+| Search ms per move decision, median / p95 | 44-52 / 970-1,360 | 41-51 / 980-1,490 |
+
+The live preset took 955 ms median and 13.3 s at p95 per move on 4 CPU threads (endgame depth-2 search).

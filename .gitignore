@@ -20,3 +20,5 @@ runs/*
 !runs/l4_smoke_results/
 !runs/l4_v2_results/
 !runs/l4_v2_unstick_results/
+!runs/l4_v3_gate_results/
+!runs/option_a_results/
