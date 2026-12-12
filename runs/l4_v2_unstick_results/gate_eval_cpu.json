@@ -1,0 +1,50 @@
+{
+ "what": "greedy win rate vs pikapro simple_heuristics, CPU fp32, 2048 battles per pool, seed 12345, same for every checkpoint",
+ "checkpoints": {
+  "l4_v2 latest (before gate)": {
+   "env_steps": 102891520,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.7352,
+    "games": 2073
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.839,
+    "games": 2074
+   },
+   "random_sets": {
+    "win_rate": 0.8183,
+    "games": 2058
+   }
+  },
+  "gate checkpoint at 106.8M": {
+   "env_steps": 106823680,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8011,
+    "games": 2051
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8413,
+    "games": 2067
+   },
+   "random_sets": {
+    "win_rate": 0.8337,
+    "games": 2080
+   }
+  },
+  "gate end": {
+   "env_steps": 116523008,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8109,
+    "games": 2078
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8587,
+    "games": 2066
+   },
+   "random_sets": {
+    "win_rate": 0.8475,
+    "games": 2072
+   }
+  }
+ }
+}

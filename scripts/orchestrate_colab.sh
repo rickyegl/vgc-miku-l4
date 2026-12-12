@@ -199,6 +199,8 @@ while :; do
   if echo "$OUT" | grep -q '"alive": false'; then echo "$OUT"; log "bootstrap failed"; exit 1; fi
   if [ "$(date +%s)" -gt "$BOOT_DEADLINE" ]; then log "bootstrap took too long"; exit 1; fi
 done
+# Earlier chunks' metrics go up too: the chunk appends, so a fresh VM doesn't overwrite the run's history.
+if [ -f "$RUN/metrics.jsonl" ]; then vm_upload "$RUN/metrics.jsonl" /content/work/metrics.jsonl; fi
 else
   log "attaching to $SESSION"
   echo 'print(open("/content/work/bootstrap_done.json").read())' > "$TMP/attach.py"
