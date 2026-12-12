@@ -1,0 +1,96 @@
+{
+  "checkpoint": "runs/l4_v2_unstick update 1467, 192,282,624 steps",
+  "teams": "benchmarks/team_pools/regmc_eval_50.json",
+  "pairs": 200,
+  "seconds": 164.73116087913513,
+  "results": [
+    {
+      "agent": "raw_greedy",
+      "opponent": "random",
+      "games": 400,
+      "win_rate": 0.9975,
+      "ci95": [
+        0.9859763590327523,
+        0.9995585635705656
+      ],
+      "mean_turns": 4.2275,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw_greedy",
+      "opponent": "max_base_power",
+      "games": 400,
+      "win_rate": 0.9425,
+      "ci95": [
+        0.9151985747985072,
+        0.9613827382707756
+      ],
+      "mean_turns": 4.4475,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw_greedy",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.865,
+      "ci95": [
+        0.8280182729276188,
+        0.8950374994346143
+      ],
+      "mean_turns": 4.5725,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "raw",
+      "opponent": "random",
+      "games": 400,
+      "win_rate": 0.99,
+      "ci95": [
+        0.9745730330055918,
+        0.9961045792067212
+      ],
+      "mean_turns": 5.405,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw",
+      "opponent": "max_base_power",
+      "games": 400,
+      "win_rate": 0.945,
+      "ci95": [
+        0.9181319717303434,
+        0.9634017781359406
+      ],
+      "mean_turns": 4.975,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.8675,
+      "ci95": [
+        0.830752941175613,
+        0.8972552679836218
+      ],
+      "mean_turns": 4.7675,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    }
+  ]
+}

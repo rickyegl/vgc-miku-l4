@@ -49,3 +49,25 @@ Head to head, 192M vs 103M, 500 mirrored pairs (1,000 games) per pool (`h2h_*.js
 Value loss (about 0.34) and explained variance (about 0.57) did not improve; entropy fell from 1.62 to 0.92.
 Throughput fell from 8,170 to about 6,800 steps/s as the league filled: each active snapshot adds about 0.5 s to the
 rollout (separate opponent batches), so `league_active` 4 would keep about 7,700.
+
+### Rule bots and Nolelle's bot, 192M vs 103M
+
+Rule bots (`gauntlet_rule_bots_*.json`): 200 mirrored pairs (400 games) per opponent, same command and seed as
+`l4_v2_results/gauntlet_rule_bots.json`. Greedy / sampled win rates:
+
+| opponent | old held-out, 103M | old held-out, 192M | doubles held-out, 103M | doubles held-out, 192M |
+|---|---|---|---|---|
+| random | 99.5% / 99.8% | 99.8% / 99.0% | 98.3% / 97.5% | 99.5% / 99.0% |
+| max base power | 94.0% / 93.0% | 94.3% / 94.5% | 88.5% / 81.3% | 92.3% / 94.0% |
+| simple heuristics | 81.8% / 80.5% | 86.5% / 86.8% | 75.8% / 69.8% | 83.3% / 81.8% |
+
+Nolelle's default bot on a local Showdown server (`nolelle/`), old held-out teams, 200 mirrored pairs (400 games)
+per mode for both checkpoints, the first 50 pairs being the ones the earlier 100-game match used:
+
+| checkpoint | greedy | sampled |
+|---|---|---|
+| 103M | 72.0% [67.4-76.2] | 65.3% [60.5-69.8] |
+| 192M | 71.3% [66.6-75.5] | 72.5% [67.9-76.6] |
+
+The earlier 81% greedy result for 103M (100 games, `l4_v2_results/gauntlet_nolelle.json`) was a lucky first 50
+pairs: over 400 games it is 72%. No forfeits or timeouts in any game. Battle logs are kept outside the repo.

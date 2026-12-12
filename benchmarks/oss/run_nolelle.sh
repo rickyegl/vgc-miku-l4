@@ -8,7 +8,7 @@ cd "$(dirname "$0")/../.."
 CK="$1"; PAIRS="${2:-50}"; OUT="${3:-runs/gauntlet}"
 PY="${PYTHON:-python3}"
 mkdir -p "$OUT"
-(cd vendor/pokemon-showdown && node pokemon-showdown start 8000 --no-security > /tmp/showdown.log 2>&1) &
+(cd vendor/pokemon-showdown && exec node pokemon-showdown start 8000 --no-security > /tmp/showdown.log 2>&1) &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true; pkill -f nolelle_opponent.py 2>/dev/null || true' EXIT
 for i in $(seq 60); do curl -s localhost:8000 >/dev/null && break; sleep 1; done
