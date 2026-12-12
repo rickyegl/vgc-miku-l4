@@ -113,11 +113,13 @@ class RoomHandler:
 
 
 class ShowdownClient:
-    def __init__(self, uri: str, username: str, player: PolicyPlayer, team: str, fmt: str = FORMAT):
+    def __init__(self, uri: str, username: str, player: PolicyPlayer, team: str | list[str], fmt: str = FORMAT):
         host = urlparse(uri).hostname
         if host not in LOCAL_HOSTS:
             raise SystemExit(f"refusing {uri}: this client plays on a local server only")
-        self.uri, self.username, self.player, self.team, self.fmt = uri, username, player, team, fmt
+        # One team, or one team per game (a schedule shared with the opponent, benchmarks/oss/pair_schedule.py).
+        self.teams = [team] if isinstance(team, str) else list(team)
+        self.uri, self.username, self.player, self.team, self.fmt = uri, username, player, self.teams[0], fmt
         self.rooms: dict[str, RoomHandler] = {}
         self.results: list[dict] = []
 
@@ -134,6 +136,7 @@ class ShowdownClient:
             async def next_game():
                 nonlocal started
                 if challenge and started < games:
+                    self.team = self.teams[started % len(self.teams)]
                     started += 1
                     await send(f"|/utm {self._packed()}")
                     await send(f"|/challenge {challenge}, {self.fmt}")
@@ -208,8 +211,19 @@ def main():
     ap.add_argument("--games", type=int, default=10)
     ap.add_argument("--sample", action="store_true", help="sample from the policy instead of greedy")
     ap.add_argument("--out", default="runs/showdown/results.json")
+    ap.add_argument("--pool", help="team pool JSON: play `--pairs` mirrored team pairs from it (overrides --team and --games)")
+    ap.add_argument("--pairs", type=int, default=50)
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
-    if args.team:
+    if args.pool:
+        import sys
+
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "oss"))
+        from pair_schedule import load_pool, schedule
+
+        team = [ours for ours, _ in schedule(load_pool(args.pool), args.pairs, args.seed)]
+        args.games = len(team)
+    elif args.team:
         team = Path(args.team).read_text()
     else:
         root = Path(__file__).resolve().parents[1]

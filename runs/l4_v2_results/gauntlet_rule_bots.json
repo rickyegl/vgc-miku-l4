@@ -1,0 +1,96 @@
+{
+  "checkpoint": "/tmp/ck2.pt",
+  "teams": "/home/user/vgc-miku-l4/benchmarks/team_pools/regmc_eval_50.json",
+  "pairs": 200,
+  "seconds": 114.5658860206604,
+  "results": [
+    {
+      "agent": "raw_greedy",
+      "opponent": "random",
+      "games": 400,
+      "win_rate": 0.995,
+      "ci95": [
+        0.9819547100278873,
+        0.9986277757784289
+      ],
+      "mean_turns": 4.4725,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw_greedy",
+      "opponent": "max_base_power",
+      "games": 400,
+      "win_rate": 0.94,
+      "ci95": [
+        0.9122765567969421,
+        0.9593523194753389
+      ],
+      "mean_turns": 4.545,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw_greedy",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.8175,
+      "ci95": [
+        0.7766862383008183,
+        0.8522732349183845
+      ],
+      "mean_turns": 4.67,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    },
+    {
+      "agent": "raw",
+      "opponent": "random",
+      "games": 400,
+      "win_rate": 0.9975,
+      "ci95": [
+        0.9859763590327523,
+        0.9995585635705656
+      ],
+      "mean_turns": 5.8025,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw",
+      "opponent": "max_base_power",
+      "games": 400,
+      "win_rate": 0.93,
+      "ci95": [
+        0.9006904336040151,
+        0.9511286954802596
+      ],
+      "mean_turns": 5.07,
+      "end_reasons": {
+        "AllFainted": 400
+      }
+    },
+    {
+      "agent": "raw",
+      "opponent": "simple_heuristics",
+      "games": 400,
+      "win_rate": 0.805,
+      "ci95": [
+        0.7633473269466908,
+        0.8408499622875041
+      ],
+      "mean_turns": 4.9175,
+      "end_reasons": {
+        "AllFainted": 400
+      },
+      "gate": 0.9,
+      "gate_pass": false
+    }
+  ]
+}

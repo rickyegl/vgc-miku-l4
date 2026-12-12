@@ -65,7 +65,7 @@ def run_pairing(a, b, teams, pairs, seed, max_turns):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--checkpoint", help="trained checkpoint (latest.pt); without it only built-ins play")
-    ap.add_argument("--agents", default="raw,search", help="comma list of raw, search")
+    ap.add_argument("--agents", default="raw,search", help="comma list of raw (sampled), raw_greedy, search")
     ap.add_argument("--opponents", default="random,max_base_power,simple_heuristics")
     ap.add_argument("--ablation", action="store_true", default=True, help="also play search vs raw")
     ap.add_argument("--no-ablation", dest="ablation", action="store_false")
@@ -91,6 +91,8 @@ def main():
         for name in args.agents.split(","):
             if name == "raw":
                 agents.append(ag.RawAgent(net, greedy=False, device=args.device, seed=args.seed))
+            elif name == "raw_greedy":
+                agents.append(ag.RawAgent(net, greedy=True, device=args.device, seed=args.seed, name="raw_greedy"))
             elif name == "search":
                 cfg = SearchConfig(samples=args.search_samples, top_m=args.search_top, iters=args.search_iters,
                                    device=args.device, seed=args.seed)

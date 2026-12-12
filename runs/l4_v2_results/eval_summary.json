@@ -1,0 +1,30 @@
+{
+ "checkpoint": "runs/l4_v2/latest.pt (update 785, 102,891,520 env steps; not in git)",
+ "teams": "benchmarks/team_pools/regmc_eval_50.json (held out) unless noted",
+ "how": "CPU, vgc_ai.ppo_league.evaluate_builtin, 2026-12-11 23:10 UTC",
+ "results": {
+  "simple_heuristics_heldout_greedy": {
+   "games": 1033,
+   "win_rate": 0.8529
+  },
+  "simple_heuristics_heldout_sampled": {
+   "games": 1039,
+   "win_rate": 0.8181
+  },
+  "random_heldout_greedy": {
+   "games": 1053,
+   "win_rate": 0.9962
+  },
+  "simple_heuristics_random_sets_greedy": {
+   "games": 1045,
+   "win_rate": 0.8144
+  }
+ },
+ "training": {
+  "chunks": 2,
+  "hours": 3.9,
+  "env_steps_per_sec_end_to_end": 8200,
+  "compute_units": 10.7,
+  "preset": "l4 (scripts/colab_train_chunk.py) at commit 51f200c"
+ }
+}
