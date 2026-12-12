@@ -71,3 +71,18 @@ per mode for both checkpoints, the first 50 pairs being the ones the earlier 100
 
 The earlier 81% greedy result for 103M (100 games, `l4_v2_results/gauntlet_nolelle.json`) was a lucky first 50
 pairs: over 400 games it is 72%. No forfeits or timeouts in any game. Battle logs are kept outside the repo.
+
+## Option A: batched NashSearch with the 192M checkpoint (`option_a_results/`)
+
+Run in the engine (real battles, belief-sampled worlds, no hidden information), CPU, 2 threads, greedy, same team
+pairs as the rule-bot rematches. 400 games per row unless noted.
+
+| Matchup | Doubles pool (vgc_100) | Old pool (eval_50) |
+|---|---|---|
+| Policy vs heuristic | 83.3% [79.3, 86.6] | 86.5% [82.8, 89.5] |
+| Search (fast) vs heuristic | 84.5% [80.6, 87.7] | 87.0% [83.3, 89.9] |
+| Search (fast) vs policy | 57.3% [52.4, 62.0] | 53.5% [48.6, 58.3] |
+| Search (live) vs policy, 200 games | | 53.5% [46.6, 60.3] |
+
+Fast: about 50 ms median and 1-1.5 s p95 per move decision. Live: 62 ms median and 9.2 s p95 (endgame depth 2).
+The option B v3 head and its 30-minute gate are on branch `option-ab-v3`.

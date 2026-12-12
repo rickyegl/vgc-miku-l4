@@ -1,0 +1,27 @@
+{
+  "checkpoint": "/tmp/gate/ck_final.pt",
+  "teams": "benchmarks/team_pools/regmc_eval_50.json",
+  "pairs": 100,
+  "seconds": 2266.2400419712067,
+  "results": [
+    {
+      "agent": "search",
+      "opponent": "raw_greedy",
+      "games": 200,
+      "win_rate": 0.535,
+      "ci95": [
+        0.46586521028994954,
+        0.6028155692957681
+      ],
+      "mean_turns": 4.95,
+      "end_reasons": {
+        "AllFainted": 200
+      },
+      "ms_per_move": {
+        "median": 62.41086099998938,
+        "p95": 9158.436800849988,
+        "n": 1300
+      }
+    }
+  ]
+}

@@ -10,11 +10,11 @@ At a move decision for `side`:
    up across samples; an index illegal in one world is skipped there).
 3. Payoff matrix: for each (ours, theirs) pair, R stratified rolls per
    sample (`fork(seed)` with seeds spread over samples x rolls), forced
-   decisions (switches after a faint) resolved by the greedy policy, then
-   the leaf is scored: +-1 if the battle ended, else the asymmetric
-   critic on both players' tokens. With few Pokemon left (<= endgame_mons
-   on the field in total) the leaf instead runs a smaller nested search
-   (depth 2).
+   decisions (switches after a faint) resolved in batches by the greedy
+   policy, then the leaf is scored: +-1 if the battle ended, else the
+   asymmetric critic on both players' tokens. With few Pokemon left
+   (<= endgame_mons on the field in total) the leaf instead runs a smaller
+   nested search (depth 2).
 4. Solve the zero-sum matrix game with regret matching+ (`iters`
    iterations, linear averaging), then play a mix of
    `nash_weight` x Nash strategy + (1 - nash_weight) x the best response
@@ -49,7 +49,20 @@ class SearchConfig:
     greedy: bool = False  # play the mix's argmax instead of sampling
     batch: int = 2048  # critic batch size
     device: str = "cpu"
+    bf16: bool = True  # autocast bf16 when device is CUDA
     seed: int = 0
+
+    @classmethod
+    def preset(cls, name: str, **overrides) -> "SearchConfig":
+        presets = {
+            "fast": dict(samples=4, top_m=8, rolls=1, iters=150, endgame_mons=3, depth2_top=4, depth2_samples=2),
+            "live": dict(samples=8, top_m=8, rolls=1, iters=200, endgame_mons=4, depth2_top=6, depth2_samples=4),
+            "full": dict(samples=64, top_m=24, rolls=1, iters=200, endgame_mons=4, depth2_top=6, depth2_samples=4),
+        }
+        if name not in presets:
+            raise ValueError(f"unknown search preset {name!r}; expected one of {sorted(presets)}")
+        kw = {**presets[name], **overrides}
+        return cls(**kw)
 
 
 def regret_matching_plus(A: np.ndarray, iters: int = 200, valid: np.ndarray | None = None):
@@ -97,7 +110,9 @@ class NashSearch:
     def choose(self, battle, side: int) -> int | None:
         """A choice index for `side` (None when it has nothing to choose)."""
         cfg = self.cfg
-        ours, p_ours, d = ba.joint_candidates(self.net, battle, side, top=cfg.top_m, device=cfg.device)
+        ours, p_ours, d = ba.joint_candidates(
+            self.net, battle, side, top=cfg.top_m, device=cfg.device, bf16=cfg.bf16
+        )
         if not ours:
             return None
         if d.kind != "move" or len(ours) == 1:
@@ -105,13 +120,12 @@ class NashSearch:
             return self._pick(ours, p_ours)
         worlds = self.sampler.determinized(battle, side, cfg.samples, seed=int(self.rng.integers(1 << 30)))
         if not worlds:
-            # No opponent set fits what we have seen: play the raw policy. Searching a fork of `battle` here
-            # would read the opponent's real (hidden) sets.
+            # Never fall back to `battle.fork()`: that would expose the opponent's hidden sets.
             self.last = {"kind": "move", "search": False, "fallback": "no_worlds"}
             return self._pick(ours, p_ours)
         depth = 2 if remaining_mons(battle) <= cfg.endgame_mons else 1
         A, valid, theirs, q = self._matrix(worlds, side, ours, cfg.top_m, cfg.rolls, depth)
-        if A.shape[1] == 0:
+        if A.shape[1] == 0 or not valid.any():
             self.last = {"kind": "move", "search": False}
             return self._pick(ours, p_ours)
         x, y, v = regret_matching_plus(A, cfg.iters, valid)
@@ -130,8 +144,10 @@ class NashSearch:
     # ------------------------------------------------------------- matrix
     def _foe_candidates(self, worlds, foe, top):
         agg: dict[int, float] = {}
-        for w in worlds:
-            ch, pr, _ = ba.joint_candidates(self.net, w, foe, top=top, device=self.cfg.device)
+        batch = ba.joint_candidates_batch(
+            self.net, worlds, [foe] * len(worlds), top=top, device=self.cfg.device, bf16=self.cfg.bf16
+        )
+        for ch, pr, _ in batch:
             for c, p in zip(ch, pr):
                 agg[c] = agg.get(c, 0.0) + float(p)
         best = sorted(agg.items(), key=lambda kv: -kv[1])[:top]
@@ -145,7 +161,7 @@ class NashSearch:
         n, m = len(ours), len(theirs)
         total = np.zeros((n, m))
         count = np.zeros((n, m))
-        leaves = []  # (i, j, battle) to score with the critic
+        pending = []  # (i, j, battle) awaiting forced-switch resolution
         base = int(self.rng.integers(1 << 30))
         for wi, w in enumerate(worlds):
             legal_us = set(int(a) for a in w.legal_actions(side))
@@ -161,15 +177,19 @@ class NashSearch:
                         f = w.fork(seed)
                         f.submit(side, a)
                         f.submit(foe, b)
-                        self._advance(f)
-                        if f.over:
-                            total[i, j] += _terminal(f, side)
-                            count[i, j] += 1
-                        elif depth > 1 and remaining_mons(f) > 0:
-                            total[i, j] += self._subgame_value(f, side)
-                            count[i, j] += 1
-                        else:
-                            leaves.append((i, j, f))
+                        pending.append((i, j, f))
+        if pending:
+            self._advance_batch([f for _, _, f in pending])
+        leaves = []  # (i, j, battle) to score with the critic
+        for i, j, f in pending:
+            if f.over:
+                total[i, j] += _terminal(f, side)
+                count[i, j] += 1
+            elif depth > 1 and remaining_mons(f) > 0:
+                total[i, j] += self._subgame_value(f, side)
+                count[i, j] += 1
+            else:
+                leaves.append((i, j, f))
         if leaves:
             vals = self._critic([f for _, _, f in leaves], side)
             for (i, j, _), v in zip(leaves, vals):
@@ -181,7 +201,9 @@ class NashSearch:
 
     def _subgame_value(self, battle, side):
         """Depth-2 leaf: a small search from `battle` itself (already determinised)."""
-        ours, _, d = ba.joint_candidates(self.net, battle, side, top=self.cfg.depth2_top, device=self.cfg.device)
+        ours, _, d = ba.joint_candidates(
+            self.net, battle, side, top=self.cfg.depth2_top, device=self.cfg.device, bf16=self.cfg.bf16
+        )
         if d.kind != "move" or not ours:
             return float(self._critic([battle], side)[0])
         worlds = [battle.fork(int(self.rng.integers(1 << 30))) for _ in range(self.cfg.depth2_samples)]
@@ -193,34 +215,52 @@ class NashSearch:
 
     def _advance(self, f):
         """Resolve forced decisions (switch-ins after a faint) with the greedy policy."""
+        self._advance_batch([f])
+
+    def _advance_batch(self, battles):
+        """Resolve forced decisions across a batch of battles with batched net calls."""
+        active = list(battles)
         for _ in range(self.cfg.max_forced):
-            if f.over:
-                return
-            moved = False
-            for s in (0, 1):
-                kind = str(f.request_kind(s)).lower()
-                if "move" in kind and "force" not in kind:
+            need_b, need_s = [], []
+            for f in active:
+                if f.over:
                     continue
-                if "wait" in kind:
-                    continue
-                c = ba.act(self.net, f, s, greedy=True, device=self.cfg.device)
-                if c is not None:
-                    f.submit(s, c)
-                    moved = True
-            if not moved:
+                for s in (0, 1):
+                    kind = str(f.request_kind(s)).lower()
+                    if ("move" in kind and "force" not in kind) or "wait" in kind:
+                        continue
+                    need_b.append(f)
+                    need_s.append(s)
+            if not need_b:
                 return
+            next_active = []
+            seen = set()
+            for k in range(0, len(need_b), self.cfg.batch):
+                cb = need_b[k : k + self.cfg.batch]
+                cs = need_s[k : k + self.cfg.batch]
+                acts = ba.act_greedy_batch(self.net, cb, cs, device=self.cfg.device, bf16=self.cfg.bf16)
+                for f, s, c in zip(cb, cs, acts):
+                    if c is not None:
+                        f.submit(s, c)
+                        if id(f) not in seen:
+                            seen.add(id(f))
+                            next_active.append(f)
+            if not next_active:
+                return
+            active = next_active
 
     def _critic(self, battles, side):
         dev = self.cfg.device
         out = []
-        for k in range(0, len(battles), self.cfg.batch):
-            chunk = battles[k : k + self.cfg.batch]
-            own = np.stack([b.encode_tokens(side) for b in chunk])
-            foe = np.stack([b.encode_tokens(1 - side) for b in chunk])
-            own_t = torch.as_tensor(own, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
-            foe_t = torch.as_tensor(foe, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
-            v, _ = self.net.value(tk.critic_from_pair(own_t, foe_t), own_t)
-            out.append(v.float().cpu().numpy())
+        with ba._autocast(dev, self.cfg.bf16):
+            for k in range(0, len(battles), self.cfg.batch):
+                chunk = battles[k : k + self.cfg.batch]
+                own = np.stack([b.encode_tokens(side) for b in chunk])
+                foe = np.stack([b.encode_tokens(1 - side) for b in chunk])
+                own_t = torch.as_tensor(own, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
+                foe_t = torch.as_tensor(foe, device=dev).view(-1, tk.TOKENS, tk.TOKEN)
+                v, _ = self.net.value(tk.critic_from_pair(own_t, foe_t), own_t)
+                out.append(v.float().cpu().numpy())
         return np.concatenate(out)
 
 

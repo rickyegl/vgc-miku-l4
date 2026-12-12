@@ -213,6 +213,12 @@ class VgcNet(nn.Module):
         self.register_buffer("idx_switch", torch.full((cfg.slot_size,), 6, dtype=torch.long), persistent=False)
         self.register_buffer("idx_static", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
         self.register_buffer("rows_arange", torch.arange(tk.TOKENS), persistent=False)
+        # The generic float projection never reads the move-meta slots (103..123): they were always 0 before the
+        # engine filled them, so `floats` never trained on them, and a checkpoint keeps its exact logits on a
+        # wheel that fills them.
+        fmask = torch.ones(tk.TOKEN - tk.ID_SLOTS)
+        fmask[tk.MOVE_TYPE - tk.ID_SLOTS : tk.MOVE_SELF_ALLY + 4 - tk.ID_SLOTS] = 0.0
+        self.register_buffer("float_mask", fmask, persistent=False)
         self._tables_loaded = False
         self.apply(self._init)
         # The action tables are non-persistent buffers (they come from the
@@ -276,7 +282,7 @@ class VgcNet(nn.Module):
     def _embed_tokens(self, tokens: torch.Tensor, row_ids: torch.Tensor):
         field = tokens[..., tk.TOKEN_KIND] > 0.5
         ids = torch.where(field.unsqueeze(-1), 0, tokens[..., : tk.ID_SLOTS].round().long())
-        fl = tokens[..., tk.ID_SLOTS :]
+        fl = tokens[..., tk.ID_SLOTS :] * self.float_mask.to(tokens.dtype)
         x = (
             self.species(ids[..., tk.SPECIES])
             + self.items(ids[..., tk.ITEM])
