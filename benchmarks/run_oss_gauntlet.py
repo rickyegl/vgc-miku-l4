@@ -46,6 +46,26 @@ def eval_teams(path=EVAL_POOL):
     return [t["text"] for t in json.loads(Path(path).read_text())["teams"]]
 
 
+PROGRESS = None  # path: a running tally is written there after every pair (survives a killed run)
+
+
+def _write_progress(a, b, scores, pairs):
+    if not PROGRESS:
+        return
+    n, w = len(scores), float(np.sum(scores))
+    lo, hi = ag.wilson(w, n)
+    row = {"agent": a.name, "opponent": b.name, "games": n, "of": 2 * pairs, "win_rate": w / max(n, 1),
+           "ci95": [lo, hi], "time": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime())}
+    ms = getattr(a, "move_ms", None)
+    if ms:
+        row["ms_per_move_so_far"] = {"median": float(np.median(ms)), "p95": float(np.percentile(ms, 95)), "n": len(ms)}
+    p = Path(PROGRESS)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(row, indent=1))
+    tmp.replace(p)
+
+
 def run_pairing(a, b, teams, pairs, seed, max_turns):
     rng = np.random.default_rng(seed)
     scores, turns, reasons = [], [], {}
@@ -55,6 +75,7 @@ def run_pairing(a, b, teams, pairs, seed, max_turns):
             scores.append(score)
             turns.append(r.turns)
             reasons[r.reason] = reasons.get(r.reason, 0) + 1
+        _write_progress(a, b, scores, pairs)
     n = len(scores)
     w = float(np.sum(scores))
     lo, hi = ag.wilson(w, n)
@@ -83,7 +104,10 @@ def main():
                     help="results of vgc_ai.showdown_client against an OSS bot")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="runs/gauntlet/report.json")
+    ap.add_argument("--progress", help="write a running tally (JSON) here after every pair")
     args = ap.parse_args()
+    global PROGRESS
+    PROGRESS = args.progress
 
     teams = eval_teams(args.teams)
     agents = []
