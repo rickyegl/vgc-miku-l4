@@ -73,6 +73,9 @@ def main():
     ap.add_argument("--search-samples", type=int, default=16)
     ap.add_argument("--search-top", type=int, default=12)
     ap.add_argument("--search-iters", type=int, default=200)
+    ap.add_argument("--search-preset", choices=("fast", "live", "full"),
+                    help="use a SearchConfig preset (overrides --search-samples/--search-top/--search-iters)")
+    ap.add_argument("--search-greedy", action="store_true", help="search plays the mix's argmax")
     ap.add_argument("--max-turns", type=int, default=100)
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--teams", default=str(EVAL_POOL))
@@ -94,8 +97,12 @@ def main():
             elif name == "raw_greedy":
                 agents.append(ag.RawAgent(net, greedy=True, device=args.device, seed=args.seed, name="raw_greedy"))
             elif name == "search":
-                cfg = SearchConfig(samples=args.search_samples, top_m=args.search_top, iters=args.search_iters,
-                                   device=args.device, seed=args.seed)
+                if args.search_preset:
+                    cfg = SearchConfig.preset(args.search_preset, device=args.device, seed=args.seed,
+                                              greedy=args.search_greedy)
+                else:
+                    cfg = SearchConfig(samples=args.search_samples, top_m=args.search_top, iters=args.search_iters,
+                                       device=args.device, seed=args.seed, greedy=args.search_greedy)
                 agents.append(ag.SearchAgent(net, cfg))
     else:
         agents.append(ag.BuiltinAgent("simple_heuristics"))
@@ -107,12 +114,21 @@ def main():
         for b in opponents:
             if a.name == b.name:
                 continue
+            ms0 = len(getattr(a, "move_ms", []))
             r = run_pairing(a, b, teams, args.pairs, args.seed, args.max_turns)
+            ms = getattr(a, "move_ms", [])[ms0:]
+            if ms:
+                r["ms_per_move"] = {"median": float(np.median(ms)), "p95": float(np.percentile(ms, 95)), "n": len(ms)}
             rows.append(r)
             print(json.dumps(r), flush=True)
     names = {a.name: a for a in agents}
-    if args.ablation and "raw" in names and "search" in names:
-        r = run_pairing(names["search"], names["raw"], teams, args.pairs, args.seed + 1, args.max_turns)
+    base = "raw" if "raw" in names else "raw_greedy"
+    if args.ablation and base in names and "search" in names:
+        ms0 = len(names["search"].move_ms)
+        r = run_pairing(names["search"], names[base], teams, args.pairs, args.seed + 1, args.max_turns)
+        ms = names["search"].move_ms[ms0:]
+        if ms:
+            r["ms_per_move"] = {"median": float(np.median(ms)), "p95": float(np.percentile(ms, 95)), "n": len(ms)}
         rows.append(r)
         print(json.dumps(r), flush=True)
     for spec in args.external:

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import time
+
 import numpy as np
 import pikapro
 import pikapro.rl as rl
@@ -50,8 +52,14 @@ class SearchAgent(Agent):
         self.search = NashSearch(net, cfg)
         self.name = name
 
+        self.move_ms: list[float] = []  # wall time of each move decision (search or its fallback)
+
     def choose(self, battle, side):
-        return self.search.choose(battle, side)
+        t0 = time.perf_counter()
+        c = self.search.choose(battle, side)
+        if (self.search.last or {}).get("kind") == "move":
+            self.move_ms.append(1000.0 * (time.perf_counter() - t0))
+        return c
 
 
 class BuiltinAgent(Agent):

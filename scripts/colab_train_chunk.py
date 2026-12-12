@@ -61,6 +61,7 @@ def parse():
     ap.add_argument("--bc-checkpoint", help="model state_dict from scripts/train_bc.py, with --init-mode bc")
     ap.add_argument("--teams", help="team pool (directory of export texts or a JSON list)")
     ap.add_argument("--device")
+    ap.add_argument("--reset-opt", action="store_true", help="keep weights on resume but start optimizer state fresh")
     ap.add_argument("--overrides", help="JSON file of PPOConfig overrides (e.g. from scripts/bench_update.py); ignored if missing")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="override a PPOConfig field (JSON value), e.g. --set lr=1e-4")
@@ -102,7 +103,7 @@ def main():
         init = init.get("model", init)  # scripts/train_bc.py saves {"model": state_dict, ...}
     tr = Trainer(cfg, device=args.device, init_state=init)
     if latest.exists():
-        tr.load(latest)
+        tr.load(latest, load_opt=not args.reset_opt)
         print(f"resumed {latest} at {tr.env_steps:,} env steps, {tr.updates} updates", flush=True)
     (run / "config.json").write_text(json.dumps({"preset": args.preset, "cfg": tr.state_dict()["cfg"],
                                                  "params": tr.net.num_params(), "device": str(tr.device)}, indent=1))

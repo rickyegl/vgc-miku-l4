@@ -38,6 +38,7 @@ while [ $# -gt 0 ]; do
     --preset) PRESET="$2"; shift 2 ;;
     --poll) POLL="$2"; shift 2 ;;
     --set) EXTRA+=("--set" "$2"); shift 2 ;;
+    --reset-opt) EXTRA+=("--reset-opt"); shift ;;  # keep weights, start optimizer state fresh
     --teams) TEAMS="$2"; shift 2 ;;  # training pool, a path inside the repo
     --eval-teams2) EVAL_TEAMS2="$2"; shift 2 ;;  # second held-out pool, a path inside the repo
     -h|--help) sed -n 2,16p "$0"; exit 0 ;;

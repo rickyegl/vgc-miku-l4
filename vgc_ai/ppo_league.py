@@ -753,12 +753,14 @@ class Trainer:
         group = dict(opt_state["param_groups"][0], params=list(range(len(names))))
         return {"state": {remap[k]: v for k, v in opt_state["state"].items()}, "param_groups": [group]}
 
-    def load(self, path: str | os.PathLike):
+    def load(self, path: str | os.PathLike, load_opt: bool = True):
         d = torch.load(path, map_location=self.device, weights_only=False)
         d["opt"] = self._opt_state_for_new_params(d["opt"], d["model"])
         self.net.load_state_dict(d["model"])
         self.anchor.load_state_dict(d["anchor"])
-        if isinstance(self.opt, torch.optim.AdamW) and d["opt"].get("kind") == "muon_adamw":
+        if not load_opt:
+            pass  # caller requested fresh optimizer moments (e.g. new LR cycle / new head)
+        elif isinstance(self.opt, torch.optim.AdamW) and d["opt"].get("kind") == "muon_adamw":
             pass  # a Muon checkpoint resumed with AdamW: keep the weights, start the optimizer fresh
         elif isinstance(self.opt, torch.optim.AdamW):
             fused = [g.get("fused") for g in self.opt.param_groups]

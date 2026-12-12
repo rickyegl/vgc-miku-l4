@@ -60,6 +60,8 @@ class ModelConfig:
     # >0: a low-rank move x target interaction in the action head (0 = the original additive head).
     # Its query factor starts at zero, so a checkpoint without it loads with unchanged logits.
     mt_rank: int = 0
+    fast_critic_layers: int = 1  # number of trailing trunk blocks run by `value_from_actor` (0 extra params)
+    move_meta: bool = False  # >0-safe zero-init projection for move type/category/acc/spread in slots 103..123
 
     @staticmethod
     def from_engine(**kw) -> "ModelConfig":
@@ -213,6 +215,12 @@ class VgcNet(nn.Module):
         self.register_buffer("idx_switch", torch.full((cfg.slot_size,), 6, dtype=torch.long), persistent=False)
         self.register_buffer("idx_static", torch.zeros(cfg.slot_size, dtype=torch.long), persistent=False)
         self.register_buffer("rows_arange", torch.arange(tk.TOKENS), persistent=False)
+        # The generic float projection never reads the move-meta slots (103..123): they were always 0 before the
+        # engine filled them, so `floats` never trained on them, and a checkpoint keeps its exact logits on a
+        # wheel that fills them. Only the zero-initialised `move_meta` head (if enabled) reads them.
+        fmask = torch.ones(tk.TOKEN - tk.ID_SLOTS)
+        fmask[tk.MOVE_TYPE - tk.ID_SLOTS : tk.MOVE_SELF_ALLY + 4 - tk.ID_SLOTS] = 0.0
+        self.register_buffer("float_mask", fmask, persistent=False)
         self._tables_loaded = False
         self.apply(self._init)
         # The action tables are non-persistent buffers (they come from the
@@ -231,7 +239,19 @@ class VgcNet(nn.Module):
             nn.init.normal_(self.mt_target.weight, std=0.02)
             nn.init.zeros_(self.mt_query.weight)  # zero interaction at start: logits equal the additive head's
 
+        if cfg.move_meta:
+            self.move_type_emb = nn.Embedding(19, 16, padding_idx=0)
+            self.move_cat_emb = nn.Embedding(4, 8, padding_idx=0)
+            self.a_move_meta = nn.Linear(16 + 8 + 3, d, bias=False)
+            nn.init.normal_(self.move_type_emb.weight, std=0.02)
+            nn.init.normal_(self.move_cat_emb.weight, std=0.02)
+            with torch.no_grad():
+                self.move_type_emb.weight[0].zero_()
+                self.move_cat_emb.weight[0].zero_()
+            nn.init.zeros_(self.a_move_meta.weight)  # zero logit delta on warm-start from 192M
+
     _MT_KEYS = ("mt_move.weight", "mt_target.weight", "mt_query.weight")
+    _META_KEYS = ("move_type_emb.weight", "move_cat_emb.weight", "a_move_meta.weight")
 
     @staticmethod
     def _init(m):
@@ -270,13 +290,17 @@ class VgcNet(nn.Module):
             state_dict = dict(state_dict)
             for k in self._MT_KEYS:
                 state_dict[k] = self.state_dict()[k].detach().clone()
+        if self.cfg.move_meta and not any(k in state_dict for k in self._META_KEYS):
+            state_dict = dict(state_dict)
+            for k in self._META_KEYS:
+                state_dict[k] = self.state_dict()[k].detach().clone()
         return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
     # ------------------------------------------------------------------ trunk
     def _embed_tokens(self, tokens: torch.Tensor, row_ids: torch.Tensor):
         field = tokens[..., tk.TOKEN_KIND] > 0.5
         ids = torch.where(field.unsqueeze(-1), 0, tokens[..., : tk.ID_SLOTS].round().long())
-        fl = tokens[..., tk.ID_SLOTS :]
+        fl = tokens[..., tk.ID_SLOTS :] * self.float_mask.to(tokens.dtype)
         x = (
             self.species(ids[..., tk.SPECIES])
             + self.items(ids[..., tk.ITEM])
@@ -336,7 +360,10 @@ class VgcNet(nn.Module):
             [h_actor[:, : tk.ROWS], h_actor[:, foe_slice] + truth_emb.to(h_actor.dtype), h_actor[:, 2 * tk.ROWS :]],
             1,
         )
-        h_c = self.norm(self.blocks[-1](x, present))
+        k_blk = max(1, min(self.cfg.fast_critic_layers, len(self.blocks)))
+        for blk in self.blocks[-k_blk:]:
+            x = blk(x, present)
+        h_c = self.norm(x)
         return self.value_from_g(self._pool(h_c, present))
 
     # ------------------------------------------------------------ policy
@@ -399,6 +426,14 @@ class VgcNet(nn.Module):
         move_e = self.moves(user_moves)  # (B, 4, d)
         move_in = torch.cat([move_e, user_h[:, None].expand(b, 4, d), user_mf.to(move_e.dtype)], -1)
         move_p = self.a_move(move_in)  # (B, 4, d)
+        if self.cfg.move_meta:
+            own_raw = torch.cat([tokens[:, : tk.ROWS, tk.MOVE_TYPE : tk.MOVE_SELF_ALLY + 4], tokens.new_zeros(b, 1, 20)], 1)
+            um = own_raw.gather(1, user_row[:, None, None].expand(b, 1, 20)).squeeze(1)  # (B, 20)
+            m_type = um[:, 0:4].round().long().clamp(0, 18)
+            m_cat = um[:, 4:8].round().long().clamp(0, 3)
+            m_sc = torch.stack([um[:, 8:12], um[:, 12:16], um[:, 16:20]], -1).to(move_p.dtype)  # (B, 4, 3)
+            meta_in = torch.cat([self.move_type_emb(m_type).to(move_p.dtype), self.move_cat_emb(m_cat).to(move_p.dtype), m_sc], -1)
+            move_p = move_p + self.a_move_meta(meta_in)
         move_p = torch.cat([move_p, move_p.new_zeros(b, 1, d)], 1)  # (B, 5, d), index 4 = not a move
         user_p = self.a_user(user_h)  # (B, d)
         return user_h, user_p, move_p, tgt_p, sw_p, static

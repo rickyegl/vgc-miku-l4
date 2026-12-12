@@ -23,10 +23,10 @@
 
 use pikapro::MAX_MOVES;
 use pikapro::state::{SideCondition, Terrain, Weather};
-use pikapro_data::Type;
+use pikapro_data::{MoveTarget, Type};
 use pikapro_rl::encode::ctx::{MonRef, MoveKnowledge, ROWS, ViewCtx};
 use pikapro_rl::encode::{Encoder, flag, one_hot};
-use pikapro_rl::tables::Tables;
+use pikapro_rl::tables::{MoveFacts, Tables};
 use pikapro_view::{AbilityState, ItemState, OwnRequest, PlayerView, PublicVolatiles};
 
 /// Floats per token.
@@ -76,6 +76,13 @@ pub mod off {
     pub const TAUNT_TURNS: usize = 100;
     pub const ENCORE_TURNS: usize = 101;
     pub const CHOICE_LOCKED: usize = 102;
+    // Per-move facts of known moves (4 floats each), read only by the model's `move_meta` head.
+    pub const MOVE_TYPE: usize = 103; // 4: type + 1 (1..18), 0 unknown
+    pub const MOVE_CAT: usize = 107; // 4: 1 physical, 2 special, 3 status, 0 unknown
+    pub const MOVE_ACC: usize = 111; // 4: accuracy 0..1, 1 for a move that never misses
+    pub const MOVE_SPREAD: usize = 115; // 4: 1 if it hits all adjacent foes / Pokémon
+    pub const MOVE_SELF_ALLY: usize = 119; // 4: 1 if it targets the user, an ally or the user's side
+    pub const TRUTH: usize = 126; // set on the Python side (critic observations)
     pub const TOKEN_KIND: usize = 127; // 0 Pokémon, 1 field
 }
 
@@ -142,6 +149,25 @@ fn terrain_index(t: Terrain) -> usize {
     }
 }
 
+/// (type + 1, category + 1, accuracy, spread, self/ally) of a known move.
+fn move_meta(tables: &Tables, id: pikapro_data::MoveId, facts: &MoveFacts) -> (f32, f32, f32, f32, f32) {
+    let ty = if usize::from(facts.ty) < N_TYPES { f32::from(facts.ty) + 1.0 } else { 0.0 };
+    let cat = f32::from(facts.category.min(2)) + 1.0;
+    let acc = f32::from(facts.accuracy.min(100)) / 100.0;
+    let target = tables.dex.move_(id).target;
+    let spread = flag(matches!(target, MoveTarget::AllAdjacentFoes | MoveTarget::AllAdjacent));
+    let self_ally = flag(matches!(
+        target,
+        MoveTarget::User
+            | MoveTarget::AdjacentAlly
+            | MoveTarget::AdjacentAllyOrSelf
+            | MoveTarget::Allies
+            | MoveTarget::AllySide
+            | MoveTarget::AllyTeam
+    ));
+    (ty, cat, acc, spread, self_ally)
+}
+
 fn mon_token(m: &MonRef<'_>, tables: &Tables, o: &mut [f32]) {
     use off::*;
     if !m.present() {
@@ -182,6 +208,12 @@ fn mon_token(m: &MonRef<'_>, tables: &Tables, o: &mut [f32]) {
                 o[MOVE_PRIORITY + k] = f32::from(facts.priority) / 5.0;
                 o[MOVE_PP + k] = mv.pp_frac(tables);
                 o[MOVE_DISABLED + k] = flag(mv.disabled);
+                let (ty, cat, acc, spread, self_ally) = move_meta(tables, id, &facts);
+                o[MOVE_TYPE + k] = ty;
+                o[MOVE_CAT + k] = cat;
+                o[MOVE_ACC + k] = acc;
+                o[MOVE_SPREAD + k] = spread;
+                o[MOVE_SELF_ALLY + k] = self_ally;
             }
         }
     }
@@ -314,7 +346,9 @@ mod tests {
 
     #[test]
     fn layout_fits() {
-        assert!(off::CHOICE_LOCKED < off::TOKEN_KIND);
+        assert!(off::CHOICE_LOCKED < off::MOVE_TYPE);
+        assert_eq!(off::MOVE_SELF_ALLY + MAX_MOVES, 123);
+        assert!(off::MOVE_SELF_ALLY + MAX_MOVES <= off::TRUTH && off::TRUTH < off::TOKEN_KIND);
         // field token: 2 sides * (3 + 2*conditions) + weather 8 + terrain 5 + pseudo 8 + turn 1 + request 4
         let field = 2 * (3 + 2 * N_CONDITIONS) + 8 + 5 + 8 + 1 + 4;
         assert!(field <= off::TOKEN_KIND, "field token too long: {field}");

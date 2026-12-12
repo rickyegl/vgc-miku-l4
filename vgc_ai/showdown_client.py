@@ -1,4 +1,4 @@
-"""Play the raw policy over the Pokemon Showdown protocol (a LOCAL server).
+"""Play the policy (or NashSearch when supported) over the Pokemon Showdown protocol (a LOCAL server).
 
 For the Phase 5 gauntlet against open-source bots that speak Showdown
 (Nolelle, openVGCengine, vgc-bench, vgc.bot): start a local server with
@@ -15,9 +15,10 @@ with a password.
 
 The battle state comes from `pikapro.rl.ChannelSession` reading the
 room's text; its token observation is identical to the training
-environment's (`tests/test_showdown_client.py`). Search needs the full
-engine state, which a Showdown room does not give, so this client plays
-the raw policy (README, deviations).
+environment's (`tests/test_showdown_client.py`). Passing `--search`
+enables `SearchPlayer`, which runs `NashSearch` whenever `ChannelSession`
+exposes a forkable `Battle` (`sess.to_battle()` / `sess.battle`) and
+falls back cleanly to the raw policy otherwise.
 """
 
 from __future__ import annotations
@@ -31,7 +32,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import numpy as np
-import pikapro.rl as rl
 import torch
 
 from . import battle_adapter as ba
@@ -53,21 +53,65 @@ def session_decision(sess) -> ba.Decision:
 class PolicyPlayer:
     """Chooses `/choose` texts for a ChannelSession with the raw policy."""
 
-    def __init__(self, net, greedy: bool = True, device: str = "cpu", seed: int = 0):
-        self.net, self.greedy, self.device = net.eval(), greedy, device
+    def __init__(self, net, greedy: bool = True, device: str = "cpu", seed: int = 0, bf16: bool = True):
+        self.net, self.greedy, self.device, self.bf16 = net.eval(), greedy, device, bf16
         self.rng = np.random.default_rng(seed)
 
     @torch.no_grad()
     def choose(self, sess) -> str:
         d = session_decision(sess)
-        pairs, probs = ba.policy_pairs(self.net, d, sess.obs, top=SLOT * SLOT, device=self.device)
+        pairs, probs = ba.policy_pairs(self.net, d, sess.obs, top=SLOT * SLOT, device=self.device, bf16=self.bf16)
         k = int(np.argmax(probs)) if self.greedy else int(self.rng.choice(len(pairs), p=probs))
         a0, a1 = pairs[k]
         idx = JOINT + a0 if d.kind == "preview" else a0 * SLOT + a1
         return sess.choice(idx)
 
 
+class SearchPlayer:
+    """Runs `NashSearch` over a ChannelSession when a battle bridge is available,
+    falling back cleanly to `PolicyPlayer` otherwise.
+    """
+
+    def __init__(self, net, search_cfg=None, greedy: bool = True, device: str = "cpu", seed: int = 0, bf16: bool = True):
+        from .nash_search import NashSearch, SearchConfig
+
+        self.raw = PolicyPlayer(net, greedy=greedy, device=device, seed=seed, bf16=bf16)
+        cfg = search_cfg or SearchConfig.preset("live", greedy=greedy, device=device, bf16=bf16, seed=seed)
+        self.search = NashSearch(net, cfg)
+        self._warned_no_bridge = False
+
+    def _battle_and_side(self, sess):
+        if hasattr(sess, "to_battle") and callable(sess.to_battle):
+            return sess.to_battle(), int(getattr(sess, "side", 0))
+        b = getattr(sess, "battle", None)
+        if b is not None:
+            return b, int(getattr(sess, "side", 0))
+        return None, 0
+
+    @torch.no_grad()
+    def choose(self, sess) -> str:
+        d = session_decision(sess)
+        if d.kind != "move":
+            return self.raw.choose(sess)
+        battle, side = self._battle_and_side(sess)
+        if battle is None:
+            if not self._warned_no_bridge:
+                print(
+                    "[showdown_client] ChannelSession has no battle bridge (`to_battle`/`battle`); "
+                    "falling back to raw PolicyPlayer.",
+                    flush=True,
+                )
+                self._warned_no_bridge = True
+            return self.raw.choose(sess)
+        idx = self.search.choose(battle, side)
+        if idx is None:
+            return self.raw.choose(sess)
+        return sess.choice(int(idx))
+
+
 def new_session(team: str | None, username: str | None, fmt: str = FORMAT):
+    import pikapro.rl as rl
+
     return rl.ChannelSession(fmt, observation="tokens", masks="joint", switch_by="row", team=team, username=username)
 
 
@@ -75,7 +119,7 @@ def new_session(team: str | None, username: str | None, fmt: str = FORMAT):
 class RoomHandler:
     """Feeds one battle room's messages to a session; returns what to send."""
 
-    player: PolicyPlayer
+    player: PolicyPlayer | SearchPlayer
     team: str | None
     username: str | None
     room: str = ""
@@ -113,7 +157,7 @@ class RoomHandler:
 
 
 class ShowdownClient:
-    def __init__(self, uri: str, username: str, player: PolicyPlayer, team: str | list[str], fmt: str = FORMAT):
+    def __init__(self, uri: str, username: str, player: PolicyPlayer | SearchPlayer, team: str | list[str], fmt: str = FORMAT):
         host = urlparse(uri).hostname
         if host not in LOCAL_HOSTS:
             raise SystemExit(f"refusing {uri}: this client plays on a local server only")
@@ -215,6 +259,9 @@ def main():
     ap.add_argument("--accept", action="store_true", help="accept incoming challenges instead")
     ap.add_argument("--games", type=int, default=10)
     ap.add_argument("--sample", action="store_true", help="sample from the policy instead of greedy")
+    ap.add_argument("--device", default="cpu", help="inference device (cpu or cuda)")
+    ap.add_argument("--search", action="store_true", help="enable NashSearch when ChannelSession exposes a battle bridge")
+    ap.add_argument("--search-preset", choices=("fast", "live", "full"), default="live")
     ap.add_argument("--out", default="runs/showdown/results.json")
     ap.add_argument("--pool", help="team pool JSON: play `--pairs` mirrored team pairs from it (overrides --team and --games)")
     ap.add_argument("--pairs", type=int, default=50)
@@ -234,7 +281,15 @@ def main():
     else:
         root = Path(__file__).resolve().parents[1]
         team = json.loads((root / "benchmarks/team_pools/regmc_eval_50.json").read_text())["teams"][0]["text"]
-    client = ShowdownClient(args.uri, args.username, PolicyPlayer(load_net(args.checkpoint), greedy=not args.sample), team)
+    net = load_net(args.checkpoint, device=args.device)
+    if args.search:
+        from .nash_search import SearchConfig
+
+        scfg = SearchConfig.preset(args.search_preset, greedy=not args.sample, device=args.device, seed=args.seed)
+        player = SearchPlayer(net, scfg, greedy=not args.sample, device=args.device, seed=args.seed)
+    else:
+        player = PolicyPlayer(net, greedy=not args.sample, device=args.device, seed=args.seed)
+    client = ShowdownClient(args.uri, args.username, player, team)
     client.log_dir = args.save_logs
     asyncio.run(client.run(args.challenge, args.games, accept=args.accept))
     out = Path(args.out)

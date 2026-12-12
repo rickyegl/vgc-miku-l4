@@ -28,6 +28,10 @@ SPECIES, ITEM, ABILITY, MOVES = 0, 1, 2, 3
 PRESENT, OWN, ACTIVE, FAINTED, HP = 7, 8, 9, 10, 11
 SLOT = 44
 BROUGHT, REVEALED, PREVIEWED = 46, 47, 48
+# Optional per-move semantics inside the unused 103..123 slots of a 128-wide Pokemon token:
+# MOVE_TYPE (1..18, 0=unknown), MOVE_CAT (1=Phys, 2=Spec, 3=Status, 0=unknown),
+# MOVE_ACC (0..1), MOVE_SPREAD (0/1), MOVE_SELF_ALLY (0/1). Zero on older engine wheels.
+MOVE_TYPE, MOVE_CAT, MOVE_ACC, MOVE_SPREAD, MOVE_SELF_ALLY = 103, 107, 111, 115, 119
 TOKEN_KIND = 127
 # A float free in every token, set to 1 on foe tokens of a critic
 # observation (ground truth); always 0 in actor observations.
