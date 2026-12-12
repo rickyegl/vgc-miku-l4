@@ -105,7 +105,10 @@ class NashSearch:
             return self._pick(ours, p_ours)
         worlds = self.sampler.determinized(battle, side, cfg.samples, seed=int(self.rng.integers(1 << 30)))
         if not worlds:
-            worlds = [battle.fork(int(self.rng.integers(1 << 30)))]
+            # No opponent set fits what we have seen: play the raw policy. Searching a fork of `battle` here
+            # would read the opponent's real (hidden) sets.
+            self.last = {"kind": "move", "search": False, "fallback": "no_worlds"}
+            return self._pick(ours, p_ours)
         depth = 2 if remaining_mons(battle) <= cfg.endgame_mons else 1
         A, valid, theirs, q = self._matrix(worlds, side, ours, cfg.top_m, cfg.rolls, depth)
         if A.shape[1] == 0:
