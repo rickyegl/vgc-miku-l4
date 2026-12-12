@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, INK2, GRID = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 
 
@@ -37,10 +37,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--metrics", default=str(ROOT / "runs/l4_v2_results/metrics.jsonl"))
     ap.add_argument("--early", default=str(ROOT / "runs/l4_v2_results/metrics_0_55M_from_polls.json"))
+    ap.add_argument("--metrics2", help="a run resumed from the end of --metrics (e.g. runs/l4_v2_unstick/metrics.jsonl)")
+    ap.add_argument("--label2", default="new head + doubles pool")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     early, full = load(a.metrics, a.early)
     split = full[0]["env_steps"] / 1e6
+    resume = None
+    if a.metrics2:
+        more = [json.loads(l) for l in open(a.metrics2) if l.strip()]
+        resume = more[0]["env_steps"] / 1e6
+        full = [r for r in full if r["env_steps"] < more[0]["env_steps"]] + more
     end = full[-1]["env_steps"] / 1e6
 
     plt.rcParams.update({"font.size": 10, "text.color": INK, "axes.labelcolor": INK2, "xtick.color": INK2,
@@ -49,7 +56,8 @@ def main():
     panels = [
         (axes[0, 0], "Win rate vs heuristic bot", [("eval", "Sampled, random sets", BLUE, wr),
                                                    ("eval_greedy", "Greedy, random sets", ORANGE, wr),
-                                                   ("eval_pool_greedy", "Greedy, held-out Reg M-C teams", AQUA, wr)]),
+                                                   ("eval_pool_greedy", "Greedy, held-out Reg M-C teams", AQUA, wr),
+                                                   ("eval_pool2_greedy", "Greedy, held-out doubles teams", YELLOW, wr)]),
         (axes[0, 1], "Win rate vs league opponents", [("win_vs_league", "Win vs league", BLUE, wr)]),  # 25-update mean
         (axes[1, 0], "Policy entropy", [("entropy", "Entropy", BLUE, lambda v: v)]),
         (axes[1, 1], "Explained variance of the value head", [("explained_variance", "Explained variance", BLUE, lambda v: v)]),
@@ -65,14 +73,17 @@ def main():
             ax.plot(xs, ys, color=color, lw=2, label=label if len(lines) > 1 else None, zorder=3)
             ex, ey = series(early, key, fn)
             ax.plot(ex, ey, color=color, lw=0, marker="o", ms=5, mec="white", mew=1.5, zorder=4)
+        if resume is not None:
+            ax.axvline(resume, color=INK2, lw=1, ls=(0, (3, 3)), zorder=1)
+            ax.text(resume, 1.0, " " + a.label2, transform=ax.get_xaxis_transform(), fontsize=8, color=INK2, va="top")
         ax.set_title(title, loc="left", fontsize=11, color=INK)
         ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
         ax.set_xlim(0, end * 1.02)
-        if len(lines) > 1:
+        if len(lines) > 1 and any(ax.get_legend_handles_labels()):
             ax.legend(frameon=False, fontsize=8, loc="lower right")
     for ax in axes[1]:
         ax.set_xlabel("Environment steps (millions)")
-    fig.suptitle(f"l4_v2 training, 0 to {end:.0f}M steps", x=0.01, ha="left", fontsize=13, color=INK)
+    fig.suptitle(f"l4_v2 training, 0 to {end:.0f}M steps" + (f" (resumed at {resume:.0f}M as l4_v2_unstick)" if resume else ""), x=0.01, ha="left", fontsize=13, color=INK)
     fig.text(0.01, 0.005, f"Shaded 0 to {split:.0f}M: dots are the points printed by the Colab monitor every few minutes;\n"
              "that chunk's full log was overwritten. After it, lines are every update (league: 25-update mean; evals every 25 updates, about 256 games each).",
              fontsize=8, color=INK2)

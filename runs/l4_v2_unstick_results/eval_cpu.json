@@ -1,0 +1,95 @@
+{
+ "what": "greedy win rate vs pikapro simple_heuristics, CPU fp32, 2048 battles per pool (about 2,060 games), seed 12345, same for every checkpoint",
+ "checkpoints": {
+  "103M (l4_v2 end, before this run)": {
+   "env_steps": 102891520,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.7352,
+    "games": 2073
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.839,
+    "games": 2074
+   },
+   "random_sets": {
+    "win_rate": 0.8183,
+    "games": 2058
+   }
+  },
+  "106.8M": {
+   "env_steps": 106823680,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8011,
+    "games": 2051
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8413,
+    "games": 2067
+   },
+   "random_sets": {
+    "win_rate": 0.8337,
+    "games": 2080
+   }
+  },
+  "116.5M (gate end)": {
+   "env_steps": 116523008,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8109,
+    "games": 2078
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8587,
+    "games": 2066
+   },
+   "random_sets": {
+    "win_rate": 0.8475,
+    "games": 2072
+   }
+  },
+  "147.6M": {
+   "env_steps": 147587072,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8383,
+    "games": 2066
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8466,
+    "games": 2080
+   },
+   "random_sets": {
+    "win_rate": 0.8473,
+    "games": 2063
+   }
+  },
+  "172.6M": {
+   "env_steps": 172621824,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8568,
+    "games": 2053
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8452,
+    "games": 2061
+   },
+   "random_sets": {
+    "win_rate": 0.8441,
+    "games": 2053
+   }
+  },
+  "192.3M (run end)": {
+   "env_steps": 192282624,
+   "regmc_eval_vgc_100": {
+    "win_rate": 0.8624,
+    "games": 2057
+   },
+   "regmc_eval_50": {
+    "win_rate": 0.8423,
+    "games": 2067
+   },
+   "random_sets": {
+    "win_rate": 0.847,
+    "games": 2065
+   }
+  }
+ }
+}

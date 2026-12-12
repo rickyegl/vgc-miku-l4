@@ -14,11 +14,38 @@ The 30-minute equal-time comparison of trainer setups that chose the current
 preset is in `benchmarks/arch3_bench/` (one JSON per run; `s*` are speed runs,
 `l*` are 30-minute learning runs with their evaluations).
 
-## Training curves, 0 to 103M steps
+## Training curves, 0 to 192M steps
 
-![l4_v2 training](../docs/charts/l4_v2_training_0_103M.png)
+![l4_v2 training](../docs/charts/l4_v2_training_0_192M.png)
 
 `scripts/plot_training.py` draws it. The first chunk (0 to 55M) has only the points the Colab monitor printed every few
 minutes, recovered from the session notebooks by `scripts/recover_poll_metrics.py` into
 `l4_v2_results/metrics_0_55M_from_polls.json` (64 updates, 3 evals): that chunk's `metrics.jsonl` was overwritten when the
 second chunk started on a fresh VM. From 55M on, `l4_v2_results/metrics.jsonl` has every update.
+
+## l4_v2_unstick: 103M to 192M with the move x target head and doubles teams (`l4_v2_unstick_results/`)
+
+Resumed `l4_v2/latest.pt` at 102.9M with `mt_rank` 64 (zero-initialised), the 1,800-team `regmc_train_pool_v2.json`,
+cosine LR 1.5e-4 to 3e-5, entropy 0.02 to 0.006, `c51_coef` 0.05, `snapshot_every` 10M, `league_active` 6,
+`latest_frac` 0.65. A 30-minute gate (to 116.5M, 1.65 units) came first; the 3-hour run went on to 192.3M (8.77 units).
+
+Greedy win rate vs `simple_heuristics`, CPU, about 2,060 games per pool for every checkpoint (`eval_cpu.json`):
+
+| checkpoint | new held-out doubles teams | old held-out (`regmc_eval_50`) | random sets |
+|---|---|---|---|
+| 103M (before) | 73.5% | 83.9% | 81.8% |
+| 116.5M (gate end) | 81.1% | 85.9% | 84.7% |
+| 147.6M | 83.8% | 84.7% | 84.7% |
+| 172.6M | 85.7% | 84.5% | 84.4% |
+| 192.3M (end) | 86.2% | 84.2% | 84.7% |
+
+Head to head, 192M vs 103M, 500 mirrored pairs (1,000 games) per pool (`h2h_*.json`):
+
+| play | new held-out doubles teams | old held-out |
+|---|---|---|
+| sampled | 73.4% [70.6-76.0] | 58.5% [55.4-61.5] |
+| greedy | 70.1% [67.2-72.9] | 54.0% [50.9-57.1] |
+
+Value loss (about 0.34) and explained variance (about 0.57) did not improve; entropy fell from 1.62 to 0.92.
+Throughput fell from 8,170 to about 6,800 steps/s as the league filled: each active snapshot adds about 0.5 s to the
+rollout (separate opponent batches), so `league_active` 4 would keep about 7,700.

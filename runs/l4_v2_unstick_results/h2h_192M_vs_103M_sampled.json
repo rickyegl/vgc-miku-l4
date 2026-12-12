@@ -1,0 +1,36 @@
+{
+ "a": "l4_v2_unstick at 192.3M",
+ "b": "l4_v2 at 102.9M",
+ "greedy": false,
+ "pairs": 500,
+ "results": {
+  "regmc_eval_vgc_100": {
+   "agent": "a",
+   "opponent": "b",
+   "games": 1000,
+   "win_rate": 0.734,
+   "ci95": [
+    0.7057552662973483,
+    0.760453745164221
+   ],
+   "mean_turns": 7.608,
+   "end_reasons": {
+    "AllFainted": 1000
+   }
+  },
+  "regmc_eval_50": {
+   "agent": "a",
+   "opponent": "b",
+   "games": 1000,
+   "win_rate": 0.585,
+   "ci95": [
+    0.554192241352641,
+    0.6151571858876725
+   ],
+   "mean_turns": 5.594,
+   "end_reasons": {
+    "AllFainted": 1000
+   }
+  }
+ }
+}
