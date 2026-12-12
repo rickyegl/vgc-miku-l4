@@ -57,6 +57,9 @@ class ModelConfig:
     moves: int = tk.DEFAULT_VOCAB.moves
     slot_size: int = 47
     preview_size: int = 360
+    # >0: a low-rank move x target interaction in the action head (0 = the original additive head).
+    # Its query factor starts at zero, so a checkpoint without it loads with unchanged logits.
+    mt_rank: int = 0
 
     @staticmethod
     def from_engine(**kw) -> "ModelConfig":
@@ -219,6 +222,16 @@ class VgcNet(nn.Module):
             self.load_action_table()
         except ImportError:
             pass
+        # Registered last so older checkpoints' optimizer state (indexed by parameter order) still lines up.
+        if cfg.mt_rank > 0:
+            self.mt_move = nn.Linear(d, cfg.mt_rank, bias=False)
+            self.mt_target = nn.Linear(d, cfg.mt_rank, bias=False)
+            self.mt_query = nn.Linear(d, cfg.mt_rank, bias=False)
+            nn.init.normal_(self.mt_move.weight, std=0.02)
+            nn.init.normal_(self.mt_target.weight, std=0.02)
+            nn.init.zeros_(self.mt_query.weight)  # zero interaction at start: logits equal the additive head's
+
+    _MT_KEYS = ("mt_move.weight", "mt_target.weight", "mt_query.weight")
 
     @staticmethod
     def _init(m):
@@ -252,6 +265,11 @@ class VgcNet(nn.Module):
             state_dict = dict(state_dict)
             state_dict["field_prefix.weight"] = torch.zeros_like(self.field_prefix.weight)
             state_dict["field_prefix.bias"] = torch.zeros_like(self.field_prefix.bias)
+        if self.cfg.mt_rank > 0 and not any(k in state_dict for k in self._MT_KEYS):
+            # A checkpoint from before the move x target term: keep this net's start values (query at zero).
+            state_dict = dict(state_dict)
+            for k in self._MT_KEYS:
+                state_dict[k] = self.state_dict()[k].detach().clone()
         return super().load_state_dict(state_dict, strict=strict, assign=assign)
 
     # ------------------------------------------------------------------ trunk
@@ -391,13 +409,12 @@ class VgcNet(nn.Module):
         s_tgt = torch.einsum("bkd,bd->bk", tgt_p, q)
         s_sw = torch.einsum("bkd,bd->bk", sw_p, q)
         s_stat = torch.einsum("ad,bd->ba", static, q)
-        logits = (
-            s_user
-            + s_move[:, self.idx_move]
-            + s_tgt[:, self.idx_target]
-            + s_sw[:, self.idx_switch]
-            + s_stat
-        ) / math.sqrt(self.cfg.d_model)
+        s = s_user + s_move[:, self.idx_move] + s_tgt[:, self.idx_target] + s_sw[:, self.idx_switch] + s_stat
+        if self.cfg.mt_rank > 0:
+            # Move x target interaction over the 5 x 5 grid (index 4 move / 0 target = none), then gathered to 47.
+            s_mt = torch.einsum("bmr,btr,br->bmt", self.mt_move(move_p), self.mt_target(tgt_p), self.mt_query(q))
+            s = s + s_mt.flatten(1)[:, self.idx_move * 5 + self.idx_target]
+        logits = s / math.sqrt(self.cfg.d_model)
         return logits.float().masked_fill(~mask, NEG)
 
     def slot0_logits(self, h, g, tokens, mask0, parts=None):

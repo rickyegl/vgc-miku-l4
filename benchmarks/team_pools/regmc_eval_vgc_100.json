@@ -1,0 +1,529 @@
+{
+ "meta": {
+  "format": "gen9championsvgc2026regmc",
+  "held_out": true,
+  "generator": "scripts/build_vgc_pool.py",
+  "seed": 1,
+  "plans": {
+   "tailwind": 25,
+   "trick_room": 25,
+   "dual": 25,
+   "weather": 25
+  },
+  "support": {
+   "Trick Room": 50,
+   "Tailwind": 50,
+   "Icy Wind": 8,
+   "Electroweb": 17,
+   "Follow Me": 25,
+   "Rage Powder": 18,
+   "Wide Guard": 19,
+   "Helping Hand": 36,
+   "Fake Out": 80,
+   "Protect-like (mons)": 488,
+   "Intimidate": 70
+  }
+ },
+ "teams": [
+  {
+   "text": "Emolga (F) @ Sitrus Berry\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Tailwind\n- Protect\n- Discharge\n- Encore\n\nSalazzle (F) @ Leftovers\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Flamethrower\n- Protect\n- Toxic\n- Fake Out\n\nStarmie @ Starminite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Zen Headbutt\n- Bulk Up\n- Recover\n\nKangaskhan (F) @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Drain Punch\n- Double-Edge\n- Earthquake\n\nVivillon-Monsoon (M) @ Shell Bell\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Protect\n- Quiver Dance\n- Energy Ball\n\nRotom-Mow @ Choice Scarf\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Leaf Storm\n- Trick\n- Thunderbolt\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Sinistcha @ Leftovers\nAbility: Heatproof\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Strength Sap\n- Calm Mind\n- Shadow Ball\n- Trick Room\n\nSlowking-Galar (M) @ Expert Belt\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Trick Room\n- Slack Off\n- Psychic Noise\n- Protect\n\nWeavile (F) @ Life Orb\nAbility: Pickpocket\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Knock Off\n- Triple Axel\n- Low Kick\n\nVivillon-Elegant (F) @ Shell Bell\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Bug Buzz\n- Rage Powder\n- Sleep Powder\n- Protect\n\nKingambit (M) @ Sitrus Berry\nAbility: Supreme Overlord\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Iron Head\n- Protect\n- Sucker Punch\n- Swords Dance\n\nGourgeist-Super (F) @ Miracle Seed\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Power Whip\n- Shadow Sneak\n- Trick Room\n- Protect\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Icy Snow (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Bug Buzz\n- Tailwind\n- Sleep Powder\n- Protect\n\nRunerigus (M) @ Charcoal\nAbility: Wandering Spirit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Trick Room\n- Will-O-Wisp\n- Earthquake\n\nRotom-Mow @ Expert Belt\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Leaf Storm\n- Helping Hand\n- Trick\n- Protect\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n\nMetagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Body Press\n- Psychic Fangs\n- Trailblaze\n\nArchaludon (M) @ Mystic Water\nAbility: Stamina\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunderbolt\n- Flash Cannon\n- Draco Meteor\n- Protect\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Ninetales (M) @ Life Orb\nAbility: Drought\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Solar Beam\n- Fire Blast\n- Nasty Plot\n\nBeedrill (M) @ Beedrillite\nAbility: Swarm\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Electroweb\n- Lunge\n- Poison Jab\n- Protect\n\nIndeedee-F (F) @ Charcoal\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Protect\n- Mystical Fire\n- Hyper Voice\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Tidy Up\n- Follow Me\n- Encore\n\nQwilfish (F) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Waterfall\n- Gunk Shot\n\nFurfrou (F) @ Mental Herb\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Protect\n- Thunder Wave\n- Crunch\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Ninetales (M) @ Life Orb\nAbility: Drought\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Scorching Sands\n- Solar Beam\n- Fire Blast\n- Protect\n\nMorpeko (M) @ Leftovers\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Electroweb\n- Aura Wheel\n\nArbok (M) @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Protect\n- Glare\n- Earthquake\n\nLycanroc-Dusk (F) @ Focus Sash\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Swords Dance\n- Accelerock\n- Protect\n\nBarbaracle (F) @ Barbaracite\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shell Smash\n- Close Combat\n- Earthquake\n- Protect\n\nTorkoal (F) @ Soft Sand\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Yawn\n- Lava Plume\n- Solar Beam\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Mimikyu (F) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Swords Dance\n- Protect\n- Trick Room\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Fire Blast\n- Protect\n- Moonlight\n- Moonblast\n\nOranguru (M) @ Leftovers\nAbility: Inner Focus\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Nasty Plot\n- Psyshock\n- Protect\n- Hyper Voice\n\nSirfetch\u2019d (M) @ Leek\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Knock Off\n- Close Combat\n- Protect\n- First Impression\n\nAudino (F) @ Audinite\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Fire Blast\n- Dazzling Gleam\n- Protect\n- Wish\n\nForretress (M) @ Sharp Beak\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Helping Hand\n- Iron Head\n- Protect\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Icy Snow (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Bug Buzz\n- Quiver Dance\n- Tailwind\n- Protect\n\nKangaskhan (F) @ Silk Scarf\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Sucker Punch\n- Protect\n- Earthquake\n- Fake Out\n\nArbok (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Protect\n- Gunk Shot\n- Glare\n\nRotom @ Mental Herb\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Thunderbolt\n- Trick\n- Protect\n- Shadow Ball\n\nRaichu-Alola (F) @ Life Orb\nAbility: Surge Surfer\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Helping Hand\n- Surf\n- Protect\n- Thunderbolt\n\nSneasler (M) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Acrobatics\n- Close Combat\n- Dire Claw\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-Archipelago (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Bug Buzz\n- Protect\n- Tailwind\n\nSlowbro (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Psychic Noise\n- Trick Room\n- Scald\n- Protect\n\nSableye (M) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Fake Out\n- Calm Mind\n- Dark Pulse\n- Protect\n\nStaraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Close Combat\n- Brave Bird\n- Protect\n\nStunfisk (M) @ Magnet\nAbility: Static\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Discharge\n- Protect\n- Earth Power\n- Scald\n\nSkarmory (F) @ Skarmorite\nAbility: Weak Armor\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Protect\n- Drill Run\n- Swords Dance\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Volcarona (F) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Tailwind\n- Protect\n- Fiery Dance\n\nMr. Mime (M) @ Spell Tag\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Helping Hand\n- Dazzling Gleam\n- Trick Room\n\nMeowstic (M) @ Meowsticite\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Alluring Voice\n- Protect\n- Psyshock\n\nVivillon-Garden (F) @ Mental Herb\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Rage Powder\n- Protect\n- Bug Buzz\n- Sleep Powder\n\nTauros-Paldea-Combat (M) @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Throat Chop\n- Protect\n- Close Combat\n\nBaxcalibur (M) @ Lum Berry\nAbility: Thermal Exchange\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Glaive Rush\n- Icicle Crash\n- Dragon Dance\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Aurorus (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Aurora Veil\n- Blizzard\n- Thunder Wave\n\nPikachu (M) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Surf\n- Protect\n- Play Rough\n- Electroweb\n\nKangaskhan (F) @ Kangaskhanite\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Sucker Punch\n- Body Slam\n- Fake Out\n\nArbok (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Trailblaze\n- Gunk Shot\n- Coil\n- Earthquake\n\nAlcremie-Rainbow-Swirl (F) @ Lum Berry\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Alluring Voice\n- Recover\n- Protect\n- Mystical Fire\n\nInfernape (M) @ Magnet\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Knock Off\n- Helping Hand\n- Flare Blitz\n- Protect\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Medicham (F) @ Shell Bell\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Trick Room\n- Protect\n- Trick\n\nMeowstic (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Trick Room\n- Reflect\n- Light Screen\n\nSimisage (F) @ Life Orb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Fake Out\n- Protect\n- Rock Slide\n- Superpower\n\nClefable (F) @ Focus Sash\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Moonblast\n- Moonlight\n- Follow Me\n\nStaraptor (F) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Protect\n- Close Combat\n- Brave Bird\n\nAlcremie-Rainbow-Swirl (F) @ Leftovers\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Alluring Voice\n- Recover\n- Calm Mind\n- Protect\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Talonflame (M) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Brave Bird\n- Tailwind\n- Overheat\n- Protect\n\nVivillon-Elegant (F) @ Spell Tag\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Bug Buzz\n- Rage Powder\n- Sleep Powder\n- Protect\n\nLycanroc-Dusk (F) @ Life Orb\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Swords Dance\n- Accelerock\n- Close Combat\n\nRotom-Wash @ Mystic Water\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Thunderbolt\n- Trick\n- Hydro Pump\n\nRoserade (M) @ Focus Sash\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Protect\n- Giga Drain\n- Sludge Bomb\n\nQuaquaval (M) @ Shell Bell\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Triple Axel\n- Protect\n- Close Combat\n- Swords Dance\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Mimikyu (F) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Trick Room\n- Drain Punch\n- Shadow Sneak\n\nMeowscarada (M) @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Trick Room\n- Protect\n- Knock Off\n- Flower Trick\n\nPersian (F) @ Silk Scarf\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Knock Off\n- Double-Edge\n\nCrabominable (M) @ Crabominite\nAbility: Hyper Cutter\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Wide Guard\n- Drain Punch\n- Bulk Up\n- Mach Punch\n\nKrookodile (F) @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Gunk Shot\n- Earthquake\n- Knock Off\n\nIncineroar (M) @ Choice Scarf\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Darkest Lariat\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Ninetales (F) @ Life Orb\nAbility: Drought\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Scorching Sands\n- Solar Beam\n- Protect\n- Nasty Plot\n\nWigglytuff (M) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Icy Wind\n- Fire Blast\n- Moonblast\n- Protect\n\nSableye (F) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Calm Mind\n- Fake Out\n- Will-O-Wisp\n\nSkarmory (M) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Roost\n- Brave Bird\n- Protect\n\nTsareena (F) @ Choice Scarf\nAbility: Queenly Majesty\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Triple Axel\n- High Jump Kick\n- Power Whip\n\nRaichu (F) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Surf\n- Zap Cannon\n- Nasty Plot\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Scizor (F) @ Life Orb\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Tailwind\n- Bullet Punch\n- Protect\n\nOranguru (M) @ Leftovers\nAbility: Inner Focus\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Trick Room\n- Thunderbolt\n- Psyshock\n- Nasty Plot\n\nSableye (F) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Protect\n- Dark Pulse\n- Fake Out\n\nMorpeko (M) @ Black Glasses\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Protect\n- Aura Wheel\n\nHawlucha (F) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Brave Bird\n- Protect\n- Close Combat\n\nVivillon-Icy Snow (F) @ Mystic Water\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Quiver Dance\n- Sleep Powder\n- Hurricane\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Aerodactyl (M) @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Dragon Dance\n- Tailwind\n- Protect\n\nBlastoise (F) @ Blastoisinite\nAbility: Rain Dish\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Shell Smash\n- Aura Sphere\n- Protect\n\nVivillon-Monsoon (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Sleep Powder\n- Protect\n- Bug Buzz\n\nPyroar (M) @ Pyroarite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Protect\n- Taunt\n- Will-O-Wisp\n\nLopunny (M) @ Life Orb\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Protect\n- Mega Kick\n- Close Combat\n\nRoserade (F) @ Focus Sash\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Protect\n- Sludge Bomb\n- Leaf Storm\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Alakazam (M) @ Focus Sash\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Encore\n- Trick Room\n- Psychic\n\nMr. Rime (F) @ Leftovers\nAbility: Screen Cleaner\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Slack Off\n- Helping Hand\n- Protect\n- Trick Room\n\nToxicroak (F) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Protect\n- Fake Out\n- Sucker Punch\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Follow Me\n- Encore\n- Protect\n- Population Bomb\n\nPincurchin (F) @ Shell Bell\nAbility: Electric Surge\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Scald\n- Rising Voltage\n- Protect\n\nAvalugg-Hisui (F) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Mountain Gale\n- Recover\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Emolga (M) @ Lum Berry\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Acrobatics\n- Tailwind\n- Protect\n- Nuzzle\n\nAlakazam (F) @ Alakazite\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Nasty Plot\n- Psyshock\n- Trick Room\n\nIndeedee (M) @ Focus Sash\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Fake Out\n- Healing Wish\n- Protect\n\nVivillon-Savanna (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Hurricane\n- Rage Powder\n- Protect\n\nArmarouge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Calm Mind\n- Psyshock\n- Armor Cannon\n- Protect\n\nStaraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Brave Bird\n- Protect\n- Roost\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Pidgeot (M) @ Pidgeotite\nAbility: Big Pecks\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Tailwind\n- Protect\n- Roost\n- Hurricane\n\nMedicham (F) @ Life Orb\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Poison Jab\n- Recover\n- Fake Out\n- Zen Headbutt\n\nSalamence (F) @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Protect\n- Double-Edge\n- Dragon Dance\n\nSerperior (M) @ Miracle Seed\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Dragon Pulse\n- Glare\n- Synthesis\n\nVivillon-Monsoon (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Sleep Powder\n- Quiver Dance\n- Bug Buzz\n\nLiepard (F) @ Mystic Water\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Thunder Wave\n- Encore\n- Knock Off\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Politoed (F) @ Chesto Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Surf\n- Protect\n- Ice Beam\n- Encore\n\nRotom-Wash @ Expert Belt\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Electroweb\n- Thunderbolt\n- Protect\n- Hydro Pump\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Protect\n- Tidy Up\n- Follow Me\n\nOverqwil (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Crunch\n- Gunk Shot\n- Protect\n- Taunt\n\nPalafin (M) @ Focus Sash\nAbility: Zero to Hero\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Ice Punch\n- Jet Punch\n- Bulk Up\n- Protect\n\nEspeon (M) @ Life Orb\nAbility: Magic Bounce\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Morning Sun\n- Calm Mind\n- Protect\n- Psyshock\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Banette (F) @ Banettite\nAbility: Frisk\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Trick Room\n- Gunk Shot\n- Poltergeist\n\nMr. Mime (M) @ Magnet\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Focus Blast\n- Protect\n- Fake Out\n- Mystical Fire\n\nVivillon-Jungle (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Rage Powder\n- Protect\n- Bug Buzz\n\nGyarados (F) @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Waterfall\n- Crunch\n- Protect\n\nOrthworm (M) @ Chesto Berry\nAbility: Earth Eater\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Iron Tail\n- Protect\n- Body Press\n- Helping Hand\n\nAudino (F) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Wish\n- Encore\n- Protect\n- Body Slam\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Whimsicott (M) @ Leftovers\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Tailwind\n- Moonblast\n- Encore\n- Leech Seed\n\nMr. Rime (F) @ Soft Sand\nAbility: Screen Cleaner\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Slack Off\n- Psychic\n- Protect\n- Trick Room\n\nLeafeon (M) @ Life Orb\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Knock Off\n- Double-Edge\n- Leaf Blade\n\nRotom-Heat @ Spell Tag\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Overheat\n- Thunderbolt\n- Protect\n- Will-O-Wisp\n\nGarbodor (F) @ Expert Belt\nAbility: Aftermath\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stomping Tantrum\n- Toxic\n- Gunk Shot\n- Protect\n\nArboliva (M) @ Sitrus Berry\nAbility: Harvest\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Hyper Voice\n- Protect\n- Leech Seed\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Politoed (M) @ Choice Scarf\nAbility: Drizzle\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hydro Pump\n- Focus Blast\n- Ice Beam\n- Weather Ball\n\nWeavile (F) @ Life Orb\nAbility: Pickpocket\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Swords Dance\n- Protect\n- Triple Axel\n- Icy Wind\n\nIncineroar (M) @ Magnet\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Fake Out\n- Darkest Lariat\n- Protect\n\nAegislash (F) @ Lum Berry\nAbility: Stance Change\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Poltergeist\n- Wide Guard\n- Protect\n\nTyphlosion (F) @ Shell Bell\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fire Blast\n- Scorching Sands\n- Eruption\n- Focus Blast\n\nSneasler (M) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Acrobatics\n- Close Combat\n- Protect\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Vivillon-Elegant (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Quiver Dance\n- Tailwind\n- Hurricane\n\nInfernape (M) @ Choice Scarf\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Close Combat\n- Gunk Shot\n- Knock Off\n- Flare Blitz\n\nMabosstiff (F) @ Mental Herb\nAbility: Stakeout\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Psychic Fangs\n- Protect\n- Crunch\n- Play Rough\n\nKleavor (M) @ Life Orb\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Stone Axe\n- Protect\n- Close Combat\n- X-Scissor\n\nPersian-Alola (M) @ Magnet\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dark Pulse\n- Thunderbolt\n- Hypnosis\n- Protect\n\nFurfrou (M) @ Chesto Berry\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Protect\n- Crunch\n- Cotton Guard\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Tyranitar (F) @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Thunder Wave\n- Knock Off\n- Stone Edge\n- Protect\n\nHeliolisk (F) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Electroweb\n- Protect\n- Thunderbolt\n\nPersian-Alola (F) @ Miracle Seed\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Thunderbolt\n- Dark Pulse\n- Protect\n- Fake Out\n\nMawile (M) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Iron Head\n- Protect\n- Play Rough\n\nKangaskhan (F) @ Kangaskhanite\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Crunch\n- Sucker Punch\n- Protect\n- Body Slam\n\nFeraligatr (F) @ Mental Herb\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Ice Punch\n- Dragon Dance\n- Liquidation\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Gourgeist (F) @ Leftovers\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Trick Room\n- Poltergeist\n- Protect\n- Shadow Sneak\n\nStarmie @ Life Orb\nAbility: Analytic\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Thunderbolt\n- Protect\n- Trick Room\n\nSimisear (M) @ Sharp Beak\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Fake Out\n- Grass Knot\n- Nasty Plot\n\nSpiritomb (F) @ Sitrus Berry\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Toxic\n- Sucker Punch\n- Poltergeist\n\nCamerupt (F) @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Fire Blast\n- Earth Power\n- Protect\n- Will-O-Wisp\n\nRunerigus (F) @ Spell Tag\nAbility: Wandering Spirit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Poltergeist\n- Protect\n- Will-O-Wisp\n- Earthquake\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Jungle (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Hurricane\n- Protect\n- Tailwind\n\nWeavile (M) @ Life Orb\nAbility: Pressure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Shard\n- Protect\n- Triple Axel\n- Fake Out\n\nCrabominable (F) @ Crabominite\nAbility: Hyper Cutter\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Ice Hammer\n- Drain Punch\n- Protect\n- Wide Guard\n\nBaxcalibur (F) @ Baxcalibrite\nAbility: Thermal Exchange\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Icicle Crash\n- Earthquake\n- Protect\n- Dragon Dance\n\nAnnihilape (F) @ Chesto Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Bulk Up\n- Drain Punch\n- Rage Fist\n\nLiepard (M) @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Thunder Wave\n- Encore\n- Knock Off\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-Savanna (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Protect\n- Bug Buzz\n- Tailwind\n\nIndeedee-F (F) @ Shell Bell\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Trick Room\n- Hyper Voice\n- Mystical Fire\n- Healing Wish\n\nMeowstic-F (F) @ Life Orb\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Psyshock\n- Fake Out\n- Dark Pulse\n\nIncineroar (M) @ Sharp Beak\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Protect\n- Darkest Lariat\n- Close Combat\n\nFloette-Eternal (F) @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Light of Ruin\n- Calm Mind\n- Draining Kiss\n- Protect\n\nDedenne (F) @ Sitrus Berry\nAbility: Cheek Pouch\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Protect\n- Nuzzle\n- Dazzling Gleam\n- Thunderbolt\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Pelipper (F) @ Leftovers\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Hurricane\n- Protect\n- Hydro Pump\n- Roost\n\nAbsol (F) @ Absolite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Protect\n- Play Rough\n- Icy Wind\n\nIncineroar (M) @ Miracle Seed\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Fake Out\n- Protect\n\nArcanine (F) @ Soft Sand\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Flare Blitz\n- Morning Sun\n- Extreme Speed\n\nKommo-o (F) @ Mystic Water\nAbility: Soundproof\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Iron Head\n- Protect\n- Clangorous Soul\n- Clanging Scales\n\nCharizard (M) @ Expert Belt\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Protect\n- Swords Dance\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Sinistcha-Masterpiece @ Leftovers\nAbility: Heatproof\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Calm Mind\n- Trick Room\n- Shadow Ball\n\nMeowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Trick Room\n- Psyshock\n- Nasty Plot\n\nIndeedee (M) @ Charcoal\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Fake Out\n- Protect\n- Hyper Voice\n\nVivillon-Archipelago (F) @ Mystic Water\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Rage Powder\n- Bug Buzz\n- Quiver Dance\n- Protect\n\nAraquanid (F) @ Miracle Seed\nAbility: Water Bubble\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Mirror Coat\n- Wide Guard\n- Leech Life\n\nStaraptor (F) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Brave Bird\n- Protect\n- Roost\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Corviknight (M) @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Roost\n- Tailwind\n- Body Press\n- Brave Bird\n\nMorpeko (M) @ Leftovers\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Aura Wheel\n- Fake Out\n\nVivillon-Jungle (M) @ Charcoal\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Hurricane\n- Sleep Powder\n- Rage Powder\n\nZoroark (M) @ Life Orb\nAbility: Illusion\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Sludge Bomb\n- Night Daze\n- Encore\n\nDelphox (M) @ Delphoxite\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Encore\n- Fire Blast\n- Psyshock\n- Protect\n\nInfernape (M) @ Choice Scarf\nAbility: Blaze\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Knock Off\n- Flare Blitz\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Staraptor (F) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Protect\n- Tailwind\n- Roost\n\nChandelure (M) @ Chandelurite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Trick Room\n- Fire Blast\n- Flame Charge\n- Protect\n\nIncineroar (M) @ Choice Scarf\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Darkest Lariat\n- Fake Out\n\nVileplume (M) @ Leftovers\nAbility: Effect Spore\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Strength Sap\n- Sludge Bomb\n- Protect\n- Giga Drain\n\nPolteageist @ White Herb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Stored Power\n- Giga Drain\n- Protect\n- Shadow Ball\n\nGlalie (F) @ Soft Sand\nAbility: Inner Focus\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Taunt\n- Freeze-Dry\n- Earthquake\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Corviknight (M) @ Rocky Helmet\nAbility: Pressure\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Brave Bird\n- Roost\n- Tailwind\n\nMeowstic-F (F) @ Life Orb\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Helping Hand\n- Protect\n- Nasty Plot\n- Fake Out\n\nQwilfish (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Gunk Shot\n\nRotom-Frost @ Lum Berry\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Thunderbolt\n- Blizzard\n- Protect\n- Nasty Plot\n\nSamurott-Hisui (M) @ Charcoal\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Sucker Punch\n- Ceaseless Edge\n- Swords Dance\n- Protect\n\nNoivern (F) @ Magnet\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Draco Meteor\n- Roost\n- Protect\n- Hurricane\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Tyranitar (F) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Knock Off\n- Dragon Dance\n- Protect\n\nSimipour (M) @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Ice Beam\n- Icy Wind\n- Hydro Pump\n- Protect\n\nSableye (F) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Fake Out\n- Dark Pulse\n- Will-O-Wisp\n\nArbok (M) @ Black Glasses\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Glare\n- Knock Off\n- Earthquake\n\nDedenne (M) @ Sitrus Berry\nAbility: Cheek Pouch\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Protect\n- Nuzzle\n- Dazzling Gleam\n- Thunderbolt\n\nSharpedo (M) @ Sharpedonite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Ice Fang\n- Crunch\n- Protect\n- Waterfall\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Reuniclus (M) @ Life Orb\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Psychic\n- Protect\n- Trick Room\n\nIndeedee (M) @ Sharp Beak\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Mystical Fire\n- Trick Room\n- Hyper Voice\n\nClefable (F) @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Follow Me\n- Moonblast\n- Protect\n- Fire Blast\n\nTauros-Paldea-Combat (M) @ Spell Tag\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Protect\n- Bulk Up\n- Iron Head\n\nEmpoleon (F) @ Shell Bell\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Roost\n- Surf\n- Knock Off\n- Protect\n\nPincurchin (M) @ Magnet\nAbility: Electric Surge\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Rising Voltage\n- Scald\n- Protect\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Sandstorm (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Tailwind\n- Sleep Powder\n- Protect\n\nMeowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Helping Hand\n- Dark Pulse\n- Trick Room\n- Protect\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Drain Punch\n- Fake Out\n\nMawile (M) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Sucker Punch\n- Protect\n- Iron Head\n- Play Rough\n\nHippowdon (F) @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Slack Off\n- Stone Edge\n- Earthquake\n\nBarbaracle (M) @ Barbaracite\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Shell Smash\n- Protect\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Aurorus (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Blizzard\n- Earth Power\n- Thunder Wave\n\nHeliolisk (M) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Electroweb\n- Thunderbolt\n- Morning Sun\n- Protect\n\nSimisage (M) @ Miracle Seed\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Leaf Storm\n- Fake Out\n- Protect\n- Superpower\n\nWyrdeer (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Thunder Wave\n- Earth Power\n- Psyshield Bash\n- Protect\n\nSableye (M) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Calm Mind\n- Dark Pulse\n- Protect\n\nFroslass (F) @ Wide Lens\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Helping Hand\n- Taunt\n- Triple Axel\n- Protect\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Chandelure (M) @ Chandelurite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Trick Room\n- Fire Blast\n- Calm Mind\n\nGourgeist-Large (M) @ Leftovers\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Trick Room\n- Poltergeist\n- Shadow Sneak\n\nToxicroak (F) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Gunk Shot\n- Protect\n- Close Combat\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Encore\n- Follow Me\n- Protect\n\nMachamp (M) @ Soft Sand\nAbility: No Guard\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Wide Guard\n- Dynamic Punch\n- Helping Hand\n- Protect\n\nToxapex (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Protect\n- Liquidation\n- Toxic\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Hydreigon (F) @ Life Orb\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nHasty Nature\n- Protect\n- Draco Meteor\n- Roost\n- Tailwind\n\nHatterene (F) @ Leftovers\nAbility: Magic Bounce\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Protect\n- Trick Room\n- Mystical Fire\n\nLopunny (F) @ Black Glasses\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Fake Out\n- Mega Kick\n- Close Combat\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Follow Me\n- Encore\n- Protect\n- Population Bomb\n\nTinkaton (F) @ Focus Sash\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Play Rough\n- Gigaton Hammer\n- Knock Off\n- Protect\n\nPolteageist-Antique @ White Herb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Giga Drain\n- Shadow Ball\n- Stored Power\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Vivillon-Elegant (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Tailwind\n- Quiver Dance\n- Sleep Powder\n- Protect\n\nMorpeko (M) @ Sharp Beak\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Fake Out\n- Aura Wheel\n\nArmarouge (F) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Wide Guard\n- Psyshock\n- Armor Cannon\n- Helping Hand\n\nSalamence (M) @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Earthquake\n- Protect\n- Dragon Dance\n\nLeafeon (M) @ Mystic Water\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Synthesis\n- Knock Off\n- Swords Dance\n\nGarchomp (M) @ Lum Berry\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Outrage\n- Protect\n- Scale Shot\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vanilluxe (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n\nRotom-Heat @ Soft Sand\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Electroweb\n- Trick\n- Protect\n- Thunderbolt\n\nSimipour (M) @ Life Orb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Ice Beam\n- Protect\n- Nasty Plot\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Follow Me\n- Tidy Up\n- Population Bomb\n\nOverqwil (F) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Crunch\n- Gunk Shot\n\nAzumarill (F) @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Liquidation\n- Protect\n- Belly Drum\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Vivillon (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Tailwind\n- Protect\n- Sleep Powder\n- Hurricane\n\nMeowstic (M) @ Meowsticite\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Nasty Plot\n- Dark Pulse\n- Trick Room\n\nAltaria (F) @ Altarianite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Dragon Dance\n- Roost\n- Earthquake\n\nEspathra (M) @ Sharp Beak\nAbility: Speed Boost\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Helping Hand\n- Protect\n- Stored Power\n- Calm Mind\n\nSimisage (M) @ Life Orb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Leaf Storm\n- Gunk Shot\n- Protect\n- Superpower\n\nKrookodile (M) @ Magnet\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Earthquake\n- Knock Off\n- Close Combat\n- Protect\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Banette (M) @ Life Orb\nAbility: Insomnia\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Trick Room\n- Poltergeist\n- Swords Dance\n\nLiepard (F) @ Leftovers\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Protect\n- Encore\n- Knock Off\n\nTauros-Paldea-Combat (M) @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Throat Chop\n- Protect\n- Close Combat\n\nPelipper (M) @ Sharp Beak\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Hurricane\n- Hydro Pump\n- Roost\n\nStunfisk (M) @ Focus Sash\nAbility: Static\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Discharge\n- Protect\n- Earth Power\n- Scald\n\nBeartic (M) @ Black Glasses\nAbility: Swift Swim\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Earthquake\n- Icicle Crash\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Altaria (M) @ Altarianite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Double-Edge\n- Tailwind\n- Roost\n- Protect\n\nGrimmsnarl (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Fake Out\n- Reflect\n- Taunt\n- Protect\n\nIndeedee-F (F) @ Sitrus Berry\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Terrain Pulse\n- Follow Me\n- Protect\n- Healing Wish\n\nSalamence (F) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dual Wingbeat\n- Roost\n- Protect\n- Dragon Dance\n\nHoundoom (F) @ Houndoominite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fire Blast\n- Nasty Plot\n- Dark Pulse\n- Protect\n\nCharizard (F) @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Weather Ball\n- Air Slash\n- Roost\n- Solar Beam\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Pelipper (F) @ Leftovers\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Protect\n- Knock Off\n- Surf\n- Hurricane\n\nHeliolisk (M) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Protect\n- Hyper Voice\n- Electroweb\n\nIncineroar (M) @ Shell Bell\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Darkest Lariat\n- Protect\n- Flare Blitz\n- Fake Out\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Knock Off\n- Moonblast\n- Moonlight\n- Follow Me\n\nGyarados (F) @ Focus Sash\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Temper Flare\n- Protect\n- Dragon Dance\n\nSneasler (M) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dire Claw\n- Protect\n- Throat Chop\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Hydreigon (F) @ Life Orb\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Tailwind\n- Fire Blast\n- Protect\n\nMr. Mime (F) @ Black Glasses\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Trick Room\n- Nasty Plot\n- Protect\n- Dazzling Gleam\n\nMawile (F) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Iron Head\n- Swords Dance\n- Play Rough\n\nMilotic (M) @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Ice Beam\n- Recover\n- Scald\n- Protect\n\nWyrdeer (F) @ Miracle Seed\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Psychic Noise\n- Megahorn\n- Thunder Wave\n\nEmpoleon (M) @ Spell Tag\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Roost\n- Protect\n- Knock Off\n- Helping Hand\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Armarouge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Trick Room\n- Protect\n- Armor Cannon\n- Energy Ball\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Follow Me\n- Population Bomb\n- Protect\n\nSalamence (F) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dual Wingbeat\n- Roost\n- Outrage\n- Protect\n\nStunfisk-Galar (M) @ Leftovers\nAbility: Mimicry\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Snap Trap\n- Protect\n- Earthquake\n- Stone Edge\n\nTyranitar (M) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Protect\n- Dragon Dance\n- Earthquake\n\nAggron (F) @ Aggronite\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Heavy Slam\n- Protect\n- Body Press\n- Thunder Wave\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Altaria (F) @ Altarianite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Tailwind\n- Protect\n- Dragon Dance\n- Roost\n\nPerrserker (M) @ Life Orb\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Knock Off\n- Iron Head\n- Protect\n\nGyarados (M) @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Crunch\n- Dragon Dance\n- Power Whip\n\nTinkaton (F) @ Leftovers\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Helping Hand\n- Swords Dance\n- Play Rough\n- Protect\n\nRotom-Frost @ Magnet\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Will-O-Wisp\n- Blizzard\n- Protect\n- Thunderbolt\n\nPersian-Alola (M) @ Charcoal\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dark Pulse\n- Protect\n- Hypnosis\n- Nasty Plot\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-Garden (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Quiver Dance\n- Protect\n- Tailwind\n\nTrevenant (F) @ Life Orb\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Horn Leech\n- Drain Punch\n- Trick Room\n- Poltergeist\n\nMeowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Psychic\n- Alluring Voice\n- Protect\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Tidy Up\n- Protect\n- Follow Me\n\nArcanine (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Close Combat\n- Morning Sun\n- Protect\n- Flare Blitz\n\nPikachu (M) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Protect\n- Play Rough\n- Volt Tackle\n- Surf\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Meowscarada (M) @ Focus Sash\nAbility: Protean\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Trick Room\n- Knock Off\n- Flower Trick\n\nSimisage (M) @ Life Orb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Protect\n- Gunk Shot\n- Fake Out\n- Superpower\n\nVivillon-River (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Rage Powder\n- Quiver Dance\n- Protect\n- Hurricane\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Drain Punch\n- Protect\n\nAlcremie-Rainbow-Swirl (F) @ Charcoal\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Alluring Voice\n- Recover\n- Protect\n- Mystical Fire\n\nAvalugg-Hisui (M) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Mountain Gale\n- Protect\n- Recover\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Abomasnow (M) @ Abomasite\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Swords Dance\n- Ice Shard\n- Wood Hammer\n\nPawmot (M) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Double Shock\n- Close Combat\n- Protect\n- Electroweb\n\nSneasler (M) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Swords Dance\n- Throat Chop\n- Protect\n\nWyrdeer (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Body Slam\n- Psychic Noise\n- Earthquake\n\nPersian-Alola (M) @ Magnet\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Thunderbolt\n- Dark Pulse\n- Burning Jealousy\n- Protect\n\nAudino (F) @ Audinite\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Dazzling Gleam\n- Calm Mind\n- Protect\n- Wish\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Vivillon-Sandstorm (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Energy Ball\n- Tailwind\n- Hurricane\n\nIncineroar (M) @ Choice Scarf\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Flare Blitz\n- Earthquake\n- Darkest Lariat\n- Fake Out\n\nRaichu (F) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Surf\n- Zap Cannon\n- Nasty Plot\n\nFroslass (F) @ Wide Lens\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Destiny Bond\n- Poltergeist\n- Triple Axel\n- Protect\n\nGlimmora (F) @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Protect\n- Sludge Wave\n- Earth Power\n\nMimikyu (F) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shadow Claw\n- Play Rough\n- Protect\n- Swords Dance\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Emolga (M) @ Lum Berry\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Acrobatics\n- Tailwind\n- Discharge\n- Encore\n\nSneasler (F) @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Fake Out\n- Close Combat\n- Dire Claw\n\nClefable (F) @ Leftovers\nAbility: Unaware\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Moonlight\n- Helping Hand\n- Follow Me\n- Protect\n\nEspathra (M) @ Expert Belt\nAbility: Speed Boost\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Protect\n- Stored Power\n- Calm Mind\n\nTauros-Paldea-Combat (M) @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Throat Chop\n- Stone Edge\n- Close Combat\n\nRotom-Heat @ Choice Scarf\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Trick\n- Overheat\n- Thunderbolt\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Audino (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Wish\n- Body Slam\n- Protect\n- Trick Room\n\nPikachu (M) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Volt Tackle\n- Fake Out\n- Surf\n- Knock Off\n\nAraquanid (M) @ Leftovers\nAbility: Water Bubble\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Liquidation\n- Mirror Coat\n- Protect\n- Leech Life\n\nToxapex (M) @ Magnet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Protect\n- Liquidation\n- Toxic\n\nFarfetch\u2019d (M) @ Leek\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Brave Bird\n- Protect\n- Close Combat\n- Swords Dance\n\nGolisopod (M) @ Sitrus Berry\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- First Impression\n- Liquidation\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Tyranitar (F) @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Thunder Wave\n- Protect\n- Stone Edge\n- Helping Hand\n\nAbomasnow (M) @ Abomasite\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Swords Dance\n- Ice Shard\n- Earthquake\n- Icy Wind\n\nRillaboom (F) @ Miracle Seed\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- High Horsepower\n- Fake Out\n- Swords Dance\n- Wood Hammer\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Encore\n- Follow Me\n- Population Bomb\n\nStunfisk (F) @ Life Orb\nAbility: Static\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Earth Power\n- Discharge\n- Protect\n\nTauros-Paldea-Blaze (M) @ Sitrus Berry\nAbility: Cud Chew\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Close Combat\n- Raging Bull\n- Bulk Up\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Toucannon (M) @ Leftovers\nAbility: Skill Link\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Protect\n- Roost\n- Tailwind\n- Boomburst\n\nKlefki (M) @ Miracle Seed\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Trick Room\n- Thunder Wave\n- Play Rough\n- Magnet Rise\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Drain Punch\n- Knock Off\n\nFlorges (F) @ Lum Berry\nAbility: Flower Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Moonblast\n- Protect\n- Calm Mind\n- Synthesis\n\nInteleon (M) @ Scope Lens\nAbility: Sniper\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Energy\n- Protect\n- Snipe Shot\n- Ice Beam\n\nVivillon (M) @ Focus Sash\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Energy Ball\n- Protect\n- Hurricane\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Vanilluxe (F) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n\nPawmot (M) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Electroweb\n- Protect\n- Revival Blessing\n- Knock Off\n\nSimisear (M) @ Lum Berry\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Scorching Sands\n- Protect\n- Fake Out\n\nReuniclus (F) @ Spell Tag\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Focus Blast\n- Protect\n- Psyshock\n\nMimikyu (M) @ Miracle Seed\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n\nAltaria (F) @ Altarianite\nAbility: Natural Cure\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Body Slam\n- Protect\n- Dragon Dance\n- Roost\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Vivillon-Archipelago (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Tailwind\n- Bug Buzz\n- Protect\n- Sleep Powder\n\nHatterene (F) @ Mystic Water\nAbility: Magic Bounce\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Trick Room\n- Mystical Fire\n- Protect\n\nKrookodile (M) @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Gunk Shot\n- Earthquake\n- Knock Off\n\nPangoro (F) @ Expert Belt\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Drain Punch\n- Knock Off\n- Protect\n- Bullet Punch\n\nEspeon (M) @ Black Glasses\nAbility: Magic Bounce\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Morning Sun\n- Shadow Ball\n- Protect\n- Psychic\n\nQwilfish (F) @ Charcoal\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Thunder Wave\n- Gunk Shot\n- Waterfall\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Aromatisse (M) @ Leftovers\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Trick Room\n- Moonblast\n- Nasty Plot\n- Protect\n\nRaichu (F) @ Raichunite X\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Protect\n- Play Rough\n- Knock Off\n- Fake Out\n\nVivillon-Jungle (M) @ Focus Sash\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Protect\n- Rage Powder\n- Energy Ball\n\nSwampert (F) @ Swampertite\nAbility: Damp\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Wide Guard\n- Helping Hand\n- Wave Crash\n\nSableye (M) @ Sablenite\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Calm Mind\n- Dark Pulse\n- Protect\n\nAlcremie-Caramel-Swirl (F) @ Shell Bell\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Alluring Voice\n- Calm Mind\n- Mystical Fire\n- Recover\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Staraptor (M) @ Spell Tag\nAbility: Reckless\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Brave Bird\n- Protect\n- Close Combat\n- Tailwind\n\nIndeedee-F (F) @ Life Orb\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Calm Mind\n- Mystical Fire\n- Fake Out\n\nVivillon-Continental (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Rage Powder\n- Hurricane\n- Quiver Dance\n- Protect\n\nKrookodile (F) @ Mental Herb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Helping Hand\n- Gunk Shot\n- Earthquake\n- Protect\n\nJolteon (M) @ Miracle Seed\nAbility: Volt Absorb\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Shadow Ball\n- Calm Mind\n- Thunderbolt\n- Protect\n\nGourgeist-Small (F) @ Soft Sand\nAbility: Frisk\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Power Whip\n- Leech Seed\n- Poltergeist\n- Protect\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vanilluxe (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Blizzard\n- Freeze-Dry\n- Protect\n\nRaichu-Alola (F) @ Life Orb\nAbility: Surge Surfer\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Electroweb\n- Thunderbolt\n- Focus Blast\n\nTauros-Paldea-Combat (M) @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Throat Chop\n- Stone Edge\n- Close Combat\n\nSharpedo (F) @ Sharpedonite\nAbility: Speed Boost\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Crunch\n- Close Combat\n- Protect\n- Waterfall\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Knock Off\n- Moonblast\n- Moonlight\n- Protect\n\nGardevoir (M) @ Spell Tag\nAbility: Trace\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Psychic\n- Mystical Fire\n- Calm Mind\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Banette (F) @ Banettite\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nJolly Nature\n- Destiny Bond\n- Trick Room\n- Protect\n- Will-O-Wisp\n\nPawmot (M) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Double Shock\n- Protect\n- Revival Blessing\n- Fake Out\n\nSalamence (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Dragon Dance\n- Earthquake\n- Protect\n\nAlcremie-Ruby-Cream (F) @ Leftovers\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Helping Hand\n- Mystical Fire\n- Alluring Voice\n- Protect\n\nAraquanid (M) @ Expert Belt\nAbility: Water Bubble\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Liquidation\n- Mirror Coat\n- Leech Life\n\nSirfetch\u2019d (F) @ Leek\nAbility: Scrappy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Knock Off\n- Close Combat\n- Protect\n- First Impression\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Monsoon (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Sleep Powder\n- Quiver Dance\n- Tailwind\n\nSalazzle (F) @ Focus Sash\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Flamethrower\n- Protect\n- Toxic\n- Fake Out\n\nSalamence (F) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Protect\n- Earthquake\n- Dual Wingbeat\n\nWeavile (F) @ Life Orb\nAbility: Pickpocket\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Swords Dance\n- Protect\n- Triple Axel\n- Ice Shard\n\nSerperior (M) @ Miracle Seed\nAbility: Contrary\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Leaf Storm\n- Dragon Pulse\n- Glare\n- Protect\n\nLiepard (F) @ Sharp Beak\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Thunder Wave\n- Encore\n- Knock Off\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Salamence (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dual Wingbeat\n- Roost\n- Tailwind\n- Protect\n\nSlowking (F) @ Leftovers\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Future Sight\n- Slack Off\n- Protect\n- Trick Room\n\nTinkaton (F) @ Mystic Water\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Play Rough\n- Fake Out\n- Thunder Wave\n- Helping Hand\n\nIncineroar (M) @ Spell Tag\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Will-O-Wisp\n- Flare Blitz\n- Protect\n- Close Combat\n\nEelektross (M) @ Eelektrossite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Supercell Slam\n- Protect\n- Knock Off\n- Coil\n\nAlakazam (M) @ Focus Sash\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Nasty Plot\n- Shadow Ball\n- Psychic\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Talonflame (M) @ Leftovers\nAbility: Gale Wings\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Tailwind\n- Brave Bird\n- Roost\n- Protect\n\nEspathra (F) @ Soft Sand\nAbility: Speed Boost\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dazzling Gleam\n- Protect\n- Stored Power\n- Trick Room\n\nMedicham (M) @ Medichamite\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Zen Headbutt\n- Protect\n- Fake Out\n- Close Combat\n\nArcanine (M) @ Magnet\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Will-O-Wisp\n- Protect\n- Morning Sun\n- Extreme Speed\n\nLycanroc-Midnight (M) @ Life Orb\nAbility: No Guard\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Play Rough\n- Stone Edge\n- Knock Off\n\nExcadrill (F) @ Expert Belt\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Earthquake\n- Swords Dance\n- Protect\n- Helping Hand\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Audino (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Trick Room\n- Helping Hand\n- Protect\n- Fire Blast\n\nAlakazam (F) @ Focus Sash\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Psyshock\n- Nasty Plot\n- Protect\n- Trick Room\n\nBlastoise (M) @ Blastoisinite\nAbility: Rain Dish\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dark Pulse\n- Fake Out\n- Shell Smash\n- Protect\n\nVivillon (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Quiver Dance\n- Energy Ball\n- Protect\n- Rage Powder\n\nMachamp (M) @ Magnet\nAbility: No Guard\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Bulk Up\n- Wide Guard\n- Dynamic Punch\n\nGyarados (F) @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Protect\n- Waterfall\n- Crunch\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vanilluxe (F) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Blizzard\n- Freeze-Dry\n- Aurora Veil\n\nPincurchin (F) @ Leftovers\nAbility: Electric Surge\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Rising Voltage\n- Protect\n- Electroweb\n\nMorpeko (M) @ Soft Sand\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Aura Wheel\n- Fake Out\n\nVivillon-Jungle (M) @ Expert Belt\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Quiver Dance\n- Protect\n- Rage Powder\n\nRhyperior (M) @ Spell Tag\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Earthquake\n- Stone Edge\n- Helping Hand\n- Protect\n\nTinkaton (F) @ Shell Bell\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gigaton Hammer\n- Swords Dance\n- Play Rough\n- Protect\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Vivillon-Continental (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Hurricane\n- Tailwind\n- Sleep Powder\n\nSalazzle (F) @ Sharp Beak\nAbility: Corrosion\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Flamethrower\n- Protect\n- Toxic\n- Fake Out\n\nPersian (F) @ Silk Scarf\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Knock Off\n- Double-Edge\n\nSimisear (M) @ Life Orb\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Helping Hand\n- Grass Knot\n- Nasty Plot\n\nRotom-Frost @ Magnet\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Will-O-Wisp\n- Blizzard\n- Protect\n- Thunderbolt\n\nStarmie @ Mystic Water\nAbility: Analytic\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Thunderbolt\n- Psyshock\n- Protect\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-Icy Snow (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Quiver Dance\n- Tailwind\n- Hurricane\n\nSinistcha-Masterpiece @ Mystic Water\nAbility: Heatproof\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Matcha Gotcha\n- Calm Mind\n- Trick Room\n- Shadow Ball\n\nBlastoise (M) @ White Herb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Shell Smash\n- Fake Out\n- Protect\n- Earthquake\n\nClefable (M) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Knock Off\n- Moonblast\n- Follow Me\n\nGallade (M) @ Galladite\nAbility: Justified\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Zen Headbutt\n- Knock Off\n- Wide Guard\n\nSalamence (F) @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Earthquake\n- Protect\n- Dragon Dance\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Tyranitar (M) @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Ice Punch\n- Stone Edge\n- Dragon Dance\n\nRotom-Fan @ Leftovers\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Electroweb\n- Protect\n- Will-O-Wisp\n- Thunderbolt\n\nLopunny (F) @ Lopunnite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Fake Out\n- Swords Dance\n- Close Combat\n\nVivillon-Icy Snow (F) @ Charcoal\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Quiver Dance\n- Sleep Powder\n- Rage Powder\n\nGyarados (M) @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Waterfall\n- Crunch\n- Dragon Dance\n- Power Whip\n\nAlcremie-Ruby-Swirl (F) @ Lum Berry\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Mystical Fire\n- Protect\n- Helping Hand\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Meowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Dark Pulse\n- Trick Room\n- Nasty Plot\n\nMr. Mime (F) @ Spell Tag\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Focus Blast\n- Protect\n- Dazzling Gleam\n- Fake Out\n\nVivillon-Jungle (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Hurricane\n- Rage Powder\n- Bug Buzz\n\nWyrdeer (M) @ Soft Sand\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Body Slam\n- Psychic Noise\n- Protect\n\nChimecho (F) @ Chimechite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Cosmic Power\n- Stored Power\n- Recover\n\nGlaceon (M) @ Lum Berry\nAbility: Ice Body\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Calm Mind\n- Wish\n- Protect\n- Freeze-Dry\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Salamence (F) @ Lum Berry\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Protect\n- Tailwind\n- Dual Wingbeat\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Follow Me\n- Encore\n- Tidy Up\n- Population Bomb\n\nChesnaught (M) @ Chesnaughtite\nAbility: Bulletproof\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Synthesis\n- Body Press\n- Wide Guard\n- Wood Hammer\n\nManectric (M) @ Manectite\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Thunderbolt\n- Protect\n- Overheat\n- Thunder Wave\n\nTalonflame (F) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Brave Bird\n- Protect\n- Overheat\n- Will-O-Wisp\n\nHeracross (M) @ Heracronite\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Trailblaze\n- Rock Blast\n- Pin Missile\n- Close Combat\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Wyrdeer (F) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Thunder Wave\n- Trick Room\n- Psyshield Bash\n- Megahorn\n\nTrevenant (M) @ Sitrus Berry\nAbility: Harvest\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Trick Room\n- Poltergeist\n- Horn Leech\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Protect\n- Follow Me\n- Encore\n\nTorterra (F) @ White Herb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Stone Edge\n- Shell Smash\n- Wood Hammer\n\nHatterene (F) @ Black Glasses\nAbility: Magic Bounce\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Draining Kiss\n- Psyshock\n- Mystical Fire\n\nCrabominable (M) @ Crabominite\nAbility: Hyper Cutter\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Ice Hammer\n- Protect\n- Bulk Up\n- Mach Punch\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Salamence (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Outrage\n- Tailwind\n- Protect\n- Dual Wingbeat\n\nWyrdeer (M) @ Leftovers\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Thunder Wave\n- Earth Power\n- Psyshield Bash\n- Trick Room\n\nToxapex (M) @ Focus Sash\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Wide Guard\n- Protect\n- Recover\n- Liquidation\n\nArbok (F) @ Magnet\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Trailblaze\n- Gunk Shot\n- Coil\n- Earthquake\n\nToucannon (F) @ Spell Tag\nAbility: Keen Eye\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Knock Off\n- Beak Blast\n- Protect\n- Boomburst\n\nRotom @ Choice Scarf\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Thunderbolt\n- Trick\n- Shadow Ball\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Hippowdon (M) @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Earthquake\n- Helping Hand\n- Protect\n- Slack Off\n\nAriados (F) @ Leftovers\nAbility: Swarm\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Megahorn\n- Electroweb\n- Protect\n- Sucker Punch\n\nMorpeko (F) @ Mystic Water\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Protect\n- Aura Wheel\n- Fake Out\n\nTauros-Paldea-Combat (M) @ Life Orb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Protect\n- Stone Edge\n- Close Combat\n\nGholdengo @ Spell Tag\nAbility: Good as Gold\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Trick\n- Shadow Ball\n- Make It Rain\n- Protect\n\nStarmie @ Black Glasses\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Scald\n- Recover\n- Thunder Wave\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Altaria (F) @ Leftovers\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Brave Bird\n- Tailwind\n- Protect\n\nIndeedee (M) @ Life Orb\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Hyper Voice\n- Fake Out\n- Mystical Fire\n\nLucario (M) @ Soft Sand\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Flash Cannon\n- Aura Sphere\n- Vacuum Wave\n- Protect\n\nArcanine (M) @ Mystic Water\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Will-O-Wisp\n- Flare Blitz\n- Morning Sun\n- Extreme Speed\n\nRoserade (M) @ Focus Sash\nAbility: Natural Cure\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Giga Drain\n- Sludge Bomb\n- Protect\n\nHoundoom (F) @ Houndoominite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fire Blast\n- Protect\n- Dark Pulse\n- Scorching Sands\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-High Plains (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Tailwind\n- Protect\n- Quiver Dance\n\nFarigiraf (F) @ Soft Sand\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Trick Room\n- Wish\n- Protect\n- Body Slam\n\nSimisage (M) @ Life Orb\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nLonely Nature\n- Fake Out\n- Gunk Shot\n- Rock Slide\n- Protect\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Moonblast\n- Moonlight\n- Follow Me\n\nMachamp (F) @ Charcoal\nAbility: No Guard\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Stone Edge\n- Dynamic Punch\n- Bulk Up\n- Protect\n\nSamurott (M) @ Shell Bell\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Liquidation\n- Swords Dance\n- Protect\n- Sacred Sword\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Gengar (M) @ Life Orb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Trick Room\n- Protect\n- Sludge Wave\n- Will-O-Wisp\n\nStarmie @ Miracle Seed\nAbility: Analytic\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hydro Pump\n- Protect\n- Trick Room\n- Psyshock\n\nMeowstic (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Protect\n- Reflect\n- Fake Out\n\nSwalot (M) @ Leftovers\nAbility: Liquid Ooze\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Clear Smog\n- Sludge Bomb\n- Protect\n- Helping Hand\n\nFarigiraf (M) @ Mental Herb\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Psychic Noise\n- Wish\n- Protect\n- Body Slam\n\nCofagrigus (F) @ Chesto Berry\nAbility: Mummy\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Body Press\n- Shadow Ball\n- Iron Defense\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Vivillon-Jungle (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Hurricane\n- Tailwind\n- Bug Buzz\n\nToxicroak (F) @ Choice Scarf\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Gunk Shot\n- Earthquake\n- Close Combat\n\nOverqwil (F) @ Miracle Seed\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Crunch\n- Gunk Shot\n\nHeracross (F) @ Heracronite\nAbility: Moxie\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Helping Hand\n- Rock Blast\n- Pin Missile\n- Protect\n\nRotom-Frost @ Focus Sash\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Will-O-Wisp\n- Blizzard\n- Protect\n- Thunderbolt\n\nMimikyu (M) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shadow Claw\n- Play Rough\n- Shadow Sneak\n- Swords Dance\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Torkoal (F) @ Leftovers\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Lava Plume\n- Solar Beam\n\nDedenne (M) @ Sitrus Berry\nAbility: Cheek Pouch\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Electroweb\n- Protect\n- Super Fang\n- Dazzling Gleam\n\nMr. Mime (F) @ Life Orb\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dazzling Gleam\n- Fake Out\n- Psyshock\n- Protect\n\nVivillon-High Plains (F) @ Mental Herb\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Rage Powder\n- Sleep Powder\n- Protect\n\nHoundstone (M) @ Sharp Beak\nAbility: Fluffy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Helping Hand\n- Body Press\n- Poltergeist\n\nToxapex (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Recover\n- Protect\n- Liquidation\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Hydreigon (F) @ Life Orb\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Draco Meteor\n- Tailwind\n- Nasty Plot\n- Protect\n\nSimipour (M) @ Leftovers\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Ice Beam\n- Fake Out\n- Protect\n- Nasty Plot\n\nVivillon-Monsoon (M) @ Black Glasses\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Sleep Powder\n- Quiver Dance\n- Bug Buzz\n\nDragapult (F) @ Charcoal\nAbility: Cursed Body\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Hex\n- Protect\n- Dragon Darts\n- Will-O-Wisp\n\nTauros-Paldea-Combat (M) @ Mystic Water\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bulk Up\n- Throat Chop\n- Stone Edge\n- Protect\n\nHoundoom (F) @ Magnet\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Helping Hand\n- Dark Pulse\n- Nasty Plot\n- Sludge Bomb\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Abomasnow (F) @ Abomasite\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Earthquake\n- Protect\n- Wood Hammer\n- Ice Shard\n\nPassimian (F) @ Lum Berry\nAbility: Defiant\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Electroweb\n- Protect\n- Close Combat\n- Earthquake\n\nMeowstic (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Light Screen\n- Alluring Voice\n- Fake Out\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Moonblast\n- Fire Blast\n- Follow Me\n\nArmarouge (M) @ Life Orb\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Wide Guard\n- Psyshock\n- Armor Cannon\n- Helping Hand\n\nAmpharos (M) @ Ampharosite\nAbility: Static\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Agility\n- Parabolic Charge\n- Thunderbolt\n- Protect\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Alakazam (M) @ Alakazite\nAbility: Magic Guard\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Trick Room\n- Shadow Ball\n- Nasty Plot\n\nGourgeist-Small (F) @ Leftovers\nAbility: Frisk\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Power Whip\n- Leech Seed\n- Protect\n- Trick Room\n\nIndeedee (M) @ Life Orb\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fake Out\n- Hyper Voice\n- Calm Mind\n- Protect\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Follow Me\n- Tidy Up\n- Population Bomb\n\nSalamence (M) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dual Wingbeat\n- Roost\n- Outrage\n- Dragon Dance\n\nAmpharos (M) @ Ampharosite\nAbility: Static\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dragon Pulse\n- Discharge\n- Helping Hand\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Whimsicott (F) @ Leftovers\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Tailwind\n- Protect\n- Encore\n- Leech Seed\n\nPolteageist @ White Herb\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Stored Power\n- Giga Drain\n- Trick Room\n- Protect\n\nGrimmsnarl (M) @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Light Screen\n- Protect\n- Taunt\n- Fake Out\n\nGyarados (M) @ Gyaradosite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Dance\n- Waterfall\n- Crunch\n\nMaushold @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Tidy Up\n- Protect\n- Encore\n\nSlowking (F) @ Shell Bell\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Scald\n- Thunder Wave\n- Slack Off\n- Psyshock\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Noivern (F) @ Leftovers\nAbility: Infiltrator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Roost\n- Tailwind\n- Hurricane\n\nMeowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dark Pulse\n- Fake Out\n- Alluring Voice\n- Nasty Plot\n\nMr. Mime (F) @ Life Orb\nAbility: Filter\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dazzling Gleam\n- Protect\n- Wide Guard\n- Encore\n\nSalamence (F) @ Lum Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dual Wingbeat\n- Roost\n- Protect\n- Dragon Dance\n\nLycanroc-Dusk (M) @ Focus Sash\nAbility: Tough Claws\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Stone Edge\n- Swords Dance\n- Accelerock\n- Protect\n\nHydreigon (F) @ Charcoal\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Nasty Plot\n- Draco Meteor\n- Protect\n- Roost\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Gourgeist-Super (F) @ Life Orb\nAbility: Frisk\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Power Whip\n- Shadow Sneak\n- Trick Room\n- Protect\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Follow Me\n- Protect\n- Tidy Up\n- Population Bomb\n\nMawile (M) @ Mawilite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Knock Off\n- Iron Head\n- Swords Dance\n- Protect\n\nVileplume (F) @ Leftovers\nAbility: Effect Spore\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Sludge Bomb\n- Strength Sap\n- Leech Seed\n\nRampardos (M) @ Spell Tag\nAbility: Sheer Force\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Rock Slide\n- Head Smash\n- Superpower\n\nScizor (F) @ Scizorite\nAbility: Light Metal\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Knock Off\n- Protect\n- Roost\n- Bullet Punch\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Tyranitar (M) @ Leftovers\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Earthquake\n- Knock Off\n- Stone Edge\n\nAudino (M) @ Rocky Helmet\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Protect\n- Thunder Wave\n- Icy Wind\n\nMedicham (M) @ Life Orb\nAbility: Pure Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Poison Jab\n- Recover\n- Close Combat\n- Fake Out\n\nAerodactyl (M) @ Sitrus Berry\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Stone Edge\n- Wide Guard\n- Dragon Dance\n\nScrafty (M) @ Magnet\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Iron Head\n- Protect\n- Dragon Dance\n\nBlastoise (M) @ White Herb\nAbility: Torrent\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nMild Nature\n- Shell Smash\n- Ice Beam\n- Hydro Pump\n- Earthquake\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Dragonite (M) @ Lum Berry\nAbility: Multiscale\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Tailwind\n- Protect\n- Outrage\n\nBanette (F) @ Banettite\nAbility: Frisk\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Swords Dance\n- Shadow Sneak\n- Protect\n- Trick Room\n\nPikachu (M) @ Light Ball\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Fake Out\n- Helping Hand\n- Volt Tackle\n- Surf\n\nAvalugg (M) @ Rocky Helmet\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Body Press\n- Protect\n- Avalanche\n- Wide Guard\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Drain Punch\n- Protect\n\nFurfrou (F) @ Chesto Berry\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Double-Edge\n- Crunch\n- Cotton Guard\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Emolga (F) @ Lum Berry\nAbility: Motor Drive\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Tailwind\n- Roost\n- Discharge\n- Protect\n\nGengar (M) @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Focus Blast\n- Protect\n- Trick Room\n- Nasty Plot\n\nPawmot (F) @ Life Orb\nAbility: Iron Fist\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Protect\n- Close Combat\n- Revival Blessing\n- Fake Out\n\nSalamence (M) @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Earthquake\n- Double-Edge\n- Protect\n\nCeruledge (F) @ Sitrus Berry\nAbility: Weak Armor\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bitter Blade\n- Poltergeist\n- Swords Dance\n- Shadow Sneak\n\nGarganacl (M) @ Leftovers\nAbility: Purifying Salt\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Recover\n- Curse\n- Stone Edge\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Staraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Protect\n- Brave Bird\n- Tailwind\n\nPersian (F) @ Silk Scarf\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Fake Out\n- Knock Off\n- Double-Edge\n\nIndeedee (M) @ Leftovers\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Expanding Force\n- Mystical Fire\n- Healing Wish\n- Protect\n\nWeavile (M) @ Life Orb\nAbility: Pickpocket\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Swords Dance\n- Knock Off\n- Triple Axel\n- Protect\n\nMorpeko (F) @ Black Glasses\nAbility: Hunger Switch\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Knock Off\n- Protect\n- Aura Wheel\n\nHawlucha (F) @ Hawluchanite\nAbility: Limber\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Roost\n- Close Combat\n- Swords Dance\n- Brave Bird\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Chimecho (F) @ Chimechite\nAbility: Levitate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Flash Cannon\n- Cosmic Power\n- Trick Room\n- Protect\n\nWeavile (F) @ Life Orb\nAbility: Pickpocket\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Knock Off\n- Fake Out\n- Ice Shard\n\nVivillon-Archipelago (M) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Rage Powder\n- Quiver Dance\n- Sleep Powder\n\nCamerupt (F) @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Fire Blast\n- Earth Power\n- Protect\n- Will-O-Wisp\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n\nEmboar (M) @ Emboarite\nAbility: Reckless\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Slack Off\n- Flare Blitz\n- Bulk Up\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Hippowdon (F) @ Rocky Helmet\nAbility: Sand Stream\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Slack Off\n- Stone Edge\n- Earthquake\n\nPincurchin (F) @ Leftovers\nAbility: Electric Surge\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Recover\n- Rising Voltage\n- Scald\n- Electroweb\n\nPersian-Alola (M) @ Focus Sash\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Nasty Plot\n- Fake Out\n- Thunderbolt\n- Dark Pulse\n\nToxapex (M) @ Life Orb\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nImpish Nature\n- Protect\n- Wide Guard\n- Liquidation\n- Toxic\n\nAlcremie-Ruby-Swirl (F) @ Sitrus Berry\nAbility: Aroma Veil\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Calm Mind\n- Protect\n- Recover\n- Alluring Voice\n\nVivillon-Archipelago (M) @ Charcoal\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hurricane\n- Bug Buzz\n- Quiver Dance\n- Sleep Powder\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Ninetales-Alola (F) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Blizzard\n- Moonblast\n- Protect\n- Encore\n\nMamoswine (M) @ Life Orb\nAbility: Thick Fat\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Icy Wind\n- Ice Shard\n- Icicle Crash\n\nLiepard (M) @ Leftovers\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Thunder Wave\n- Encore\n- Protect\n\nIndeedee-F (F) @ Miracle Seed\nAbility: Psychic Surge\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Helping Hand\n- Hyper Voice\n- Follow Me\n- Protect\n\nGallade (M) @ Sitrus Berry\nAbility: Sharpness\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Psycho Cut\n- Wide Guard\n- Night Slash\n\nArbok (M) @ Mystic Water\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Gunk Shot\n- Knock Off\n- Earthquake\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Espeon (M) @ Life Orb\nAbility: Magic Bounce\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Calm Mind\n- Protect\n- Morning Sun\n- Trick Room\n\nToxicroak (F) @ Miracle Seed\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Earthquake\n- Fake Out\n- Swords Dance\n- Close Combat\n\nClefable (M) @ Mystic Water\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Moonlight\n- Fire Blast\n- Follow Me\n\nSlowking-Galar (M) @ Leftovers\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Protect\n- Slack Off\n- Psychic Noise\n- Sludge Bomb\n\nScrafty (M) @ Scraftinite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Dragon Dance\n- Protect\n- Knock Off\n\nDitto @ Choice Scarf\nAbility: Imposter\nLevel: 50\nEVs: 32 HP / 2 Def / 32 Spe\nTimid Nature\n- Transform\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Staraptor (M) @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Roost\n- Tailwind\n- Close Combat\n- Brave Bird\n\nVivillon-High Plains (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Rage Powder\n- Quiver Dance\n- Energy Ball\n- Protect\n\nKommo-o (M) @ Miracle Seed\nAbility: Soundproof\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Iron Head\n- Drain Punch\n- Protect\n- Clanging Scales\n\nPersian-Alola (M) @ Magnet\nAbility: Fur Coat\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Dark Pulse\n- Protect\n- Hypnosis\n- Nasty Plot\n\nWhimsicott (F) @ Soft Sand\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Giga Drain\n- Encore\n- Protect\n- Moonblast\n\nSimisear (M) @ Life Orb\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Nasty Plot\n- Scorching Sands\n- Fire Blast\n- Protect\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Vivillon-High Plains (F) @ Leftovers\nAbility: Compound Eyes\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Sleep Powder\n- Tailwind\n- Protect\n- Hurricane\n\nEspeon (M) @ Life Orb\nAbility: Magic Bounce\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Calm Mind\n- Protect\n- Psyshock\n- Trick Room\n\nIncineroar (M) @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Fake Out\n- Darkest Lariat\n- Protect\n- Will-O-Wisp\n\nMaushold-Four @ Wide Lens\nAbility: Technician\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Bite\n- Protect\n- Follow Me\n- Population Bomb\n\nGolisopod (M) @ Sitrus Berry\nAbility: Emergency Exit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Wide Guard\n- First Impression\n- Leech Life\n- Liquidation\n\nQwilfish (F) @ Miracle Seed\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Thunder Wave\n- Gunk Shot\n- Protect\n- Waterfall\n",
+   "source": "vgc",
+   "plan": "dual"
+  },
+  {
+   "text": "Pidgeot (F) @ Leftovers\nAbility: Big Pecks\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Tailwind\n- Quick Attack\n- Brave Bird\n- Protect\n\nMeowstic-F (F) @ Meowsticite\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Fake Out\n- Protect\n- Nasty Plot\n- Psyshock\n\nAerodactyl (M) @ Aerodactylite\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Wide Guard\n- Dual Wingbeat\n- Stone Edge\n\nNinetales (F) @ Life Orb\nAbility: Drought\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Scorching Sands\n- Solar Beam\n- Fire Blast\n- Nasty Plot\n\nKrookodile (M) @ Shell Bell\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Knock Off\n- Close Combat\n- Helping Hand\n\nTyphlosion-Hisui (M) @ Magnet\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Eruption\n- Protect\n- Fire Blast\n- Focus Blast\n",
+   "source": "vgc",
+   "plan": "tailwind"
+  },
+  {
+   "text": "Aurorus (M) @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Aurora Veil\n- Blizzard\n- Earth Power\n\nSkarmory (M) @ Skarmorite\nAbility: Weak Armor\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Icy Wind\n- Brave Bird\n- Drill Run\n- Protect\n\nTinkaton (F) @ Leftovers\nAbility: Mold Breaker\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Play Rough\n- Gigaton Hammer\n- Fake Out\n- Thunder Wave\n\nClefable (F) @ Clefablite\nAbility: Magic Guard\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Moonblast\n- Follow Me\n- Moonlight\n\nGogoat (F) @ Charcoal\nAbility: Sap Sipper\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Bulk Up\n- Horn Leech\n- Milk Drink\n\nUmbreon (M) @ Life Orb\nAbility: Synchronize\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Protect\n- Foul Play\n- Wish\n- Toxic\n",
+   "source": "vgc",
+   "plan": "weather"
+  },
+  {
+   "text": "Runerigus (F) @ Leftovers\nAbility: Wandering Spirit\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Poltergeist\n- Trick Room\n- Will-O-Wisp\n- Protect\n\nMimikyu (F) @ Life Orb\nAbility: Disguise\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Shadow Claw\n- Play Rough\n- Shadow Sneak\n- Trick Room\n\nWyrdeer (M) @ Miracle Seed\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 17 Def / 17 SpD\nBold Nature\n- Thunder Wave\n- Body Slam\n- Psychic Noise\n- Protect\n\nPelipper (F) @ Lum Berry\nAbility: Drizzle\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nMild Nature\n- Protect\n- Hurricane\n- Hydro Pump\n- Roost\n\nAzumarill (F) @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Play Rough\n- Liquidation\n- Protect\n- Belly Drum\n\nSteelix (M) @ Steelixite\nAbility: Sturdy\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Iron Defense\n- Heavy Slam\n- Rock Polish\n",
+   "source": "vgc",
+   "plan": "trick_room"
+  },
+  {
+   "text": "Talonflame (F) @ Leftovers\nAbility: Flame Body\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nLonely Nature\n- Brave Bird\n- Protect\n- Tailwind\n- Overheat\n\nDelphox (M) @ Delphoxite\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Nasty Plot\n- Psyshock\n- Trick Room\n\nRaichu (M) @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fake Out\n- Zap Cannon\n- Protect\n- Focus Blast\n\nSinistcha @ Sitrus Berry\nAbility: Heatproof\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Strength Sap\n- Calm Mind\n- Shadow Ball\n- Rage Powder\n\nArbok (M) @ Expert Belt\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nAdamant Nature\n- Protect\n- Gunk Shot\n- Coil\n- Earthquake\n\nHeliolisk (F) @ Life Orb\nAbility: Dry Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Surf\n- Hyper Voice\n- Thunderbolt\n- Glare\n",
+   "source": "vgc",
+   "plan": "dual"
+  }
+ ]
+}

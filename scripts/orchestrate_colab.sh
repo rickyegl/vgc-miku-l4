@@ -24,6 +24,8 @@ BENCH_UPDATE=0
 ATTACH=0
 AUTH_FLAG="${COLAB_AUTH_FLAG---auth=adc}"
 EXTRA=()
+TEAMS="data/teams/regmc_train_pool.json"
+EVAL_TEAMS2=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -36,6 +38,8 @@ while [ $# -gt 0 ]; do
     --preset) PRESET="$2"; shift 2 ;;
     --poll) POLL="$2"; shift 2 ;;
     --set) EXTRA+=("--set" "$2"); shift 2 ;;
+    --teams) TEAMS="$2"; shift 2 ;;  # training pool, a path inside the repo
+    --eval-teams2) EVAL_TEAMS2="$2"; shift 2 ;;  # second held-out pool, a path inside the repo
     -h|--help) sed -n 2,16p "$0"; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
@@ -202,7 +206,8 @@ else
 fi
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
-ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams /content/vgc/data/teams/regmc_train_pool.json "${EXTRA[@]}")
+ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams "/content/vgc/$TEAMS" "${EXTRA[@]}")
+[ -n "$EVAL_TEAMS2" ] && ARGS+=(--eval-teams2 "/content/vgc/$EVAL_TEAMS2")
 if [ "$SMOKE" = 1 ]; then ARGS+=(--eval-every 20 --eval-battles 256); else ARGS+=(--eval-every 25 --eval-battles 256); fi
 if [ "$BENCH_UPDATE" = 1 ]; then ARGS+=(--overrides /content/work/update_best.json); fi
 python3 - "$TMP/launch.py" "$BENCH_UPDATE" "$PRESET" "${ARGS[@]}" <<'EOF'

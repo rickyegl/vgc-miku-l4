@@ -63,6 +63,7 @@ class PPOConfig:
     anchor_chunk: int = 8192  # batch size of the once-per-rollout anchor pass
     optimizer: str = "adamw"  # "adamw", or "muon" (opt-in, not yet benchmarked against AdamW here)
     lr: float = 3e-4
+    lr_final: float | None = None  # set: cosine decay from `lr` to this over the schedule window below
     weight_decay: float = 0.0
     clip: float = 0.2
     vf_coef: float = 0.5
@@ -72,6 +73,7 @@ class PPOConfig:
     ent_start: float = 0.03
     ent_end: float = 0.005
     total_steps: int = 2_000_000_000  # env steps (battle request rounds) for schedules
+    sched_start: int = 0  # env step where the entropy / lr schedules start (e.g. the step a run resumes from)
     kl_alpha: float = 0.02
     anchor_every: int = 100
     anchor_ema: float = 0.99  # >0: copy at the first refresh, then EMA every update (0 = hard copy every anchor_every)
@@ -277,7 +279,20 @@ class Trainer:
 
     # ------------------------------------------------------------ schedules
     def frac(self) -> float:
-        return min(1.0, self.env_steps / max(1, self.cfg.total_steps))
+        start = self.cfg.sched_start
+        return min(1.0, max(0.0, (self.env_steps - start) / max(1, self.cfg.total_steps - start)))
+
+    def lr_now(self) -> float:
+        cfg = self.cfg
+        if cfg.lr_final is None:
+            return cfg.lr
+        return cfg.lr_final + 0.5 * (cfg.lr - cfg.lr_final) * (1.0 + math.cos(math.pi * self.frac()))
+
+    def _set_lr(self, lr: float):
+        if isinstance(self.opt, MuonWithAdamW):
+            self.opt.lr = lr
+        for g in self.opt.param_groups:
+            g["lr"] = lr
 
     def ent_coef(self) -> float:
         return self.cfg.ent_start + (self.cfg.ent_end - self.cfg.ent_start) * self.frac()
@@ -580,6 +595,7 @@ class Trainer:
         if N == 0:
             return
         ent_coef = torch.tensor(self.ent_coef(), device=dev)
+        self._set_lr(self.lr_now())
         kl_val = self.kl_coef()
         kl_coef = torch.tensor(kl_val, device=dev)
         keys = ("loss_pi", "loss_v", "entropy", "kl_old", "kl_anchor", "clipfrac")
@@ -664,7 +680,7 @@ class Trainer:
             val_all = buf["value"][buf["learn"]].float()
             var = ret_all.var()
             ev = float(1.0 - (ret_all - val_all).var() / var) if var > 1e-8 else float("nan")
-        stats.update(decisions=N, ent_coef=float(ent_coef), kl_coef=float(kl_coef), hp_coef=self.hp_coef(), explained_variance=ev)
+        stats.update(decisions=N, ent_coef=float(ent_coef), lr=self.lr_now(), kl_coef=float(kl_coef), hp_coef=self.hp_coef(), explained_variance=ev)
         self.metrics.update(stats)
 
     def iterate(self):
@@ -759,7 +775,8 @@ class Trainer:
         self.league.load_state_dict(d["league"])
         self.env_steps = d["env_steps"]
         self.updates = d["updates"]
-        self.next_snapshot = d["next_snapshot"]
+        # A shorter snapshot_every on resume takes effect now, not after the old, longer gap.
+        self.next_snapshot = min(d["next_snapshot"], self.env_steps + self.cfg.snapshot_every)
         self.rng.bit_generator.state = d["rng"]
         torch.set_rng_state(d["torch_rng"].cpu())  # map_location may have moved it to the GPU
         self.halves = None  # environments restart from new battles
