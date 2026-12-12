@@ -13,3 +13,12 @@ pushed). These folders are the exceptions: small result files only.
 The 30-minute equal-time comparison of trainer setups that chose the current
 preset is in `benchmarks/arch3_bench/` (one JSON per run; `s*` are speed runs,
 `l*` are 30-minute learning runs with their evaluations).
+
+## Training curves, 0 to 103M steps
+
+![l4_v2 training](../docs/charts/l4_v2_training_0_103M.png)
+
+`scripts/plot_training.py` draws it. The first chunk (0 to 55M) has only the points the Colab monitor printed every few
+minutes, recovered from the session notebooks by `scripts/recover_poll_metrics.py` into
+`l4_v2_results/metrics_0_55M_from_polls.json` (64 updates, 3 evals): that chunk's `metrics.jsonl` was overwritten when the
+second chunk started on a fresh VM. From 55M on, `l4_v2_results/metrics.jsonl` has every update.
