@@ -327,10 +327,25 @@ class ShowdownClient:
         from . import teams as T
 
         def size_rules(f):
-            rules = f.split("@@@", 1)[1] if "@@@" in f else ""
-            return sorted(_to_id(r) for r in rules.split(",") if r.strip())
+            """{min, max, picked} from '@@@' rules, or None for any other rule."""
+            out = {}
+            for r in (f.split("@@@", 1)[1] if "@@@" in f else "").split(","):
+                key, _, val = _to_id(r).partition("teamsize")
+                if not r.strip():
+                    continue
+                if key not in ("min", "max", "picked") or not val.isdigit():
+                    return None
+                out[key] = int(val)
+            return out
 
-        return _to_id(T.base_format(cfmt)) == _to_id(T.base_format(self.fmt)) and size_rules(cfmt) == size_rules(self.fmt)
+        mine, theirs = size_rules(self.fmt), size_rules(cfmt)
+        if _to_id(T.base_format(cfmt)) != _to_id(T.base_format(self.fmt)) or mine is None or theirs is None:
+            return False
+        if mine == theirs:
+            return True
+        # Same team size from fewer rules, e.g. only "Min Team Size = 4": our team still fits.
+        size = mine.get("max", mine.get("min"))
+        return bool(size) and "picked" not in theirs and theirs.get("min") == size and theirs.get("max", 6) >= size
 
     def _packed(self) -> str:
         import pikapro

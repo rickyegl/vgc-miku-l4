@@ -227,6 +227,26 @@ more) are ones it never saw in training. The belief sampler draws sets for
 species missing from the Reg M-C usage priors from pikapro's random-battle
 sets.
 
+### From a phone: a private server on Colab
+
+`scripts/colab_play.py` runs the pinned Showdown server, the bot and a
+no-account Cloudflare tunnel on a Colab CPU runtime (about 0.08 compute units
+an hour), then prints an address that opens Showdown's own page pointed at
+that server, plus the challenge command. In a Colab notebook:
+
+```
+!git clone https://github.com/rickyegl/vgc-miku-l4
+# upload a small play checkpoint as /content/play.pt (one-liner in the script's docstring)
+!python vgc-miku-l4/scripts/colab_play.py --only-from YOUR_SHOWDOWN_NAME --hours 1
+```
+
+The first run builds the engine and the server, which takes a while; later
+runs in the same VM start in seconds. The server skips login checks, so
+anyone with the address can open the page and pick any name; the bot only
+accepts challenges from `--only-from` and never plays on the ladder. Public
+Showdown was not an option from the development machine: its main server
+locked that cloud address as a proxy.
+
 ## Fair play
 
 Bots on the public Showdown ladder may break Showdown's rules; openVGCengine,

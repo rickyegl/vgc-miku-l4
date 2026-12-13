@@ -173,3 +173,18 @@ def test_client_challenge_parsing():
     assert not c._accepts("gen9championsvgc2026regmc@@@!! Min Team Size = 4, Max Team Size = 4")
     with pytest.raises(SystemExit):
         ShowdownClient("wss://sim3.psim.us/showdown/websocket", "x", None, "team")
+
+
+def test_accepts_min_only_team_size_rule():
+    """Showdown's challenge box may send only 'Min Team Size'; a 4-Pokémon bot team still fits."""
+    from vgc_ai.showdown_client import ShowdownClient
+
+    c = ShowdownClient.__new__(ShowdownClient)
+    c.fmt = "gen9championsvgc2026regmd@@@!! Min Team Size = 4, Max Team Size = 4"
+    md = "gen9championsvgc2026regmd"
+    assert c._accepts(md + "@@@!! Min Team Size = 4")
+    assert c._accepts(md + "@@@!! Min Team Size = 4,Max Team Size = 4")
+    assert not c._accepts(md)
+    assert not c._accepts(md + "@@@!! Min Team Size = 5")
+    assert not c._accepts("gen9championsvgc2026regmc@@@!! Min Team Size = 4")
+    assert not c._accepts(md + "@@@!! Min Team Size = 4, Sleep Clause Mod")
