@@ -312,6 +312,27 @@ function exportFromQuick() {
   }).join("\n\n");
 }
 
+// Reads a pasted list of species: JSON, a code block, commas or one per line.
+function parseOpp(text) {
+  text = (text || "").replace(/```[a-z]*/gi, "\n");
+  let items = null;
+  const m = text.match(/\[[\s\S]*\]/);
+  if (m) { try { const j = JSON.parse(m[0]); if (Array.isArray(j)) items = j.map(x => typeof x === "string" ? x : (x && (x.species || x.name)) || ""); } catch (e) {} }
+  if (!items) items = text.split(/[\n,;]+/);
+  const all = DEX ? uniq([...DEX.species, ...DEX.all_species]) : [];
+  const names = [], bad = [];
+  for (let raw of items) {
+    let t = String(raw).replace(/^[\s\-*•\d.)]+/, "").replace(/["'`\[\]{}]/g, "").split("@")[0].replace(/\(.*?\)/g, "").trim();
+    if (!t) continue;
+    let hit = all.find(n => toID(n) === toID(t));
+    if (hit && /-Mega/.test(hit)) hit = hit.split("-Mega")[0];
+    if (!hit) { const b = all.find(n => !/-Mega/.test(n) && toID(n).startsWith(toID(t))); if (b && toID(t).length >= 4) hit = b; }
+    if (!hit) bad.push(t);
+    names.push(hit || t);
+  }
+  return { names: names.slice(0, 6), bad, extra: names.length > 6 };
+}
+
 // ---------- views ----------
 function navView() {
   const tabs = [["team", "1 · Your team"], ["opp", "2 · Preview"], ["battle", "3 · Battle"]];
@@ -352,6 +373,17 @@ function previewView() {
     h("div", { class: "grid6" }, S.opp.map((sp, i) => h("div", { class: "mon" },
       sprite(sp),
       ac({ value: sp, placeholder: "Species", source: SRC.species, sprites: true, commit: v => { S.opp[i] = v; save(); render(); } })))),
+    h("details", { open: !!S.pasteNote || undefined }, h("summary", {}, "Paste their team"),
+      h("div", { class: "hint", style: "margin:2px 0 6px" }, 'A list of 4 to 6 names, like ["Garchomp","Ninetales-Alola","Basculegion-F","Kingambit"]. Commas or one per line work too.'),
+      h("textarea", { id: "opppaste", style: "min-height:84px", placeholder: '["Charizard","Garchomp","Sinistcha","Kingambit"]' }),
+      h("button", { class: "btn ghost small", onclick: () => {
+        const r = parseOpp($("#opppaste").value);
+        if (!r.names.length) { S.pasteNote = "I couldn't find any names in that."; render(); return; }
+        S.opp = [...r.names, "", "", "", "", "", ""].slice(0, 6); S.preview = null;
+        S.pasteNote = (r.bad.length ? "Check " + r.bad.join(", ") + ": I couldn't match " + (r.bad.length > 1 ? "those names" : "that name") + ". " : "") + (r.extra ? "Only the first six were used." : "");
+        save(); render();
+      } }, "Fill their team"),
+      S.pasteNote ? h("div", { class: "err" }, S.pasteNote) : null),
     h("button", { class: "btn", onclick: () => run(async () => {
       if (S.opp.filter(Boolean).length < 2) throw new Error("Add at least two of their Pokémon.");
       S.preview = await api("/api/preview", { team: S.teamText, opp: S.opp });
