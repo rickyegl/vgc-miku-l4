@@ -117,6 +117,14 @@ details summary::before{content:"＋ "} details[open] summary::before{content:"�
 @keyframes sp{to{transform:rotate(360deg)}}
 .foot{color:var(--muted);font-size:12px;text-align:center;margin:20px 0}
 a{color:var(--you)}
+.acbox{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 34px rgba(0,0,0,.5);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.acbox[hidden]{display:none}
+.acbox button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:none;color:var(--text);font-size:15px;font-weight:600;padding:9px 12px;text-align:left;min-height:46px}
+.acbox button:last-child{border-bottom:0}
+.acbox button:active,.acbox button.hi{background:var(--panel2)}
+.acbox img{width:34px;height:34px;object-fit:contain;flex:0 0 34px}
+.acbox mark{background:none;color:var(--you)}
+.acbox .none{color:var(--muted);font-size:13px;padding:12px}
 </style>
 </head>
 <body>
@@ -132,9 +140,7 @@ a{color:var(--you)}
 <main id="app"></main>
 <div class="dock" id="dock"></div>
 <div id="sheet"></div>
-<datalist id="dl-species"></datalist>
-<datalist id="dl-items"></datalist>
-<datalist id="dl-moves"></datalist>
+<div class="acbox" id="acbox" hidden></div>
 <script>
 "use strict";
 const $ = (s, el = document) => el.querySelector(s);
@@ -175,6 +181,89 @@ function sprite(name, cls = "") {
   img.onerror = () => { img.src = ++k < tries.length ? tries[k] : BALL; if (k >= tries.length) img.onerror = null; };
   return img;
 }
+
+// ---------- suggestion list (Android browsers draw <datalist> blank, so we draw our own) ----------
+const uniq = a => [...new Set(a.filter(Boolean))];
+const SRC = {
+  species: () => DEX ? uniq([...DEX.species, ...DEX.all_species.filter(n => !/-Mega/.test(n))]) : [],
+  items: sp => DEX ? uniq([...((DEX.sets[sp] && DEX.sets[sp].items) || []), ...DEX.items]) : [],
+  moves: sp => DEX ? uniq([...((DEX.sets[sp] && DEX.sets[sp].moves) || []), ...DEX.moves]) : [],
+};
+function matches(list, q) {
+  const id = toID(q);
+  if (!id) return list.slice(0, 8);
+  const pre = [], word = [], mid = [];
+  for (const n of list) {
+    const t = toID(n);
+    if (t.startsWith(id)) pre.push(n);
+    else if (n.toLowerCase().split(/[^a-z0-9]+/).some(w => w.startsWith(q.toLowerCase().trim()))) word.push(n);
+    else if (t.includes(id)) mid.push(n);
+    if (pre.length >= 8) break;
+  }
+  return [...pre, ...word, ...mid].slice(0, 8);
+}
+// What was typed, or the first name that starts with it ("garch" -> Garchomp).
+function best(list, v) {
+  const id = toID(v);
+  if (!id) return "";
+  return list.find(n => toID(n) === id) || list.find(n => toID(n).startsWith(id)) || v;
+}
+const AC = { input: null, list: [], hi: 0, opts: null };
+function acPlace() {
+  const box = $("#acbox"), inp = AC.input;
+  if (!inp || box.hidden) return;
+  const r = inp.getBoundingClientRect(), vv = window.visualViewport;
+  const vh = vv ? vv.height : window.innerHeight, vw = window.innerWidth;
+  const w = Math.min(vw - 16, Math.max(r.width, 230));
+  const left = Math.max(8, Math.min(r.left, vw - w - 8));
+  const below = vh - r.bottom - 8, above = r.top - 8;
+  box.style.left = left + "px"; box.style.width = w + "px";
+  if (below >= 160 || below >= above) { box.style.top = (r.bottom + 4) + "px"; box.style.bottom = ""; box.style.maxHeight = Math.max(120, below - 4) + "px"; }
+  else { box.style.top = ""; box.style.bottom = (window.innerHeight - r.top + 4) + "px"; box.style.maxHeight = Math.max(120, above - 4) + "px"; }
+}
+function acShow() {
+  const box = $("#acbox"), o = AC.opts, q = AC.input.value;
+  AC.list = matches(o.source(), q); AC.hi = 0;
+  const id = toID(q), mark = n => {
+    const i = n.toLowerCase().indexOf(q.toLowerCase().trim());
+    return id && i >= 0 ? [n.slice(0, i), h("mark", {}, n.slice(i, i + q.trim().length)), n.slice(i + q.trim().length)] : [n];
+  };
+  box.replaceChildren(...(AC.list.length ? AC.list.map((n, k) => h("button", {
+    type: "button", class: k === 0 && id ? "hi" : "",
+    onpointerdown: e => e.preventDefault(), onmousedown: e => e.preventDefault(),
+    onclick: () => acPick(n),
+  }, o.sprites ? sprite(n) : null, h("span", {}, mark(n)))) : [h("div", { class: "none" }, DEX ? "No match" : "Loading the Pokédex…")]));
+  box.hidden = false; box.scrollTop = 0; acPlace();
+}
+function acHide() { $("#acbox").hidden = true; }
+function acPick(v) {
+  const inp = AC.input, o = AC.opts;
+  if (!inp) return;
+  inp.value = v; inp.dataset.done = "1"; acHide(); AC.input = null;
+  inp.blur(); o.commit(v);
+}
+// A text box with our own suggestion list under it. commit(value) runs once, on a pick, Enter or leaving the box.
+function ac({ value = "", placeholder = "", cls = "", source, sprites = false, commit }) {
+  const opts = { source, sprites, commit };
+  const inp = h("input", { class: cls, value, placeholder, autocomplete: "off", autocapitalize: "words", autocorrect: "off", spellcheck: "false", enterkeyhint: "done" });
+  inp.addEventListener("focus", () => { AC.input = inp; AC.opts = opts; inp.dataset.done = ""; inp.select && inp.select(); acShow(); });
+  inp.addEventListener("input", () => { if (AC.input === inp) acShow(); });
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); acPick(best(source(), inp.value.trim())); }
+  });
+  inp.addEventListener("blur", () => {
+    if (inp.dataset.done) return;
+    inp.dataset.done = "1";
+    setTimeout(() => { if (AC.input === inp) { acHide(); AC.input = null; } }, 0);
+    const v = best(source(), inp.value.trim());
+    // Later, so a tap on the next box has landed and render() can hand it focus back.
+    if (v !== value) setTimeout(() => commit(v), 0);
+  });
+  return inp;
+}
+window.addEventListener("scroll", acPlace, { passive: true });
+window.addEventListener("resize", acPlace);
+if (window.visualViewport) { visualViewport.addEventListener("resize", acPlace); visualViewport.addEventListener("scroll", acPlace); }
 
 // ---------- state ----------
 // Default: C's in-game Team 2 with the most-used Reg M-D sets (Pokemon Zone / Pikalytics, Dec 2026).
@@ -242,7 +331,7 @@ function teamView() {
     h("div", { class: "hint", style: "margin-top:14px" }, "Quick pick"),
     h("div", { class: "grid6" }, S.quick.map((sp, i) => h("div", { class: "mon" },
       sprite(sp),
-      h("input", { list: "dl-species", value: sp, placeholder: "Species", onchange: e => { S.quick[i] = e.target.value.trim(); S.teamText = exportFromQuick(); save(); render(); } })))),
+      ac({ value: sp, placeholder: "Species", source: SRC.species, sprites: true, commit: v => { S.quick[i] = v; S.teamText = exportFromQuick(); save(); render(); } })))),
     h("button", { class: "btn", onclick: () => run(async () => {
       const text = (S.teamText || "").trim() || exportFromQuick();
       if (!text) throw new Error("Paste a team or pick six species first.");
@@ -262,7 +351,7 @@ function previewView() {
     h("div", { class: "hint" }, "Type the species you see at team preview."),
     h("div", { class: "grid6" }, S.opp.map((sp, i) => h("div", { class: "mon" },
       sprite(sp),
-      h("input", { list: "dl-species", value: sp, placeholder: "Species", onchange: e => { S.opp[i] = e.target.value.trim(); save(); render(); } })))),
+      ac({ value: sp, placeholder: "Species", source: SRC.species, sprites: true, commit: v => { S.opp[i] = v; save(); render(); } })))),
     h("button", { class: "btn", onclick: () => run(async () => {
       if (S.opp.filter(Boolean).length < 2) throw new Error("Add at least two of their Pokémon.");
       S.preview = await api("/api/preview", { team: S.teamText, opp: S.opp });
@@ -355,10 +444,9 @@ function foeActive(slot) {
       statusSel(() => m.status, v => m.status = v),
       h("details", {}, h("summary", {}, "Moves, item, stats"),
         h("div", { class: "hint", style: "margin:2px 0" }, "Moves you've seen"),
-        m.moves.map((mv, k) => h("input", { class: "mini", list: "dl-moves-" + toID(sp), value: mv, placeholder: "Move " + (k + 1), onchange: e => { m.moves[k] = e.target.value.trim(); save(); } })),
-        h("datalist", { id: "dl-moves-" + toID(sp) }, ((DEX && DEX.sets[sp] && DEX.sets[sp].moves) || []).map(x => h("option", { value: x }))),
-        h("input", { class: "mini", list: "dl-items", value: m.item, placeholder: "Item (if known)", onchange: e => { m.item = e.target.value.trim(); save(); } }),
-        h("input", { class: "mini", value: m.ability, placeholder: "Ability (if known)", onchange: e => { m.ability = e.target.value.trim(); save(); } }),
+        m.moves.map((mv, k) => ac({ cls: "mini", value: mv, placeholder: "Move " + (k + 1), source: () => SRC.moves(sp), commit: v => { m.moves[k] = v; save(); } })),
+        ac({ cls: "mini", value: m.item, placeholder: "Item (if known)", source: () => SRC.items(sp), commit: v => { m.item = v; save(); } }),
+        ac({ cls: "mini", value: m.ability, placeholder: "Ability (if known)", source: () => (DEX && DEX.sets[sp] && DEX.sets[sp].abilities) || [], commit: v => { m.ability = v; save(); } }),
         boostsBlock(S.foe.boosts[slot]),
         h("button", { class: "chip" + (S.foe.since[slot] === S.turn ? " on" : ""), style: "margin-top:8px", onclick: () => { S.foe.since[slot] = S.foe.since[slot] === S.turn ? 1 : S.turn; save(); render(); } }, "Came in this turn"))
     ] : h("div", { class: "hint" }, "Pick who's out"));
@@ -488,10 +576,14 @@ function render() {
   const nav = $("#nav"); nav.replaceChildren(...navView());
   const app = $("#app");
   const y = window.scrollY;
+  const boxes = () => [...app.querySelectorAll("input:not([type=range])")];
+  const fi = boxes().indexOf(document.activeElement);
   app.replaceChildren(...(S.step === "team" ? teamView() : S.step === "opp" ? previewView() : battleView()).flat().filter(Boolean));
   $("#dock").replaceChildren(...[dockView()].filter(Boolean));
   $("#sheet").replaceChildren(...[sheetView()].filter(Boolean));
   window.scrollTo(0, y);
+  if (AC.input && !AC.input.isConnected) { acHide(); AC.input = null; }
+  if (fi >= 0 && boxes()[fi]) boxes()[fi].focus({ preventScroll: true });
 }
 
 $("#reset").onclick = () => {
@@ -504,8 +596,6 @@ $("#reset").onclick = () => {
   render();
   try {
     DEX = await api("/api/dex");
-    $("#dl-species").replaceChildren(...DEX.species.map(s => h("option", { value: s })));
-    $("#dl-items").replaceChildren(...DEX.items.map(s => h("option", { value: s })));
   } catch (e) { error = "Couldn't load the Pokédex: " + e.message; }
   render();
 })();
