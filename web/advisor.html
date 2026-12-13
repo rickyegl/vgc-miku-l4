@@ -163,13 +163,16 @@ function spriteId(name) {
   return toID(base) + (forme ? "-" + toID(forme) : "");
 }
 const SPR = "https://play.pokemonshowdown.com/sprites/";
+// Drawn here, so a missing sprite never shows as a broken image.
+const BALL = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#1e2742" stroke="#3a4668" stroke-width="3"/><path d="M5 32h54" stroke="#3a4668" stroke-width="3"/><circle cx="32" cy="32" r="8" fill="#171e33" stroke="#3a4668" stroke-width="3"/></svg>');
 function sprite(name, cls = "") {
-  if (!name) return h("img", { class: cls, src: SPR + "home-centered/substitute.png", alt: "" });
+  if (!name) return h("img", { class: cls, src: BALL, alt: "" });
   const id = spriteId(name), base = id.split("-")[0];
-  const tries = [SPR + "home-centered/" + id + ".png", SPR + "gen5/" + id + ".png", SPR + "home-centered/" + base + ".png", SPR + "gen5/0.png"];
+  const tries = [...new Set([SPR + "home-centered/" + id + ".png", SPR + "gen5/" + id + ".png", SPR + "dex/" + id + ".png",
+    SPR + "home-centered/" + base + ".png", SPR + "gen5/" + base + ".png"])];
   let k = 0;
-  const img = h("img", { class: cls, src: tries[0], alt: name, loading: "lazy" });
-  img.onerror = () => { if (++k < tries.length) img.src = tries[k]; };
+  const img = h("img", { class: cls, src: tries[0], alt: name, referrerpolicy: "no-referrer" });
+  img.onerror = () => { img.src = ++k < tries.length ? tries[k] : BALL; if (k >= tries.length) img.onerror = null; };
   return img;
 }
 
