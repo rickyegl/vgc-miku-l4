@@ -1,0 +1,66 @@
+{
+ "note": "live NashSearch (greedy) vs raw_greedy policy, 192M checkpoint, regmc_eval_vgc_100, CPU, two halves seeds 0 and 100 (2 threads each)",
+ "games": 400,
+ "wins": 226.0,
+ "win_rate": 0.565,
+ "ci95": [
+  0.516025173472477,
+  0.6127381832495644
+ ],
+ "halves": [
+  {
+   "checkpoint": "/mnt/project-files/vgc-miku-l4/runs/l4_v2_unstick/latest.pt",
+   "teams": "benchmarks/team_pools/regmc_eval_vgc_100.json",
+   "pairs": 100,
+   "seconds": 4149.388632297516,
+   "results": [
+    {
+     "agent": "search",
+     "opponent": "raw_greedy",
+     "games": 200,
+     "win_rate": 0.585,
+     "ci95": [
+      0.5157378707263818,
+      0.6510583082675037
+     ],
+     "mean_turns": 7.43,
+     "end_reasons": {
+      "AllFainted": 200
+     },
+     "ms_per_move": {
+      "median": 58.977478999850064,
+      "p95": 15783.837366599913,
+      "n": 1797
+     }
+    }
+   ]
+  },
+  {
+   "checkpoint": "/mnt/project-files/vgc-miku-l4/runs/l4_v2_unstick/latest.pt",
+   "teams": "benchmarks/team_pools/regmc_eval_vgc_100.json",
+   "pairs": 100,
+   "seconds": 4455.775273323059,
+   "results": [
+    {
+     "agent": "search",
+     "opponent": "raw_greedy",
+     "games": 200,
+     "win_rate": 0.545,
+     "ci95": [
+      0.4757848503696115,
+      0.6125190090977398
+     ],
+     "mean_turns": 8.725,
+     "end_reasons": {
+      "AllFainted": 200
+     },
+     "ms_per_move": {
+      "median": 54.910733000042455,
+      "p95": 13043.488239600083,
+      "n": 2072
+     }
+    }
+   ]
+  }
+ ]
+}
