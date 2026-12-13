@@ -267,7 +267,9 @@ if (window.visualViewport) { visualViewport.addEventListener("resize", acPlace);
 
 // ---------- state ----------
 // Default: C's in-game Team 2 with the most-used Reg M-D sets (Pokemon Zone / Pikalytics, Dec 2026).
-const DEFAULT_TEAM = "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nVenusaur @ Focus Sash\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Leaf Storm\n- Sludge Bomb\n- Sleep Powder\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nBold Nature\n- Trick Room\n- Helping Hand\n- Psychic\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Detect\n- Quick Attack";
+const DEFAULT_TEAM = "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nVenusaur @ Focus Sash\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 Def / 32 SpA / 32 Spe\nModest Nature\n- Leaf Storm\n- Sludge Bomb\n- Sleep Powder\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nBold Nature\n- Trick Room\n- Helping Hand\n- Psychic\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 32 Atk / 2 SpD / 32 Spe\nAdamant Nature\n- Earthquake\n- Rock Slide\n- Dragon Claw\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Detect\n- Quick Attack";
+// Earlier defaults: a saved copy of one of these is swapped for the current one.
+const OLD_DEFAULTS = ["Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nVenusaur @ Focus Sash\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Leaf Storm\n- Sludge Bomb\n- Sleep Powder\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nBold Nature\n- Trick Room\n- Helping Hand\n- Psychic\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Detect\n- Quick Attack"];
 const KEY = "miku-advisor-v1";
 const fresh = () => ({
   step: "team", teamText: DEFAULT_TEAM, mons: null, quick: ["", "", "", "", "", ""],
@@ -279,6 +281,10 @@ const fresh = () => ({
 });
 let S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "null") || {});
 if (!S.teamDefaulted) { if (!S.mons) S.teamText = DEFAULT_TEAM; S.teamDefaulted = true; }
+if (OLD_DEFAULTS.includes((S.teamText || "").trim())) {
+  S.teamText = DEFAULT_TEAM;
+  if (S.mons && S.step !== "battle") { S.mons = null; S.preview = null; S.step = "team"; }
+}
 let DEX = null, busy = false, error = "";
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
