@@ -72,6 +72,26 @@ per mode for both checkpoints, the first 50 pairs being the ones the earlier 100
 The earlier 81% greedy result for 103M (100 games, `l4_v2_results/gauntlet_nolelle.json`) was a lucky first 50
 pairs: over 400 games it is 72%. No forfeits or timeouts in any game. Battle logs are kept outside the repo.
 
+### Nolelle rematch with search over Showdown (`l4_v2_unstick_results/nolelle/192M_fast_search/`)
+
+The 192M checkpoint with NashSearch (`--search --search-preset fast`) on the battle that
+`ChannelSession.to_battle()` rebuilds from the room (the Showdown bridge, commit d10032f), against Nolelle's
+default bot on a local Showdown server. Same pool, pairs and order as the policy-only rows above: old held-out
+teams, 200 mirrored pairs (400 games) per mode. CPU, 3 threads.
+
+| 192M | greedy | sampled |
+|---|---|---|
+| policy only (above) | 71.3% [66.6-75.5] | 72.5% [67.9-76.6] |
+| with fast search | 74.5% [70.0-78.5] | 75.5% [71.1-79.5] |
+| games won only with search / only without | 62 / 49 (p = 0.26) | 57 / 45 (p = 0.28) |
+
+Both modes together: 75.0% vs 71.9% over 800 games, 119 / 94 paired (exact McNemar p = 0.10), so a gain of about
+3 points that this sample can't yet separate from noise. Search time per move turn: median 452 ms and p95 3.2 s
+greedy, median 399 ms and p95 2.8 s sampled. No protocol errors, forfeits or timeouts. Search ran on 1,919 of
+1,934 and 1,871 of 1,883 move turns; 6 and 7 turns fell back to the policy because the rebuilt battle disagreed
+with the room on a transformed Ditto (`*_search.json`). Commit cd163b0 fixes those: replaying all 3,817 move turns
+from the saved logs, the rebuilt battle now allows exactly the room's actions on every turn.
+
 ## Option A: batched NashSearch with the 192M checkpoint (`option_a_results/`)
 
 Run in the engine (real battles, belief-sampled worlds, no hidden information), CPU, 2 threads, greedy, same team

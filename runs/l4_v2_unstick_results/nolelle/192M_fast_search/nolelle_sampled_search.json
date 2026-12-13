@@ -1,0 +1,11 @@
+{
+  "move_turns": 1883,
+  "searched": 1871,
+  "fallback_no_bridge": 0,
+  "fallback_bridge_error": 0,
+  "fallback_illegal": 7,
+  "fallback_no_search": 0,
+  "median_ms": 398.75139800005854,
+  "p95_ms": 2771.604770799917,
+  "fallbacks": 7
+}
