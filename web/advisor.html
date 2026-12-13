@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1424">
+<title>Miku Advisor</title>
+<style>
+:root{
+  --bg:#0f1424; --panel:#171e33; --panel2:#1e2742; --line:#2a3555; --text:#eef1fa; --muted:#93a0c2;
+  --you:#39c5bb; --you2:#1f7f79; --foe:#ff6b8b; --foe2:#9c3a52; --gold:#ffd166; --ok:#5ee08a;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:110px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#121a30 70%,rgba(15,20,36,0));padding:14px 16px 8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;border-radius:11px;background:conic-gradient(from 200deg,var(--you),#7a8cff,var(--foe),var(--you));display:grid;place-items:center;font-weight:800;color:#0f1424}
+.brand h1{font-size:19px;margin:0;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.brand .sp{flex:1}
+.iconbtn{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:12px;height:38px;padding:0 12px;font-size:14px}
+nav{display:flex;gap:6px;margin-top:12px;background:var(--panel);padding:5px;border-radius:14px}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:10px 4px;border-radius:10px;font-weight:600;font-size:14px}
+nav button.on{background:var(--panel2);color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+nav button:disabled{opacity:.35}
+main{padding:6px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:12px 0}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.hint{color:var(--muted);font-size:13px;margin:4px 0 10px}
+textarea,input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;outline:none}
+textarea{min-height:150px;font:13px/1.35 ui-monospace,Menlo,monospace}
+input:focus,select:focus,textarea:focus{border-color:#5a6ca0}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:700;color:#08201e;background:linear-gradient(135deg,#5ee8dc,var(--you));margin-top:12px}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:600}
+.btn.small{padding:10px;font-size:15px;margin-top:8px}
+.btn:active{transform:scale(.99)}
+.row{display:flex;gap:8px;align-items:center}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mon{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center;position:relative}
+.mon img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto}
+.mon .nm{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon .sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon input{padding:8px;font-size:13px;margin-top:6px;text-align:center}
+.err{background:#3a1d29;border:1px solid var(--foe2);color:#ffc4d0;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px}
+.opt.best{border-color:var(--you);box-shadow:0 0 0 1px var(--you) inset}
+.opt .grp{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--muted)}
+.opt .pair{display:flex}
+.opt .pair img{width:52px;height:52px;object-fit:contain}
+.opt .back img{width:38px;height:38px;opacity:.8}
+.opt .pct{margin-left:auto;text-align:right;font-weight:800;font-size:18px}
+.opt .pct small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.bar{height:6px;background:#0d1222;border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--you2),var(--you))}
+.sect{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-weight:700;font-size:14px;letter-spacing:.3px;text-transform:uppercase}
+.sect .dot{width:9px;height:9px;border-radius:50%}
+.sect.foe{color:var(--foe)} .sect.foe .dot{background:var(--foe)}
+.sect.you{color:var(--you)} .sect.you .dot{background:var(--you)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px;position:relative}
+.act.foe{background:linear-gradient(180deg,rgba(255,107,139,.08),transparent 60%),var(--panel)}
+.act.you{background:linear-gradient(180deg,rgba(57,197,187,.09),transparent 60%),var(--panel)}
+.act .top{display:flex;align-items:center;gap:6px}
+.act img.big{width:100%;height:96px;object-fit:contain;display:block;margin:2px 0}
+.act select{padding:9px 26px 9px 10px;font-size:14px;font-weight:600}
+.hp{display:flex;align-items:center;gap:8px;margin-top:6px}
+.hp b{min-width:48px;text-align:right;font-size:18px}
+.hpbar{height:7px;border-radius:5px;background:#0d1222;overflow:hidden;margin-top:6px}
+.hpbar i{display:block;height:100%}
+input[type=range]{padding:0;height:34px;background:none;border:0;accent-color:var(--you)}
+.act.foe input[type=range]{accent-color:var(--foe)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:600;min-height:36px}
+.chip.on{color:#0f1424;background:var(--gold);border-color:var(--gold)}
+.chip.on.you{background:var(--you);border-color:var(--you)}
+.chip.on.foe{background:var(--foe);border-color:var(--foe)}
+.badge{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;color:#0f1424;background:var(--gold);border-radius:6px;padding:2px 5px}
+details{margin-top:8px}
+details summary{color:var(--muted);font-size:13px;font-weight:600;list-style:none;padding:6px 0}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ "} details[open] summary::before{content:"－ "}
+.boosts{display:grid;grid-template-columns:1fr;gap:4px}
+.bst{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.bst .st{display:flex;align-items:center;gap:4px}
+.bst button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:17px}
+.bst b{min-width:24px;text-align:center}
+.mini{font-size:13px;padding:8px;margin-top:5px}
+.bench{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+.bmon{flex:0 0 auto;width:104px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;text-align:center}
+.bmon img{width:56px;height:56px;object-fit:contain}
+.bmon .nm{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmon.fnt{opacity:.45;filter:grayscale(1)}
+.bmon input[type=range]{height:26px}
+.turnbar{display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-top:10px}
+.turnbar b{font-size:20px}
+.turnbar button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:22px}
+.fieldrow{margin-top:6px}
+.fieldrow .lab{font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;text-transform:uppercase;letter-spacing:.3px}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 65%,rgba(15,20,36,0));z-index:30}
+.dock .btn{margin:0;font-size:19px;padding:17px;box-shadow:0 8px 30px rgba(57,197,187,.25)}
+.sheet{position:fixed;inset:0;background:rgba(5,8,16,.6);z-index:40;display:flex;align-items:flex-end;backdrop-filter:blur(2px)}
+.sheet .in{background:var(--panel);border-top-left-radius:24px;border-top-right-radius:24px;width:100%;max-height:88vh;overflow:auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line);animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+.pick{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:10px;margin-top:10px}
+.pick.best{border-color:var(--you);box-shadow:0 0 0 1px var(--you) inset}
+.pl{display:flex;align-items:center;gap:8px;padding:6px 0}
+.pl img{width:48px;height:48px;object-fit:contain}
+.pl .ar{color:var(--muted);font-size:18px}
+.pl .tx{font-weight:700;font-size:16px}
+.pl .tx small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.mega{color:var(--gold)}
+.spin{width:22px;height:22px;border:3px solid rgba(8,32,30,.25);border-top-color:#08201e;border-radius:50%;display:inline-block;animation:sp 1s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin:20px 0}
+a{color:var(--you)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div><h1>Miku Advisor</h1><small>Champions VGC · doubles · pick 4</small></div>
+    <div class="sp"></div>
+    <button class="iconbtn" id="reset">New game</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<div class="dock" id="dock"></div>
+<div id="sheet"></div>
+<datalist id="dl-species"></datalist>
+<datalist id="dl-items"></datalist>
+<datalist id="dl-moves"></datalist>
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === false || v == null) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+};
+const toID = s => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// ---------- sprites (Pokémon Showdown's sprite server) ----------
+const HYPHEN_BASES = ["Ho-Oh","Porygon-Z","Jangmo-o","Hakamo-o","Kommo-o","Chi-Yu","Chien-Pao","Ting-Lu","Wo-Chien","Mr. Mime","Mime Jr.","Type: Null","Mr. Rime"];
+function spriteId(name) {
+  name = (name || "").trim();
+  let base = HYPHEN_BASES.find(b => name === b || name.startsWith(b + "-"));
+  let forme = "";
+  if (base) forme = name.slice(base.length + 1);
+  else { const i = name.indexOf("-"); base = i < 0 ? name : name.slice(0, i); forme = i < 0 ? "" : name.slice(i + 1); }
+  return toID(base) + (forme ? "-" + toID(forme) : "");
+}
+const SPR = "https://play.pokemonshowdown.com/sprites/";
+function sprite(name, cls = "") {
+  if (!name) return h("img", { class: cls, src: SPR + "home-centered/substitute.png", alt: "" });
+  const id = spriteId(name), base = id.split("-")[0];
+  const tries = [SPR + "home-centered/" + id + ".png", SPR + "gen5/" + id + ".png", SPR + "home-centered/" + base + ".png", SPR + "gen5/0.png"];
+  let k = 0;
+  const img = h("img", { class: cls, src: tries[0], alt: name, loading: "lazy" });
+  img.onerror = () => { if (++k < tries.length) img.src = tries[k]; };
+  return img;
+}
+
+// ---------- state ----------
+const KEY = "miku-advisor-v1";
+const fresh = () => ({
+  step: "team", teamText: "", mons: null, quick: ["", "", "", "", "", ""],
+  opp: ["", "", "", "", "", ""], preview: null, brought: [], turn: 1,
+  me: { active: [null, null], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false] },
+  foe: { active: ["", ""], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false], seen: [] },
+  field: { weather: "", weather_since: 1, terrain: "", terrain_since: 1, trickroom: 0, me: {}, opp: {} },
+  result: null,
+});
+let S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "null") || {});
+let DEX = null, busy = false, error = "";
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({ error: "Bad reply from the server (" + r.status + ")" }));
+  if (!r.ok || j.error) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+async function run(fn) {
+  if (busy) return;
+  busy = true; error = ""; render();
+  try { await fn(); } catch (e) { error = e.message || String(e); }
+  busy = false; save(); render();
+}
+
+// ---------- helpers ----------
+const monName = i => S.mons && S.mons[i] ? S.mons[i].species : "";
+const meMon = i => (S.me.mons[i] = S.me.mons[i] || { hp: 100, status: "", mega: false });
+const foeMon = sp => (S.foe.mons[sp] = S.foe.mons[sp] || { hp: 100, status: "", mega: false, item: "", ability: "", moves: ["", "", "", ""] });
+const hpColor = p => p > 50 ? "var(--ok)" : p > 20 ? "var(--gold)" : "var(--foe)";
+const STATUS = [["", "OK"], ["brn", "BRN"], ["par", "PAR"], ["psn", "PSN"], ["tox", "TOX"], ["slp", "SLP"], ["frz", "FRZ"]];
+const BOOSTS = [["atk", "Atk"], ["def", "Def"], ["spa", "SpA"], ["spd", "SpD"], ["spe", "Spe"]];
+
+function exportFromQuick() {
+  return S.quick.filter(Boolean).map(sp => {
+    const d = DEX && DEX.sets[sp];
+    if (!d) return sp + "\nLevel: 50\n";
+    const s = d.set;
+    return `${s.species}${s.item ? " @ " + s.item : ""}\nAbility: ${s.ability}\nLevel: 50\n${s.evs ? "EVs: " + s.evs + "\n" : ""}${s.nature ? s.nature + " Nature\n" : ""}${s.moves.map(m => "- " + m).join("\n")}`;
+  }).join("\n\n");
+}
+
+// ---------- views ----------
+function navView() {
+  const tabs = [["team", "1 · Your team"], ["opp", "2 · Preview"], ["battle", "3 · Battle"]];
+  return tabs.map(([k, t]) => h("button", {
+    class: S.step === k ? "on" : "", disabled: (k !== "team" && !S.mons) || (k === "battle" && S.brought.length < 2),
+    onclick: () => { S.step = k; save(); render(); }
+  }, t));
+}
+
+function teamView() {
+  const out = [];
+  out.push(h("div", { class: "card" },
+    h("h2", {}, "Your six"),
+    h("div", { class: "hint" }, "Paste your team from Showdown (Export), or tap in six species below to use common sets."),
+    h("textarea", { placeholder: "Garchomp @ Garchompite\nAbility: Rough Skin\nLevel: 50\n...", oninput: e => { S.teamText = e.target.value; save(); } }, S.teamText),
+    h("div", { class: "hint", style: "margin-top:14px" }, "Quick pick"),
+    h("div", { class: "grid6" }, S.quick.map((sp, i) => h("div", { class: "mon" },
+      sprite(sp),
+      h("input", { list: "dl-species", value: sp, placeholder: "Species", onchange: e => { S.quick[i] = e.target.value.trim(); S.teamText = exportFromQuick(); save(); render(); } })))),
+    h("button", { class: "btn", onclick: () => run(async () => {
+      const text = (S.teamText || "").trim() || exportFromQuick();
+      if (!text) throw new Error("Paste a team or pick six species first.");
+      const r = await api("/api/team", { team: text });
+      S.teamText = text; S.mons = r.mons; S.preview = null; S.step = "opp";
+    }) }, busy ? h("span", { class: "spin" }) : "Go"),
+    error ? h("div", { class: "err" }, error) : null));
+  if (S.mons) out.push(h("div", { class: "card" }, h("h2", {}, "Loaded"),
+    h("div", { class: "grid6" }, S.mons.map(m => h("div", { class: "mon" }, sprite(m.species), h("div", { class: "nm" }, m.species), h("div", { class: "sub" }, m.item || ""))))));
+  return out;
+}
+
+function previewView() {
+  const out = [];
+  out.push(h("div", { class: "card" },
+    h("h2", {}, "Their six"),
+    h("div", { class: "hint" }, "Type the species you see at team preview."),
+    h("div", { class: "grid6" }, S.opp.map((sp, i) => h("div", { class: "mon" },
+      sprite(sp),
+      h("input", { list: "dl-species", value: sp, placeholder: "Species", onchange: e => { S.opp[i] = e.target.value.trim(); save(); render(); } })))),
+    h("button", { class: "btn", onclick: () => run(async () => {
+      if (S.opp.filter(Boolean).length < 2) throw new Error("Add at least two of their Pokémon.");
+      S.preview = await api("/api/preview", { team: S.teamText, opp: S.opp });
+    }) }, busy ? h("span", { class: "spin" }) : "Go"),
+    error ? h("div", { class: "err" }, error) : null));
+  if (S.preview) {
+    const opts = S.preview.options;
+    out.push(h("div", { class: "card" }, h("h2", {}, "Bring these four"),
+      h("div", { class: "hint" }, "Lead with the first two. Tap one to start the battle with it."),
+      opts.map((o, k) => h("div", { class: "opt" + (k === 0 ? " best" : ""), onclick: () => startBattle(o.order) },
+        h("div", { class: "grp" }, h("div", { class: "pair" }, sprite(monName(o.order[0])), sprite(monName(o.order[1]))), "Lead"),
+        h("div", { class: "grp back" }, h("div", { class: "pair" }, sprite(monName(o.order[2])), sprite(monName(o.order[3]))), "Back"),
+        h("div", { class: "pct" }, Math.round(o.p * 100) + "%", h("small", {}, k === 0 ? "model's pick" : "option " + (k + 1)))))));
+  }
+  return out;
+}
+
+function startBattle(order) {
+  S.brought = order.slice(0, 4);
+  S.turn = 1;
+  S.me = { active: [order[0], order[1]], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false] };
+  S.foe = { active: ["", ""], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false], seen: [] };
+  S.field = { weather: "", weather_since: 1, terrain: "", terrain_since: 1, trickroom: 0, me: {}, opp: {} };
+  S.result = null; S.step = "battle"; save(); render(); window.scrollTo(0, 0);
+}
+
+function hpBlock(get, set, foe) {
+  const v = get();
+  const lab = h("b", {}, v + "%");
+  const bar = h("i", { style: `width:${v}%;background:${hpColor(v)}` });
+  return [h("div", { class: "hp" },
+    h("input", { type: "range", min: 0, max: 100, step: 1, value: v,
+      oninput: e => { const x = +e.target.value; lab.textContent = x + "%"; bar.style.width = x + "%"; bar.style.background = hpColor(x); set(x, false); },
+      onchange: e => { set(+e.target.value, true); } }), lab),
+    h("div", { class: "hpbar" }, bar)];
+}
+
+function statusSel(get, set) {
+  return h("select", { class: "mini", onchange: e => { set(e.target.value); save(); } },
+    STATUS.map(([k, t]) => h("option", { value: k, selected: get() === k }, k ? t : "No status")));
+}
+
+function boostsBlock(obj) {
+  return h("div", { class: "boosts" }, BOOSTS.map(([k, t]) => {
+    const b = h("b", {}, fmtB(obj[k] || 0));
+    const step = d => () => { obj[k] = Math.max(-6, Math.min(6, (obj[k] || 0) + d)); if (!obj[k]) delete obj[k]; b.textContent = fmtB(obj[k] || 0); save(); };
+    return h("div", { class: "bst" }, h("span", {}, t), h("span", { class: "st" }, h("button", { onclick: step(-1) }, "−"), b, h("button", { onclick: step(1) }, "+")));
+  }));
+}
+const fmtB = v => (v > 0 ? "+" : "") + v;
+
+function myActive(slot) {
+  const i = S.me.active[slot];
+  const opts = S.brought.filter(j => j === i || !S.me.active.includes(j));
+  const m = i != null ? meMon(i) : null;
+  const info = i != null ? S.mons[i] : null;
+  const anyMega = S.brought.some(j => S.me.mons[j] && S.me.mons[j].mega);
+  return h("div", { class: "act you" },
+    S.me.since[slot] === S.turn && S.turn > 1 ? h("span", { class: "badge" }, "NEW") : null,
+    h("select", { onchange: e => { const v = e.target.value === "" ? null : +e.target.value; S.me.active[slot] = v; S.me.since[slot] = S.turn; S.me.boosts[slot] = {}; S.me.protected[slot] = false; save(); render(); } },
+      h("option", { value: "" }, "— empty —"),
+      opts.map(j => h("option", { value: j, selected: j === i }, S.mons[j].species))),
+    sprite(info ? (m.mega && info.megaSpecies ? info.megaSpecies : info.species) : "", "big"),
+    m ? [
+      hpBlock(() => m.hp, (x, re) => { m.hp = x; save(); if (re) render(); }),
+      h("div", { class: "chips" },
+        info.canMega ? h("button", { class: "chip" + (m.mega ? " on you" : ""), disabled: !m.mega && anyMega, onclick: () => { m.mega = !m.mega; save(); render(); } }, "Mega") : null,
+        h("button", { class: "chip" + (S.me.protected[slot] ? " on you" : ""), onclick: () => { S.me.protected[slot] = !S.me.protected[slot]; save(); render(); } }, "Protected")),
+      statusSel(() => m.status, v => m.status = v),
+      h("details", {}, h("summary", {}, "Stat changes"), boostsBlock(S.me.boosts[slot]),
+        h("button", { class: "chip" + (S.me.since[slot] === S.turn ? " on" : ""), style: "margin-top:8px", onclick: () => { S.me.since[slot] = S.me.since[slot] === S.turn ? 1 : S.turn; save(); render(); } }, "Came in this turn"))
+    ] : h("div", { class: "hint" }, "Pick who's out"));
+}
+
+function foeActive(slot) {
+  const sp = S.foe.active[slot];
+  const m = sp ? foeMon(sp) : null;
+  const opts = S.opp.filter(Boolean).filter(x => x === sp || !S.foe.active.includes(x));
+  return h("div", { class: "act foe" },
+    S.foe.since[slot] === S.turn && S.turn > 1 ? h("span", { class: "badge" }, "NEW") : null,
+    h("select", { onchange: e => { const v = e.target.value; S.foe.active[slot] = v; S.foe.since[slot] = S.turn; S.foe.boosts[slot] = {}; S.foe.protected[slot] = false; if (v && !S.foe.seen.includes(v)) S.foe.seen.push(v); save(); render(); } },
+      h("option", { value: "" }, "— empty —"),
+      opts.map(x => h("option", { value: x, selected: x === sp }, x))),
+    sprite(sp ? (m.mega ? megaName(sp, m.item) : sp) : "", "big"),
+    m ? [
+      hpBlock(() => m.hp, (x, re) => { m.hp = x; save(); if (re) render(); }, true),
+      h("div", { class: "chips" },
+        h("button", { class: "chip" + (m.mega ? " on foe" : ""), onclick: () => { m.mega = !m.mega; save(); render(); } }, "Mega"),
+        h("button", { class: "chip" + (S.foe.protected[slot] ? " on foe" : ""), onclick: () => { S.foe.protected[slot] = !S.foe.protected[slot]; save(); render(); } }, "Protected")),
+      statusSel(() => m.status, v => m.status = v),
+      h("details", {}, h("summary", {}, "Moves, item, stats"),
+        h("div", { class: "hint", style: "margin:2px 0" }, "Moves you've seen"),
+        m.moves.map((mv, k) => h("input", { class: "mini", list: "dl-moves-" + toID(sp), value: mv, placeholder: "Move " + (k + 1), onchange: e => { m.moves[k] = e.target.value.trim(); save(); } })),
+        h("datalist", { id: "dl-moves-" + toID(sp) }, ((DEX && DEX.sets[sp] && DEX.sets[sp].moves) || []).map(x => h("option", { value: x }))),
+        h("input", { class: "mini", list: "dl-items", value: m.item, placeholder: "Item (if known)", onchange: e => { m.item = e.target.value.trim(); save(); } }),
+        h("input", { class: "mini", value: m.ability, placeholder: "Ability (if known)", onchange: e => { m.ability = e.target.value.trim(); save(); } }),
+        boostsBlock(S.foe.boosts[slot]),
+        h("button", { class: "chip" + (S.foe.since[slot] === S.turn ? " on" : ""), style: "margin-top:8px", onclick: () => { S.foe.since[slot] = S.foe.since[slot] === S.turn ? 1 : S.turn; save(); render(); } }, "Came in this turn"))
+    ] : h("div", { class: "hint" }, "Pick who's out"));
+}
+
+function megaName(sp, item) {
+  const id = toID(sp);
+  const c = (DEX ? DEX.all_species : []).filter(n => toID(n).startsWith(id + "mega"));
+  if (c.length > 1 && item) { const t = toID(item).slice(-1); const f = c.find(n => toID(n).endsWith("mega" + t)); if (f) return f; }
+  return c.sort((a, b) => a.length - b.length)[0] || sp + "-Mega";
+}
+
+function benchMe() {
+  const rest = S.brought.filter(j => !S.me.active.includes(j));
+  if (!rest.length) return null;
+  return h("div", { class: "bench" }, rest.map(j => { const m = meMon(j); return h("div", { class: "bmon" + (m.hp <= 0 ? " fnt" : "") },
+    sprite(S.mons[j].species), h("div", { class: "nm" }, S.mons[j].species),
+    h("input", { type: "range", min: 0, max: 100, value: m.hp, onchange: e => { m.hp = +e.target.value; save(); render(); } }),
+    h("div", { class: "sub" }, m.hp <= 0 ? "fainted" : m.hp + "%")); }));
+}
+function benchFoe() {
+  const rest = S.foe.seen.filter(x => !S.foe.active.includes(x));
+  if (!rest.length) return h("div", { class: "hint" }, "Pokémon you've seen switch out show up here.");
+  return h("div", { class: "bench" }, rest.map(x => { const m = foeMon(x); return h("div", { class: "bmon" + (m.hp <= 0 ? " fnt" : "") },
+    sprite(x), h("div", { class: "nm" }, x),
+    h("input", { type: "range", min: 0, max: 100, value: m.hp, onchange: e => { m.hp = +e.target.value; save(); render(); } }),
+    h("div", { class: "sub" }, m.hp <= 0 ? "fainted" : m.hp + "%")); }));
+}
+
+function fieldView() {
+  const F = S.field;
+  const one = (key, val, label) => h("button", { class: "chip" + (F[key] === val ? " on" : ""), onclick: () => { F[key] = F[key] === val ? "" : val; F[key + "_since"] = S.turn; save(); render(); } }, label);
+  const tog = (obj, key, label, cls) => h("button", { class: "chip" + (obj[key] ? " on " + cls : ""), onclick: () => { obj[key] = obj[key] ? 0 : S.turn; save(); render(); } }, label);
+  const sideChips = (obj, cls) => [tog(obj, "tailwind", "Tailwind", cls), tog(obj, "reflect", "Reflect", cls), tog(obj, "lightscreen", "Light Screen", cls), tog(obj, "auroraveil", "Aurora Veil", cls)];
+  return h("div", { class: "card fieldrow" },
+    h("h2", {}, "Field"),
+    h("div", { class: "lab" }, "Weather"), h("div", { class: "chips" }, one("weather", "sun", "☀ Sun"), one("weather", "rain", "☂ Rain"), one("weather", "sand", "Sand"), one("weather", "snow", "❄ Snow")),
+    h("div", { class: "lab" }, "Terrain"), h("div", { class: "chips" }, one("terrain", "electric", "Electric"), one("terrain", "grassy", "Grassy"), one("terrain", "psychic", "Psychic"), one("terrain", "misty", "Misty"),
+      h("button", { class: "chip" + (F.trickroom ? " on" : ""), onclick: () => { F.trickroom = F.trickroom ? 0 : S.turn; save(); render(); } }, "Trick Room")),
+    h("div", { class: "lab", style: "color:var(--foe)" }, "Their side"), h("div", { class: "chips" }, sideChips(F.opp, "foe")),
+    h("div", { class: "lab", style: "color:var(--you)" }, "Your side"), h("div", { class: "chips" }, sideChips(F.me, "you")));
+}
+
+function battleView() {
+  return [
+    h("div", { class: "turnbar" },
+      h("button", { onclick: () => { if (S.turn > 1) { S.turn--; save(); render(); } } }, "−"),
+      h("div", { style: "text-align:center" }, h("div", { class: "hint", style: "margin:0" }, "Turn"), h("b", {}, S.turn)),
+      h("button", { onclick: () => { S.turn++; save(); render(); } }, "+")),
+    h("div", { class: "sect foe" }, h("span", { class: "dot" }), "Opponent"),
+    h("div", { class: "duo" }, foeActive(0), foeActive(1)),
+    h("div", { style: "margin-top:8px" }, benchFoe()),
+    fieldView(),
+    h("div", { class: "sect you" }, h("span", { class: "dot" }), "You"),
+    h("div", { class: "duo" }, myActive(0), myActive(1)),
+    h("div", { style: "margin-top:8px" }, benchMe()),
+    error ? h("div", { class: "err" }, error) : null,
+    h("div", { class: "foot" }, "Advice from the Miku L4 model (trained on Reg M-C). It only knows what you enter: no move history or PP. Sprites: Pokémon Showdown."),
+  ];
+}
+
+function apiState() {
+  const seen = [...new Set([...S.foe.seen, ...S.foe.active.filter(Boolean)])];
+  const mons = seen.map(sp => { const m = foeMon(sp); return { species: sp, hp: m.hp, status: m.status, mega: m.mega, item: m.item, ability: m.ability, moves: m.moves.filter(Boolean) }; });
+  const me = {};
+  for (const j of S.brought) me[j] = meMon(j);
+  return {
+    turn: S.turn, opp_species: S.opp.filter(Boolean),
+    me: { brought: S.brought, active: S.me.active, since: S.me.since, mons: me, boosts: S.me.boosts, protected: S.me.protected },
+    opp: { mons, active: S.foe.active.map(sp => sp ? seen.indexOf(sp) : null), since: S.foe.since, boosts: S.foe.boosts, protected: S.foe.protected },
+    field: S.field,
+  };
+}
+
+function goTurn() {
+  run(async () => {
+    if (S.me.active.every(i => i == null)) throw new Error("Pick your active Pokémon first.");
+    if (S.foe.active.every(x => !x)) throw new Error("Pick their active Pokémon first.");
+    const st = apiState();
+    S.result = await api("/api/turn", { team: S.teamText, state: st });
+    S.result.turn = S.turn;
+  });
+}
+
+function pickLines(lines) {
+  return lines.map(l => {
+    const me = S.mons[l.mon];
+    const meSp = me ? ((S.me.mons[l.mon] || {}).mega || l.mega) && me.megaSpecies ? me.megaSpecies : me.species : l.species;
+    let tgtImg = null;
+    if (l.kind === "move" && l.target_side === "opp") tgtImg = sprite(S.foe.active[l.target_slot]);
+    if (l.kind === "move" && l.target_side === "me") tgtImg = sprite(monName(S.me.active[l.target_slot]));
+    if (l.kind === "switch") tgtImg = sprite(monName(l.to));
+    return h("div", { class: "pl" }, sprite(meSp), h("span", { class: "ar" }, "→"),
+      h("div", { class: "tx" }, l.mega ? h("span", { class: "mega" }, "Mega + ") : null,
+        l.kind === "move" ? l.move : l.kind === "switch" ? "Switch out" : l.text,
+        h("small", {}, l.kind === "move" ? (l.target ? "into " + l.target : "no target needed") : l.kind === "switch" ? "bring in " + monName(l.to) : "")),
+      h("div", { style: "margin-left:auto" }, tgtImg));
+  });
+}
+
+function sheetView() {
+  const R = S.result;
+  if (!R || S.step !== "battle") return null;
+  const close = () => { S.result = null; save(); render(); };
+  const best = R.best && R.best.lines ? R.best : (R.options[0] || null);
+  const bestP = R.options.find(o => best && o.choice === best.choice);
+  return h("div", { class: "sheet", onclick: e => { if (e.target.classList.contains("sheet")) close(); } },
+    h("div", { class: "in" },
+      h("div", { class: "grab" }),
+      h("h2", { style: "margin:0 0 4px" }, "Turn " + R.turn + ": do this"),
+      h("div", { class: "hint", style: "margin:0" }, R.best && R.best.searched ? "Checked with a short search over likely replies." : "The model's first choice."),
+      best ? h("div", { class: "pick best" }, pickLines(best.lines),
+        bestP ? h("div", {}, h("div", { class: "bar" }, h("i", { style: `width:${Math.round(bestP.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(bestP.p * 100) + "% model confidence")) : null) : null,
+      R.options.filter(o => !best || o.choice !== best.choice).length ? h("div", { class: "sect", style: "color:var(--muted)" }, "Other options") : null,
+      R.options.filter(o => !best || o.choice !== best.choice).map(o => h("div", { class: "pick" }, pickLines(o.lines),
+        h("div", { class: "bar" }, h("i", { style: `width:${Math.round(o.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(o.p * 100) + "%"))),
+      h("button", { class: "btn", onclick: () => { S.result = null; S.turn++; S.me.protected = [false, false]; S.foe.protected = [false, false]; save(); render(); window.scrollTo(0, 0); } }, "Next turn"),
+      h("button", { class: "btn ghost", onclick: close }, "Back")));
+}
+
+function dockView() {
+  if (S.step !== "battle") return null;
+  return h("button", { class: "btn", onclick: goTurn }, busy ? h("span", { class: "spin" }) : "Go · best move");
+}
+
+function render() {
+  const nav = $("#nav"); nav.replaceChildren(...navView());
+  const app = $("#app");
+  const y = window.scrollY;
+  app.replaceChildren(...(S.step === "team" ? teamView() : S.step === "opp" ? previewView() : battleView()).flat().filter(Boolean));
+  $("#dock").replaceChildren(...[dockView()].filter(Boolean));
+  $("#sheet").replaceChildren(...[sheetView()].filter(Boolean));
+  window.scrollTo(0, y);
+}
+
+$("#reset").onclick = () => {
+  if (!confirm("Start a new game? Your team stays.")) return;
+  const keep = { teamText: S.teamText, mons: S.mons, quick: S.quick };
+  S = Object.assign(fresh(), keep, { step: S.mons ? "opp" : "team" }); save(); render();
+};
+
+(async () => {
+  render();
+  try {
+    DEX = await api("/api/dex");
+    $("#dl-species").replaceChildren(...DEX.species.map(s => h("option", { value: s })));
+    $("#dl-items").replaceChildren(...DEX.items.map(s => h("option", { value: s })));
+  } catch (e) { error = "Couldn't load the Pokédex: " + e.message; }
+  render();
+})();
+</script>
+</body>
+</html>

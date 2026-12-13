@@ -247,6 +247,26 @@ accepts challenges from `--only-from` and never plays on the ladder. Public
 Showdown was not an option from the development machine: its main server
 locked that cloud address as a proxy.
 
+### Move advisor: the model's pick for a game you play elsewhere
+
+`scripts/advisor_server.py` serves a phone-first page (`web/advisor.html`):
+paste your six (Showdown export, or pick six species to use common sets),
+type the opponent's six at team preview and press Go for the four to bring
+and the two to lead. Then each turn set the actives, HP, status, Mega, stat
+changes, Protect and the field, and press Go for both slots' moves and
+targets (the policy's top three with their probabilities, plus a short
+search). Sprites load from Pokémon Showdown's sprite server.
+
+    python scripts/advisor_server.py --checkpoint play.pt --port 8001
+
+`vgc_ai/advisor.py` rebuilds the typed state as the Showdown text a player
+would have seen and feeds it to a `ChannelSession`, so the model reads it as
+it reads a live game (checked against real engine games: same picks on
+turn 1, close on later turns). It knows only what is typed in: no move
+history or PP used, and a field effect counts from the turn it was switched
+on in the page. The model was trained on Reg M-C; the page uses Reg M-D's
+rules.
+
 ## Fair play
 
 Bots on the public Showdown ladder may break Showdown's rules; openVGCengine,
