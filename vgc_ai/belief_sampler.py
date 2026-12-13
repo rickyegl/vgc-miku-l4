@@ -10,7 +10,9 @@ hypothetical opponent teams and turn each into a determinised battle with
    and a revealed Tera type / Mega.
 2. **Prior.** Each set is drawn from the per-species usage prior
    (`data/usage_priors/regmc_priors.json`), weighted by how many revealed
-   moves it already has; missing revealed moves replace unrevealed ones.
+   moves it already has; missing revealed moves replace unrevealed ones. A species the priors
+   lack (one only a newer regulation allows) draws from pikapro's
+   random-battle sets for it in the battle's format instead.
 3. **Speed constraints.** From the log of turns played, every pair of
    moves of equal priority between one of our Pokemon and one of theirs,
    with no Trick Room, Tailwind, weather, paralysis or Speed change that
@@ -251,14 +253,46 @@ def _facts_of_turn(moves, me, tainted, own, moveinfo):
     return facts
 
 
+def _one_mon_format(fmt: str) -> str:
+    """`fmt` with teams of one Pokemon, so pikapro's generator draws single sets."""
+    return fmt.split("@@@")[0] + "@@@Min Team Size = 1, Max Team Size = 1, Picked Team Size = 1"
+
+
 class BeliefSampler:
+    FALLBACK_SETS = 8  # random-battle sets drawn per species the priors lack
+
     def __init__(self, priors: Priors | None = None, oversample: int = 4, seed: int = 0):
         self.priors = priors or Priors()
         self.oversample = oversample
         self.rng = random.Random(seed)
+        self.fmt = FORMAT
+        self._fallback: dict[tuple[str, str], list[dict]] = {}
+        self.fallback_species: set[str] = set()  # species drawn from the fallback so far
+
+    def _random_sets(self, species: str) -> list[dict]:
+        """Sets for a species the usage priors lack (a newer regulation's):
+        pikapro's random-battle sets for it in this format, equally weighted."""
+        key = (self.fmt.split("@@@")[0], T.to_id(species))
+        if key not in self._fallback:
+            out = []
+            try:
+                import pikapro
+
+                gen = pikapro.RandomTeams(_one_mon_format(self.fmt), "sets", team_size=1, species=[species])
+                for i in range(self.FALLBACK_SETS):
+                    for st in T.parse_team(gen.team(i)):
+                        out.append({**st, "w": 1.0})
+            except (ValueError, RuntimeError, ImportError):
+                out = []
+            self._fallback[key] = out
+        return self._fallback[key]
 
     def _sample_set(self, m: FoeMon) -> dict:
         cands = self.priors.sets(m.species)
+        if not cands:
+            cands = self._random_sets(m.species)
+            if cands:
+                self.fallback_species.add(m.species)
         rev = set(m.revealed_moves)
         if cands:
             w = [c["w"] * (1.0 + 4.0 * len(rev & {T.to_id(x) for x in c["moves"]})) for c in cands]
@@ -300,6 +334,8 @@ class BeliefSampler:
         return aid
 
     def sample_teams(self, battle, side: int, k: int) -> list[str]:
+        fmt = getattr(battle, "format", None)
+        self.fmt = fmt if isinstance(fmt, str) else FORMAT
         mons = foe_knowledge(battle, side)
         if len(mons) < 2:
             return []

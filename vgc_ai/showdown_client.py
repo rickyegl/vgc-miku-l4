@@ -154,6 +154,28 @@ class SearchPlayer:
         return out
 
 
+def _to_id(text: str | None) -> str:
+    import re
+
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _challenges(line: str, me: str | None) -> dict[str, str]:
+    """Challenges to `me` in a server line: {challenger: format}.
+
+    Older servers list them in `|updatechallenges|`; current ones send a PM
+    `|pm| sender| receiver|/challenge FORMAT|...` (an empty format cancels).
+    """
+    if line.startswith("|updatechallenges|"):
+        return dict(json.loads(line.split("|", 2)[2]).get("challengesFrom", {}))
+    parts = line.split("|")
+    if len(parts) > 4 and parts[4].startswith("/challenge ") and _to_id(parts[3]) == _to_id(me):
+        cfmt = parts[4][len("/challenge "):].strip()
+        if cfmt:
+            return {parts[2].strip().lstrip("+%@*&#~ "): cfmt}
+    return {}
+
+
 def new_session(team: str | None, username: str | None, fmt: str = FORMAT):
     import pikapro.rl as rl
 
@@ -168,13 +190,14 @@ class RoomHandler:
     team: str | None
     username: str | None
     room: str = ""
+    fmt: str = FORMAT
     sess: object = None
     result: str | None = None
     log: list = field(default_factory=list)
 
     def handle(self, lines: list[str]) -> list[str]:
         if self.sess is None:
-            self.sess = new_session(self.team, self.username)
+            self.sess = new_session(self.team, self.username, self.fmt)
         out = []
         for line in lines:
             if not line.startswith("|"):
@@ -202,13 +225,20 @@ class RoomHandler:
 
 
 class ShowdownClient:
-    def __init__(self, uri: str, username: str, player: PolicyPlayer | SearchPlayer, team: str | list[str], fmt: str = FORMAT):
+    def __init__(self, uri: str, username: str, player: PolicyPlayer | SearchPlayer, team: str | list[str] | None,
+                 fmt: str = FORMAT, team_maker=None, only_from: str | None = None):
         host = urlparse(uri).hostname
         if host not in LOCAL_HOSTS:
             raise SystemExit(f"refusing {uri}: this client plays on a local server only")
-        # One team, or one team per game (a schedule shared with the opponent, benchmarks/oss/pair_schedule.py).
+        # One team, or one team per game (a schedule shared with the opponent, benchmarks/oss/pair_schedule.py),
+        # or `team_maker(game_index, fmt)` for a fresh team before every game (--random-team).
+        self.team_maker = team_maker
+        self.games_started = 0
+        if team is None:
+            team = team_maker(0, fmt)
         self.teams = [team] if isinstance(team, str) else list(team)
         self.uri, self.username, self.player, self.team, self.fmt = uri, username, player, self.teams[0], fmt
+        self.only_from = only_from  # accept challenges from this user only (to_id), when set
         self.rooms: dict[str, RoomHandler] = {}
         self.results: list[dict] = []
         self.log_dir: str | None = None  # save each battle's protocol log here when set
@@ -226,7 +256,7 @@ class ShowdownClient:
             async def next_game():
                 nonlocal started
                 if challenge and started < games:
-                    self.team = self.teams[started % len(self.teams)]
+                    self.team = self._team_for(started)
                     started += 1
                     await send(f"|/utm {self._packed()}")
                     await send(f"|/challenge {challenge}, {self.fmt}")
@@ -244,9 +274,19 @@ class ShowdownClient:
                             await send(f"|/trn {self.username},0,")
                         elif ln.startswith("|updateuser|") and ln.split("|")[2].strip().lstrip(" ") == self.username:
                             await next_game()
-                        elif ln.startswith("|updatechallenges|") and accept:
-                            ch = json.loads(ln.split("|", 2)[2]).get("challengesFrom", {})
-                            for who in ch:
+                        elif accept and (ln.startswith("|updatechallenges|") or ln.startswith("|pm|")):
+                            ch = _challenges(ln, self.username)
+                            for who, cfmt in ch.items():
+                                if self.only_from and _to_id(who) != _to_id(self.only_from):
+                                    await send(f"|/reject {who}")
+                                    continue
+                                if not self._accepts(cfmt):
+                                    print(f"rejecting {who}: format {cfmt} is not {self.fmt}", flush=True)
+                                    await send(f"|/reject {who}")
+                                    continue
+                                self.fmt = cfmt or self.fmt
+                                self.team = self._team_for(self.games_started)
+                                self.games_started += 1
                                 await send(f"|/utm {self._packed()}")
                                 await send(f"|/accept {who}")
                     continue
@@ -254,7 +294,7 @@ class ShowdownClient:
                     continue
                 h = self.rooms.get(room)
                 if h is None:
-                    h = self.rooms[room] = RoomHandler(self.player, self.team, self.username, room=room)
+                    h = self.rooms[room] = RoomHandler(self.player, self.team, self.username, room=room, fmt=self.fmt)
                 for msg in h.handle(body):
                     if msg.startswith("error:"):
                         print(room, msg[6:], flush=True)
@@ -274,6 +314,23 @@ class ShowdownClient:
                         done.set()
                         break
                     await next_game()
+
+    def _team_for(self, i: int) -> str:
+        if self.team_maker is not None:
+            return self.team_maker(i, self.fmt)
+        return self.teams[i % len(self.teams)]
+
+    def _accepts(self, cfmt: str | None) -> bool:
+        """A challenge in this client's format (its base id and team size rules)."""
+        if not cfmt:
+            return True
+        from . import teams as T
+
+        def size_rules(f):
+            rules = f.split("@@@", 1)[1] if "@@@" in f else ""
+            return sorted(_to_id(r) for r in rules.split(",") if r.strip())
+
+        return _to_id(T.base_format(cfmt)) == _to_id(T.base_format(self.fmt)) and size_rules(cfmt) == size_rules(self.fmt)
 
     def _packed(self) -> str:
         import pikapro
@@ -314,8 +371,22 @@ def main():
     ap.add_argument("--pairs", type=int, default=50)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--save-logs", default=None, help="directory for each battle's protocol log")
+    ap.add_argument("--format", default=FORMAT, help="Showdown format id (custom team-size rules are added for --team-size)")
+    ap.add_argument("--team-size", type=int, default=6, help="Pokemon per team: 6 (bring 6 pick 4) or 4 (2+2)")
+    ap.add_argument("--random-team", action="store_true", help="a fresh random legal team before every game")
+    ap.add_argument("--random-preset", choices=("champions", "pool"), default="champions")
+    ap.add_argument("--only-from", default=None, help="with --accept: accept challenges from this user only")
     args = ap.parse_args()
-    if args.pool:
+    from . import teams as T
+
+    fmt = T.sized_format(args.format, args.team_size)
+    team_maker = None
+    if args.random_team:
+        def team_maker(i, f, _seed=args.seed, _preset=args.random_preset):
+            return T.random_team(T.base_format(f), size=args.team_size, preset=_preset, seed=_seed * 100_003 + i)
+
+        team = None
+    elif args.pool:
         import sys
 
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "oss"))
@@ -336,7 +407,7 @@ def main():
         player = SearchPlayer(net, scfg, greedy=not args.sample, device=args.device, seed=args.seed)
     else:
         player = PolicyPlayer(net, greedy=not args.sample, device=args.device, seed=args.seed)
-    client = ShowdownClient(args.uri, args.username, player, team)
+    client = ShowdownClient(args.uri, args.username, player, team, fmt=fmt, team_maker=team_maker, only_from=args.only_from)
     client.log_dir = args.save_logs
     asyncio.run(client.run(args.challenge, args.games, accept=args.accept))
     out = Path(args.out)

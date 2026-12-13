@@ -38,13 +38,14 @@ vgc_ai/
   model.py            entity Transformer, autoregressive 2v2 head, team-preview head
   policy.py           two-stage sampling and log-probs for the factored action space
   ppo_league.py       PPO league trainer (75% latest / 25% PFSP, KL magnet, snapshots)
-  teams.py            Showdown export parse and format
+  teams.py            Showdown export parse and format; random legal teams; team-size formats
   battle_adapter.py   the policy on a single pikapro.Battle (row <-> position actions)
   belief_sampler.py   K hypothetical foe teams consistent with what was revealed
   nash_search.py      payoff matrix over determinised worlds, RM+ solve, 85/15 mix
   agents.py           raw, search and built-in agents, mirrored matches, Wilson CI
   showdown_client.py  policy or search over the Showdown protocol (local server only)
 scripts/
+  play_vs_ai.py                         play your team against the AI, or stress-test it
   parity_fuzz.py, bench_env.py          Phase 0 gates
   check_compile.py                      Phase 1 compile gate
   build_team_pool.py, check_team_leakage.py, build_usage_priors.py, train_bc.py   Phase 2
@@ -197,6 +198,34 @@ python benchmarks/run_oss_gauntlet.py --checkpoint runs/l4/latest.pt --external 
 ```
 
 `showdown_client.py` refuses any server other than localhost.
+
+## Play your team against the AI (2+2 or 6)
+
+Export your team as text (pokemon-zone.com or Showdown's teambuilder) into
+`my_team.txt`. A team of 4 plays 2+2: two active, two in back, no picking at
+preview. A team of 6 plays the regular bring 6 pick 4. The AI gets a fresh
+random team legal in the newest Champions regulation pikapro knows (Reg M-D
+in the pinned engine) every game.
+
+```bash
+python scripts/play_vs_ai.py --my-team my_team.txt --cli          # play in the terminal
+python scripts/play_vs_ai.py --my-team my_team.txt --showdown --start-server  # in a browser, localhost:8000
+python scripts/play_vs_ai.py --my-team my_team.txt --sim 200      # win rate, by lead pair, top threats
+```
+
+`--random-preset pool` draws the AI's sets from a team pool instead, and
+`--checkpoint` points at the model (checkpoints aren't in the repo).
+
+Champions VGC requires 6 Pokémon, so teams of 4 use Showdown's own custom
+rules: `gen9championsvgc2026regmd@@@!! Min Team Size = 4, Max Team Size = 4`.
+The engine reads them (`engine_rs/patches/team_size_core.rs`), and a Showdown
+server takes the same id in a challenge. The action space doesn't change:
+team preview keeps its 360 orders, with the 24 orders of positions 1-4 legal.
+The model was trained on Reg M-C, so Reg M-D's new Pokémon and items (38
+species, Basculegion among them; Choice Band, Choice Specs, Assault Vest and
+more) are ones it never saw in training. The belief sampler draws sets for
+species missing from the Reg M-C usage priors from pikapro's random-battle
+sets.
 
 ## Fair play
 

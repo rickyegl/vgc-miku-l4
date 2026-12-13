@@ -176,3 +176,52 @@ edit(
     BMARK,
 )
 print("bridge patched", root)
+
+# ---- team size rules (2+2: teams of 4) ---------------------------------------
+TMARK = "vgc-miku-l4 patch: team size rules"
+fmt_rs = root / "crates" / "pikapro" / "src" / "format.rs"
+text = fmt_rs.read_text()
+if TMARK not in text:
+    fmt_rs.write_text(text.rstrip("\n") + "\n" + (patches / "team_size_core.rs").read_text())
+# Python ids: `format@@@Min Team Size = 4, Max Team Size = 4`.
+edit(
+    root / "crates" / "pikapro-py" / "src" / "game.rs",
+    [("pub fn format_by_id(id: &str) -> Result<Format, String> {\n",
+      "pub fn format_by_id(id: &str) -> Result<Format, String> {\n"
+      "    // vgc-miku-l4 patch: team size rules\n"
+      "    if let Some((base, rules)) = id.split_once(\"@@@\") {\n"
+      "        return format_by_id(base)?.with_team_size_rules(rules, true);\n"
+      "    }\n")],
+    TMARK,
+)
+# A Showdown challenge's team size rules, for ChannelSession.
+edit(
+    root / "crates" / "pikapro-protocol" / "src" / "channel" / "mod.rs",
+    [("    found.map(|f| ShowdownFormat { best_of: custom_best_of.or(f.best_of), ..f })\n",
+      "    // vgc-miku-l4 patch: team size rules\n"
+      "    let found = found.and_then(|f| Some(ShowdownFormat { format: f.format.with_team_size_rules(rules, false).ok()?, ..f }));\n"
+      "    found.map(|f| ShowdownFormat { best_of: custom_best_of.or(f.best_of), ..f })\n")],
+    TMARK,
+)
+# The validator checks the team size the format's rules give.
+edit(
+    root / "crates" / "pikapro-validate" / "src" / "lib.rs",
+    [("        Some(v) => {\n            let validator = Validator::new(v);\n",
+      "        Some(mut v) => {\n"
+      "            // vgc-miku-l4 patch: team size rules\n"
+      "            v.min_team_size = v.min_team_size.min(format.team_size.0.max(1));\n"
+      "            v.max_team_size = v.max_team_size.min(format.team_size.1);\n"
+      "            let validator = Validator::new(v);\n")],
+    TMARK,
+)
+# And so does the random team generator.
+edit(
+    root / "crates" / "pikapro-teams" / "src" / "lib.rs",
+    [("        let vformat = ValidationFormat::for_format(format).ok_or_else(|| Error::UnknownFormat(format.id.to_owned()))?;\n",
+      "        let mut vformat = ValidationFormat::for_format(format).ok_or_else(|| Error::UnknownFormat(format.id.to_owned()))?;\n"
+      "        // vgc-miku-l4 patch: team size rules\n"
+      "        vformat.min_team_size = vformat.min_team_size.min(format.team_size.0.max(1));\n"
+      "        vformat.max_team_size = vformat.max_team_size.min(format.team_size.1);\n")],
+    TMARK,
+)
+print("team size rules patched", root)

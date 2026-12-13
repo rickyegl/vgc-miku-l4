@@ -94,9 +94,9 @@ class GameResult:
     reason: str
 
 
-def play(a: Agent, b: Agent, team_a: str, team_b: str, seed: int, max_turns: int = 100) -> GameResult:
-    """One game, `a` as p1 with `team_a`, `b` as p2 with `team_b`."""
-    battle = pikapro.Battle(FORMAT, (team_a, team_b), seed=seed)
+def play(a: Agent, b: Agent, team_a: str, team_b: str, seed: int, max_turns: int = 100, fmt: str = FORMAT) -> GameResult:
+    """One game, `a` as p1 with `team_a`, `b` as p2 with `team_b`, in `fmt`."""
+    battle = pikapro.Battle(fmt, (team_a, team_b), seed=seed)
     agents = (a, b)
     a.start(battle, 0, team_a, seed)
     b.start(battle, 1, team_b, seed + 1)
@@ -117,16 +117,16 @@ def play(a: Agent, b: Agent, team_a: str, team_b: str, seed: int, max_turns: int
     return GameResult(int(w) if w is not None else -1, int(battle.turn), reason)
 
 
-def mirrored_match(a: Agent, b: Agent, team_x: str, team_y: str, seed: int, max_turns: int = 100):
+def mirrored_match(a: Agent, b: Agent, team_x: str, team_y: str, seed: int, max_turns: int = 100, fmt: str = FORMAT):
     """Two games, teams swapped; returns `a`'s score in each (1 win, 0.5 tie, 0 loss)."""
     out = []
     for k, (ta, tb) in enumerate(((team_x, team_y), (team_y, team_x))):
         # Alternate seats too, so neither agent is always p1.
         if k == 0:
-            r = play(a, b, ta, tb, seed, max_turns)
+            r = play(a, b, ta, tb, seed, max_turns, fmt)
             score = 1.0 if r.winner == 0 else 0.0 if r.winner == 1 else 0.5
         else:
-            r = play(b, a, tb, ta, seed, max_turns)
+            r = play(b, a, tb, ta, seed, max_turns, fmt)
             score = 1.0 if r.winner == 1 else 0.0 if r.winner == 0 else 0.5
         out.append((score, r))
     return out
