@@ -632,19 +632,35 @@ pub fn to_battle(sess: &ChannelSession, seed: u64) -> Result<Game, String> {
         for slot in 0..n_active {
             let Some(tv) = pubs.slots[slot].transformed else { continue };
             let tpub = &tracker.sides[tv.side.index()];
-            let Some(tslot) = (0..n_active).find(|&t| tpub.slots[t].row == Some(tv.row)) else { continue };
-            if !battle.bridge_transform((side, slot as u8), (tv.side, tslot as u8)) {
-                continue;
-            }
+            let tslot = (0..n_active).find(|&t| tpub.slots[t].row == Some(tv.row));
+            let done = tslot.is_some_and(|t| battle.bridge_transform((side, slot as u8), (tv.side, t as u8)));
+            // The target has left the field (or can't be copied now): our own
+            // Pokémon still gets the request's moves and the species' types.
             if side == me {
-                if let Some(pikapro_view::OwnMoves::Moves(ms)) = own.active.get(slot).copied().flatten().map(|a| a.moves) {
-                    let st = battle.bridge_state_mut();
-                    if let Some(mon) = st.side_mut(me).team.get_mut(slot) {
+                if !done {
+                    let types = dex.species(tv.species).types;
+                    if let Some(mon) = battle.bridge_state_mut().side_mut(me).team.get_mut(slot) {
+                        mon.types = types;
+                        mon.base_types = types;
+                    }
+                }
+                let req = own.active.get(slot).copied().flatten().map(|a| a.moves);
+                if let Some(mon) = battle.bridge_state_mut().side_mut(me).team.get_mut(slot) {
+                    match req {
                         // The request lists every copied move, in order.
-                        mon.moves = ms
-                            .iter()
-                            .map(|m| pikapro::state::MoveSlot { id: m.id, pp: m.pp, max_pp: m.max_pp, disabled: false, target: None })
-                            .collect();
+                        Some(pikapro_view::OwnMoves::Moves(ms)) => {
+                            mon.moves = ms
+                                .iter()
+                                .map(|m| pikapro::state::MoveSlot { id: m.id, pp: m.pp, max_pp: m.max_pp, disabled: false, target: None })
+                                .collect();
+                        }
+                        // Out of PP on every copied move: Struggle.
+                        Some(pikapro_view::OwnMoves::Struggle) => {
+                            for sl in mon.moves.iter_mut() {
+                                sl.pp = 0;
+                            }
+                        }
+                        _ => {}
                     }
                 }
             }
