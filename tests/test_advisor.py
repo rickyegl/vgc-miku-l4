@@ -52,3 +52,33 @@ def test_fainted_active_passes():
     res = adv.turn(own, _state(4, [1, 1], hp0=0), search=False)
     assert "error" not in res
     assert all(o["choice"].startswith("pass") for o in res["options"]), json.dumps(res)[:300]
+
+
+def test_switches_only_to_the_brought_back_line():
+    """`switch k` counts the request's list (actives, then the rest of the brought
+    four), so every legal switch names one of the two brought back-line Pokemon."""
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("advisor_server", Path(__file__).parents[1] / "scripts/advisor_server.py")
+    srv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(srv)
+
+    own = A.OwnTeam.build(pikapro.sample_team(A.FMT))
+    # Lead 0 + 4, back 5 + 2: the team order differs from the request order.
+    st = _state(2, [1, 1])
+    st["me"].update(brought=[0, 4, 5, 2], active=[0, 4], mons={})
+    assert A.request_order(st["me"]) == [0, 4, 5, 2]
+    sess, _ = A.turn_session(own, st)
+    legal = np.flatnonzero(np.asarray(sess.mask))
+    names = {own.mons[i]["details"].split(",")[0] for i in (5, 2)}
+    seen = set()
+    for idx in legal:
+        s2, _ = A.turn_session(own, st)
+        choice = s2.choice(int(idx))
+        for line in srv.describe(own, st, choice):
+            if line.get("kind") == "switch":
+                assert line["to"] in (5, 2), (choice, line)
+                assert line["text"].removeprefix("Switch to ") in names
+                seen.add(line["to"])
+    assert seen == {5, 2}

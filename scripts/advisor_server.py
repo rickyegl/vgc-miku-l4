@@ -96,7 +96,9 @@ def describe(own: A.OwnTeam, state: dict, choice: str) -> list[dict]:
         if not w or w[0] == "pass":
             continue
         elif w[0] == "switch":
-            j = int(w[1]) - 1
+            # `switch k` counts the move request's list (actives, then the rest of the
+            # brought four), not the team of six.
+            j = A.request_order(me)[int(w[1]) - 1]
             line.update(kind="switch", to=j, text=f"Switch to {own.mons[j]['details'].split(',')[0]}")
         elif w[0] == "move":
             k = int(w[1]) - 1

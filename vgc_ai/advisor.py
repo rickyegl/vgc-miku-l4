@@ -341,12 +341,20 @@ def _maxhp(mon: dict) -> int:
 FIRST_TURN_ONLY = {"fakeout", "firstimpression", "matblock"}
 
 
+def request_order(me: dict) -> list[int]:
+    """Team indices in the order the move request lists them: actives, then the rest
+    of the brought four. `switch k` in a choice means `request_order(me)[k - 1]`."""
+    brought = [i for i in me.get("brought", []) if i is not None][:4]
+    active = me.get("active", [None, None])
+    return [i for i in active if i is not None] + [i for i in brought if i not in active]
+
+
 def _move_request(own: OwnTeam, me: dict, fresh=(True, True)) -> dict:
     mine = me.get("mons", {})
     mstate = lambda i: mine.get(i, mine.get(str(i), {}))  # noqa: E731
     brought = [i for i in me.get("brought", []) if i is not None][:4]
     active = me.get("active", [None, None])
-    order = [i for i in active if i is not None] + [i for i in brought if i not in active]
+    order = request_order(me)
     any_mega = any(mstate(i).get("mega") for i in brought)
     pokemon, entries = [], []
     for i in order:
