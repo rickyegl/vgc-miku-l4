@@ -177,9 +177,11 @@ function sprite(name, cls = "") {
 }
 
 // ---------- state ----------
+// Default: C's in-game Team 2 with the most-used Reg M-D sets (Pokemon Zone / Pikalytics, Dec 2026).
+const DEFAULT_TEAM = "Charizard @ Charizardite Y\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Weather Ball\n- Solar Beam\n- Protect\n\nVenusaur @ Focus Sash\nAbility: Chlorophyll\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Leaf Storm\n- Sludge Bomb\n- Sleep Powder\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 29 HP / 14 Def / 23 SpD\nBold Nature\n- Trick Room\n- Helping Hand\n- Psychic\n- Protect\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Protect\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Hyper Beam\n- Detect\n- Quick Attack";
 const KEY = "miku-advisor-v1";
 const fresh = () => ({
-  step: "team", teamText: "", mons: null, quick: ["", "", "", "", "", ""],
+  step: "team", teamText: DEFAULT_TEAM, mons: null, quick: ["", "", "", "", "", ""],
   opp: ["", "", "", "", "", ""], preview: null, brought: [], turn: 1,
   me: { active: [null, null], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false] },
   foe: { active: ["", ""], since: [1, 1], mons: {}, boosts: [{}, {}], protected: [false, false], seen: [] },
@@ -187,6 +189,7 @@ const fresh = () => ({
   result: null,
 });
 let S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "null") || {});
+if (!S.teamDefaulted) { if (!S.mons) S.teamText = DEFAULT_TEAM; S.teamDefaulted = true; }
 let DEX = null, busy = false, error = "";
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
@@ -235,6 +238,7 @@ function teamView() {
     h("h2", {}, "Your six"),
     h("div", { class: "hint" }, "Paste your team from Showdown (Export), or tap in six species below to use common sets."),
     h("textarea", { placeholder: "Garchomp @ Garchompite\nAbility: Rough Skin\nLevel: 50\n...", oninput: e => { S.teamText = e.target.value; save(); } }, S.teamText),
+    h("div", { class: "chips" }, h("button", { class: "chip" + (S.teamText.trim() === DEFAULT_TEAM ? " on you" : ""), onclick: () => { S.teamText = DEFAULT_TEAM; save(); render(); } }, "Team 2 (default)")),
     h("div", { class: "hint", style: "margin-top:14px" }, "Quick pick"),
     h("div", { class: "grid6" }, S.quick.map((sp, i) => h("div", { class: "mon" },
       sprite(sp),
