@@ -43,7 +43,7 @@ vgc_ai/
   belief_sampler.py   K hypothetical foe teams consistent with what was revealed
   nash_search.py      payoff matrix over determinised worlds, RM+ solve, 85/15 mix
   agents.py           raw, search and built-in agents, mirrored matches, Wilson CI
-  showdown_client.py  raw policy over the Showdown protocol (local server only)
+  showdown_client.py  policy or search over the Showdown protocol (local server only)
 scripts/
   parity_fuzz.py, bench_env.py          Phase 0 gates
   check_compile.py                      Phase 1 compile gate
@@ -119,9 +119,18 @@ python scripts/bench_env.py --threads 1 4
 * **Search needs a full engine state.** `Battle.determinize` (our engine
   patch) swaps the opponent's hidden sets for sampled ones while keeping
   everything public, so search runs on any `pikapro.Battle`: local matches
-  and the gauntlet. A Showdown room gives only text, so
-  `showdown_client.py` plays the raw policy; search over Showdown would
-  need the battle state rebuilt from the room log.
+  and the gauntlet. A Showdown room gives only text, so the engine patch
+  `engine_rs/patches/bridge.rs` adds `ChannelSession.to_battle(seed)`: a
+  `Battle` rebuilt from what the room showed one player (our side exact
+  from the request, the opponent's from the public record, unknown sets
+  as placeholders that `determinize` then samples). `showdown_client.py
+  --search` runs NashSearch on it and falls back to the policy, counted,
+  if the rebuild fails or picks an action the room doesn't allow.
+  `tests/test_showdown_bridge.py`: over 120 replayed games the rebuilt
+  battle's legal actions and our tokens match the real battle's on more
+  than 99% of move turns, including Mega Evolution, weather, terrain,
+  Trick Room, Tailwind, Protect chains, Choice locks and Transform; the
+  misses are Illusion, which the public record can't see through.
 * **Belief constraints.** Reveal constraints (moves, items, abilities, item
   clause) and move-order speed constraints are applied; damage-roll
   constraints are not yet. Speed facts come only from turns with no field

@@ -147,7 +147,7 @@ def test_showdown_search_player_fallback_and_bridge():
         mask=mask,
         obs=_fake_tokens(1),
         side=0,
-        to_battle=lambda: _FakeBattle(seed=2, forced_steps=0),
+        to_battle=lambda seed=0: _FakeBattle(seed=2, forced_steps=0),
         choice=lambda idx: f"choice:{idx}",
     )
     out2 = player.choose(sess_with_bridge)

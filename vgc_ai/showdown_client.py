@@ -16,9 +16,11 @@ with a password.
 The battle state comes from `pikapro.rl.ChannelSession` reading the
 room's text; its token observation is identical to the training
 environment's (`tests/test_showdown_client.py`). Passing `--search`
-enables `SearchPlayer`, which runs `NashSearch` whenever `ChannelSession`
-exposes a forkable `Battle` (`sess.to_battle()` / `sess.battle`) and
-falls back cleanly to the raw policy otherwise.
+enables `SearchPlayer`, which runs `NashSearch` on the battle that
+`ChannelSession.to_battle()` rebuilds from the session's own view (the
+Showdown bridge, engine_rs/patches/bridge.rs; parity in
+tests/test_showdown_bridge.py), and falls back to the raw policy when the
+bridge fails or the search picks an action the session does not allow.
 """
 
 from __future__ import annotations
@@ -68,8 +70,10 @@ class PolicyPlayer:
 
 
 class SearchPlayer:
-    """Runs `NashSearch` over a ChannelSession when a battle bridge is available,
-    falling back cleanly to `PolicyPlayer` otherwise.
+    """Runs `NashSearch` on the battle that `ChannelSession.to_battle()` rebuilds
+    from the session's own view (engine_rs/patches/bridge.rs), falling back to
+    `PolicyPlayer` when the bridge is missing, fails, or picks an action the
+    session does not allow. `stats` counts searched turns and every fallback.
     """
 
     def __init__(self, net, search_cfg=None, greedy: bool = True, device: str = "cpu", seed: int = 0, bf16: bool = True):
@@ -78,35 +82,76 @@ class SearchPlayer:
         self.raw = PolicyPlayer(net, greedy=greedy, device=device, seed=seed, bf16=bf16)
         cfg = search_cfg or SearchConfig.preset("live", greedy=greedy, device=device, bf16=bf16, seed=seed)
         self.search = NashSearch(net, cfg)
+        self.rng = np.random.default_rng(seed + 7919)
         self._warned_no_bridge = False
+        self.stats = {"move_turns": 0, "searched": 0, "fallback_no_bridge": 0, "fallback_bridge_error": 0,
+                      "fallback_illegal": 0, "fallback_no_search": 0, "ms": []}
 
-    def _battle_and_side(self, sess):
+    @staticmethod
+    def side_of(sess) -> int:
+        idx = getattr(sess, "side_index", None)
+        if idx is not None:
+            return int(idx)
+        return 1 if str(getattr(sess, "side", "p1")) == "p2" else 0
+
+    @staticmethod
+    def to_session_index(battle, side: int, idx: int) -> int | None:
+        perm = ba._row_perm(ba.rows_to_positions(battle, side))
+        inv = {int(p): r for r, p in enumerate(perm) if p >= 0}
+        a0, a1 = divmod(int(idx), SLOT)
+        if a0 not in inv or a1 not in inv:
+            return None
+        return inv[a0] * SLOT + inv[a1]
+
+    def _battle(self, sess):
         if hasattr(sess, "to_battle") and callable(sess.to_battle):
-            return sess.to_battle(), int(getattr(sess, "side", 0))
-        b = getattr(sess, "battle", None)
-        if b is not None:
-            return b, int(getattr(sess, "side", 0))
-        return None, 0
+            return sess.to_battle(int(self.rng.integers(1 << 62)))
+        return getattr(sess, "battle", None)
+
+    def _fallback(self, sess, why: str) -> str:
+        self.stats[why] += 1
+        return self.raw.choose(sess)
 
     @torch.no_grad()
     def choose(self, sess) -> str:
-        d = session_decision(sess)
-        if d.kind != "move":
+        # Search only plans a turn's moves; team preview and forced switches
+        # go to the policy (they are not fallbacks).
+        if str(sess.request_kind).lower() != "move":
             return self.raw.choose(sess)
-        battle, side = self._battle_and_side(sess)
+        self.stats["move_turns"] += 1
+        t0 = time.perf_counter()
+        try:
+            battle = self._battle(sess)
+        except Exception as e:  # noqa: BLE001 - any bridge failure falls back to the policy
+            if self.stats["fallback_bridge_error"] < 5:
+                print(f"[showdown_client] to_battle failed ({e}); using the policy this turn.", flush=True)
+            return self._fallback(sess, "fallback_bridge_error")
         if battle is None:
             if not self._warned_no_bridge:
-                print(
-                    "[showdown_client] ChannelSession has no battle bridge (`to_battle`/`battle`); "
-                    "falling back to raw PolicyPlayer.",
-                    flush=True,
-                )
+                print("[showdown_client] ChannelSession has no battle bridge; falling back to the policy.", flush=True)
                 self._warned_no_bridge = True
-            return self.raw.choose(sess)
-        idx = self.search.choose(battle, side)
+            return self._fallback(sess, "fallback_no_bridge")
+        idx = self.search.choose(battle, self.side_of(sess))
+        self.stats["ms"].append((time.perf_counter() - t0) * 1e3)
         if idx is None:
-            return self.raw.choose(sess)
-        return sess.choice(int(idx))
+            return self._fallback(sess, "fallback_no_search")
+        # The rebuilt battle names switches by team position, the session by
+        # row (registration index): convert, then check the session allows it.
+        sidx = self.to_session_index(battle, self.side_of(sess), int(idx))
+        mask = np.asarray(sess.mask, dtype=bool)
+        if sidx is not None and 0 <= sidx < len(mask) and mask[sidx]:
+            if self.search.last.get("search", False):
+                self.stats["searched"] += 1
+            return sess.choice(sidx)
+        return self._fallback(sess, "fallback_illegal")
+
+    def summary(self) -> dict:
+        ms = np.asarray(self.stats["ms"]) if self.stats["ms"] else np.zeros(1)
+        out = {k: v for k, v in self.stats.items() if k != "ms"}
+        out["median_ms"] = float(np.median(ms))
+        out["p95_ms"] = float(np.percentile(ms, 95))
+        out["fallbacks"] = sum(v for k, v in out.items() if k.startswith("fallback_"))
+        return out
 
 
 def new_session(team: str | None, username: str | None, fmt: str = FORMAT):
@@ -218,7 +263,9 @@ class ShowdownClient:
                 if h.result is not None and not getattr(h, "_counted", False):
                     h._counted = True
                     forfeit = any("forfeited" in ln or "|inactive|" in ln for ln in h.log)
-                    self.results.append({"room": room, "result": h.result, "turns": h.sess.turn, "forfeit_or_timer": forfeit})
+                    errors = sum(ln.startswith("|error|") for ln in h.log)
+                    self.results.append({"room": room, "result": h.result, "turns": h.sess.turn,
+                                         "forfeit_or_timer": forfeit, "errors": errors})
                     if self.log_dir:
                         Path(self.log_dir).mkdir(parents=True, exist_ok=True)
                         (Path(self.log_dir) / f"{room}.log").write_text("\n".join(h.log))
@@ -296,7 +343,11 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(client.results, indent=2))
     wins = sum(r["result"] == "win" for r in client.results)
-    print(f"{wins}/{len(client.results)} wins")
+    print(f"{wins}/{len(client.results)} wins; protocol errors: {sum(r.get('errors', 0) for r in client.results)}")
+    if isinstance(player, SearchPlayer):
+        summ = player.summary()
+        out.with_name(out.stem + "_search.json").write_text(json.dumps(summ, indent=2))
+        print("search:", json.dumps(summ), flush=True)
 
 
 if __name__ == "__main__":

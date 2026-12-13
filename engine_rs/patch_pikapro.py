@@ -82,3 +82,97 @@ if MARK not in text:
     text = text.replace(anchor, (patches / "py_battle_methods.rs").read_text() + "\n" + anchor, 1)
 pyb.write_text(text)
 print("patched", root)
+
+# ---- the Showdown bridge (`ChannelSession.to_battle`) ------------------------
+BMARK = "vgc-miku-l4 patch: Showdown bridge"
+
+
+def edit(path, pairs, mark):
+    """Replace each (old, new) once, unless `mark` is already in the file."""
+    text = path.read_text()
+    if mark in text:
+        return
+    for old, new in pairs:
+        if text.count(old) != 1:
+            sys.exit(f"{path.name}: anchor not found once: {old[:60]!r} (the pikapro pin changed)")
+        text = text.replace(old, new, 1)
+    path.write_text(text)
+
+
+text = core.read_text()
+if BMARK not in text:
+    core.write_text(text.rstrip("\n") + "\n" + (patches / "bridge_core.rs").read_text())
+res = root / "crates" / "pikapro" / "src" / "resolve" / "mod.rs"
+text = res.read_text()
+if BMARK not in text:
+    res.write_text(text.rstrip("\n") + "\n" + (patches / "bridge_resolve.rs").read_text())
+
+# The view's row <-> registration id maps, for the bridge.
+edit(
+    root / "crates" / "pikapro-view" / "src" / "side.rs",
+    [
+        ("    pub(crate) fn row_of(&self, id: u8) -> Option<u8> {",
+         "    // vgc-miku-l4 patch: Showdown bridge (pub)\n    pub fn row_of(&self, id: u8) -> Option<u8> {"),
+        ("    pub(crate) fn id_of(&self, row: u8) -> Option<u8> {", "    pub fn id_of(&self, row: u8) -> Option<u8> {"),
+    ],
+    BMARK,
+)
+
+# The session keeps every event its channel showed, and its played team.
+edit(
+    root / "crates" / "pikapro-rl" / "src" / "session.rs",
+    [
+        ("    events: Vec<BattleEvent>,\n",
+         "    events: Vec<BattleEvent>,\n    /// vgc-miku-l4 patch: Showdown bridge. Every event so far.\n    history: Vec<BattleEvent>,\n"),
+        ("            events: Vec::new(),\n", "            events: Vec::new(),\n            history: Vec::new(),\n"),
+        ("        for e in &self.events {\n            self.tracker.apply(e);\n        }\n",
+         "        for e in &self.events {\n            self.tracker.apply(e);\n        }\n"
+         "        self.history.extend(self.events.iter().cloned());\n"),
+        ("    pub fn tracker(&self) -> &PublicTracker {",
+         "    /// Every event the channel showed so far, in order.\n"
+         "    pub fn history(&self) -> &[BattleEvent] {\n        &self.history\n    }\n\n"
+         "    /// The team the player plays, as the session plays it.\n"
+         "    pub fn played_team(&self) -> Option<&pikapro::Team> {\n        self.options.team.as_ref()\n    }\n\n"
+         "    pub fn tracker(&self) -> &PublicTracker {"),
+    ],
+    BMARK,
+)
+
+shutil.copy(patches / "bridge.rs", root / "crates" / "pikapro-py" / "src" / "bridge.rs")
+edit(
+    root / "crates" / "pikapro-py" / "src" / "lib.rs",
+    [("pub mod game;\n", "pub mod game;\n// vgc-miku-l4 patch: Showdown bridge\npub mod bridge;\n")],
+    BMARK,
+)
+edit(
+    root / "crates" / "pikapro-py" / "src" / "session.rs",
+    [
+        ("    #[getter]\n    fn request_kind(&self) -> &'static str {\n",
+         "    /// vgc-miku-l4 patch: Showdown bridge. The battle at the start of\n"
+         "    /// this turn, rebuilt from what the channel showed (see `bridge.rs`).\n"
+         "    #[pyo3(signature = (seed=0))]\n"
+         "    fn to_battle(&self, seed: u64) -> PyResult<crate::python::PyBattle> {\n"
+         "        let game = crate::bridge::to_battle(&self.s, seed).map_err(err)?;\n"
+         "        Ok(crate::python::PyBattle { game })\n"
+         "    }\n\n"
+         "    #[getter]\n    fn request_kind(&self) -> &'static str {\n"),
+    ],
+    BMARK,
+)
+edit(
+    root / "crates" / "pikapro-py" / "python" / "pikapro" / "rl" / "session.py",
+    [
+        ("    @property\n    def side(self) -> Optional[str]:\n",
+         "    # vgc-miku-l4 patch: Showdown bridge\n"
+         "    def to_battle(self, seed: int = 0):\n"
+         "        \"\"\"The battle at the start of this turn, rebuilt from what the channel\n"
+         "        showed (own team exact, the opponent's hidden sets a placeholder).\"\"\"\n"
+         "        return self._s.to_battle(int(seed))\n\n"
+         "    @property\n    def side_index(self) -> int:\n"
+         "        \"\"\"0 for p1, 1 for p2 (p1 before the side is known).\"\"\"\n"
+         "        return 1 if self._s.side == \"p2\" else 0\n\n"
+         "    @property\n    def side(self) -> Optional[str]:\n"),
+    ],
+    BMARK,
+)
+print("bridge patched", root)
