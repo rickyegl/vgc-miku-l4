@@ -82,3 +82,20 @@ def test_switches_only_to_the_brought_back_line():
                 assert line["text"].removeprefix("Switch to ") in names
                 seen.add(line["to"])
     assert seen == {5, 2}
+
+
+def test_replacement_after_a_faint_picks_from_the_bench():
+    """A fainted active gets the forced-switch request: only the brought, living bench can come in."""
+    own = A.OwnTeam.build(pikapro.sample_team(A.FMT))
+    adv = A.Advisor(_net())
+    st = _state(3, [1, 3])
+    for faint, want in (([0], ["switch", "pass"]), ([1], ["pass", "switch"]), ([0, 1], ["switch", "switch"])):
+        res = adv.replace(own, st, faint)
+        assert "error" not in res and res["options"], res
+        for o in res["options"]:
+            assert [p.split()[0] for p in o["choice"].split(", ")] == want, o
+    st["me"]["mons"]["0"] = {"hp": 0}
+    for o in adv.replace(own, st, [0, 1])["options"]:
+        assert "switch 3" not in o["choice"]  # Pokemon 0 (request position 3) has fainted
+    st["me"]["mons"]["1"] = {"hp": 0}
+    assert "error" in adv.replace(own, st, [0])

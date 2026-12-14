@@ -160,6 +160,15 @@ class Handler(BaseHTTPRequestHandler):
                     opp = [s for s in req.get("opp", []) if s][:6]
                     res = STATE["adv"].preview(t, opp)
                     return self._json(res)
+                if self.path == "/api/replace":
+                    t = own_team(req["team"])
+                    state = req["state"]
+                    res = STATE["adv"].replace(t, state, list(req.get("faint") or []))
+                    if "error" not in res:
+                        for o in res["options"]:
+                            o["lines"] = describe(t, state, o["choice"])
+                        res["best"]["lines"] = describe(t, state, res["best"]["choice"])
+                    return self._json(res)
                 if self.path == "/api/turn":
                     t = own_team(req["team"])
                     state = req["state"]

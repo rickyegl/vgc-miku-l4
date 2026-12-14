@@ -286,6 +286,7 @@ if (OLD_DEFAULTS.includes((S.teamText || "").trim())) {
   if (S.mons && S.step !== "battle") { S.mons = null; S.preview = null; S.step = "team"; }
 }
 let DEX = null, busy = false, error = "";
+let faintPick = null;  // [bool, bool] while choosing which active fainted
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
 async function api(path, body) {
@@ -540,10 +541,44 @@ function battleView() {
     fieldView(),
     h("div", { class: "sect you" }, h("span", { class: "dot" }), "You"),
     h("div", { class: "duo" }, myActive(0), myActive(1)),
+    faintView(),
     h("div", { style: "margin-top:8px" }, benchMe()),
     error ? h("div", { class: "err" }, error) : null,
     h("div", { class: "foot" }, "Advice from the Miku L4 model (trained on Reg M-C). It only knows what you enter: no move history or PP. Sprites: Pokémon Showdown."),
   ];
+}
+
+function faintView() {
+  const acts = [0, 1].filter(s => S.me.active[s] != null);
+  if (!acts.length) return null;
+  if (!faintPick) return h("button", { class: "btn ghost small", onclick: () => { faintPick = [false, false]; if (acts.length === 1) faintPick[acts[0]] = true; render(); } }, "One of mine fainted · pick replacement");
+  return h("div", { class: "card", id: "faintbox", style: "margin-top:8px" },
+    h("div", { class: "hint", style: "margin:0 0 6px" }, "Which of yours fainted?"),
+    h("div", { class: "chips" }, acts.map(s => h("button", { class: "chip" + (faintPick[s] ? " on you" : ""), onclick: () => { faintPick[s] = !faintPick[s]; render(); } }, monName(S.me.active[s])))),
+    h("button", { class: "btn small", onclick: goReplace }, busy ? h("span", { class: "spin" }) : "Pick replacement"),
+    h("button", { class: "btn ghost small", onclick: () => { faintPick = null; render(); } }, "Cancel"));
+}
+
+function goReplace() {
+  run(async () => {
+    const faint = [0, 1].filter(s => faintPick && faintPick[s] && S.me.active[s] != null);
+    if (!faint.length) throw new Error("Tap the Pokémon that fainted first.");
+    const st = apiState();
+    S.result = await api("/api/replace", { team: S.teamText, state: st, faint });
+    S.result.turn = S.turn; S.result.kind = "replace";
+    faintPick = null;
+  });
+}
+
+function applyReplace(lines) {
+  for (const l of lines) {
+    if (l.kind !== "switch") continue;
+    const old = S.me.active[l.slot];
+    if (old != null) meMon(old).hp = 0;
+    S.me.active[l.slot] = l.to; S.me.since[l.slot] = S.turn + 1;  // fresh next turn (Fake Out works)
+    S.me.boosts[l.slot] = {}; S.me.protected[l.slot] = false;
+  }
+  S.result = null; save(); render(); window.scrollTo(0, 0);
 }
 
 function apiState() {
@@ -579,8 +614,8 @@ function pickLines(lines) {
     if (l.kind === "switch") tgtImg = sprite(monName(l.to));
     return h("div", { class: "pl" }, sprite(meSp), h("span", { class: "ar" }, "→"),
       h("div", { class: "tx" }, l.mega ? h("span", { class: "mega" }, "Mega + ") : null,
-        l.kind === "move" ? l.move : l.kind === "switch" ? "Switch out" : l.text,
-        h("small", {}, l.kind === "move" ? (l.target ? "into " + l.target : "no target needed") : l.kind === "switch" ? "bring in " + monName(l.to) : "")),
+        l.kind === "move" ? l.move : l.kind === "switch" ? (S.result && S.result.kind === "replace" ? "Send in " + monName(l.to) : "Switch out") : l.text,
+        h("small", {}, l.kind === "move" ? (l.target ? "into " + l.target : "no target needed") : l.kind === "switch" ? (S.result && S.result.kind === "replace" ? "in place of " + monName(l.mon) : "bring in " + monName(l.to)) : "")),
       h("div", { style: "margin-left:auto" }, tgtImg));
   });
 }
@@ -594,14 +629,16 @@ function sheetView() {
   return h("div", { class: "sheet", onclick: e => { if (e.target.classList.contains("sheet")) close(); } },
     h("div", { class: "in" },
       h("div", { class: "grab" }),
-      h("h2", { style: "margin:0 0 4px" }, "Turn " + R.turn + ": do this"),
-      h("div", { class: "hint", style: "margin:0" }, R.best && R.best.searched ? "Checked with a short search over likely replies." : "The model's first choice."),
+      h("h2", { style: "margin:0 0 4px" }, R.kind === "replace" ? "Send in" : "Turn " + R.turn + ": do this"),
+      h("div", { class: "hint", style: "margin:0" }, R.kind === "replace" ? "The model's pick to replace the fainted Pokémon. The turn doesn't change." : R.best && R.best.searched ? "Checked with a short search over likely replies." : "The model's first choice."),
       best ? h("div", { class: "pick best" }, pickLines(best.lines),
         bestP ? h("div", {}, h("div", { class: "bar" }, h("i", { style: `width:${Math.round(bestP.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(bestP.p * 100) + "% model confidence")) : null) : null,
       R.options.filter(o => !best || o.choice !== best.choice).length ? h("div", { class: "sect", style: "color:var(--muted)" }, "Other options") : null,
       R.options.filter(o => !best || o.choice !== best.choice).map(o => h("div", { class: "pick" }, pickLines(o.lines),
         h("div", { class: "bar" }, h("i", { style: `width:${Math.round(o.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(o.p * 100) + "%"))),
-      h("button", { class: "btn", onclick: () => { S.result = null; S.turn++; S.me.protected = [false, false]; S.foe.protected = [false, false]; save(); render(); window.scrollTo(0, 0); } }, "Next turn"),
+      R.kind === "replace"
+        ? h("button", { class: "btn", onclick: () => applyReplace(best ? best.lines : []) }, "Send them in")
+        : h("button", { class: "btn", onclick: () => { S.result = null; S.turn++; S.me.protected = [false, false]; S.foe.protected = [false, false]; save(); render(); window.scrollTo(0, 0); } }, "Next turn"),
       h("button", { class: "btn ghost", onclick: close }, "Back")));
 }
 

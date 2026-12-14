@@ -190,8 +190,11 @@ def _preview_request(own: OwnTeam) -> dict:
     return {"teamPreview": True, "maxChosenTeamSize": 4, "side": {"name": ME, "id": "p2", "pokemon": own.mons}}
 
 
-def turn_session(own: OwnTeam, state: dict):
+def turn_session(own: OwnTeam, state: dict, faint=()):
     """A session at the start of a turn, rebuilt from the page's state.
+
+    `faint` lists your active slots (0/1) that just fainted: the session then
+    ends with the forced-switch request the game sends mid-turn, not a move request.
 
     state = {
       "turn": 3,
@@ -272,7 +275,10 @@ def turn_session(own: OwnTeam, state: dict):
         sp = mon["details"]
         idn = f"p2{'ab'[slot]}: {mon['ident'].split(': ', 1)[1]}"
         tgt = at[msince[slot]]
-        tgt.append(f"|switch|{idn}|{sp}|{_cond(mstate(i).get('hp', 100), _maxhp(mon), mstate(i).get('status', ''), True)}")
+        hp = mstate(i).get("hp", 100)
+        if slot in faint:  # it came in alive and fainted this turn
+            hp = max(1.0, float(hp))
+        tgt.append(f"|switch|{idn}|{sp}|{_cond(hp, _maxhp(mon), mstate(i).get('status', ''), True)}")
         if mstate(i).get("mega") and own.megas.get(i):
             tgt += [f"|detailschange|{idn}|{own.megas[i]['details']}", f"|-mega|{idn}|{sp.split(',')[0]}|{own.sets[i].get('item') or ''}"]
     # Boosts, field.
@@ -328,10 +334,30 @@ def turn_session(own: OwnTeam, state: dict):
         body += [f"|turn|{k - 1}", "|", "|upkeep"] + at[k]
     lines = lines[:boost_at] + body + lines[boost_at:]
     lines.append(f"|turn|{turn}")
+    req = _move_request(own, me, [k >= turn for k in msince])
+    if faint:
+        acts = me.get("active", [None, None])
+        for slot in sorted(set(faint)):
+            idn = f"p2{'ab'[slot]}: {own.mons[acts[slot]]['ident'].split(': ', 1)[1]}"
+            lines += ["|", f"|-damage|{idn}|0 fnt", f"|faint|{idn}"]
+        lines.append("|upkeep")
+        req = _switch_request(req, me, faint)
     for ln in lines:
         sess.feed(ln)
-    sess.feed("|request|" + json.dumps(_move_request(own, me, [k >= turn for k in msince])))
+    sess.feed("|request|" + json.dumps(req))
     return sess, lines
+
+
+def _switch_request(move_req: dict, me: dict, faint) -> dict:
+    """The forced switch the game asks for when your active(s) in `faint` fainted."""
+    side = json.loads(json.dumps(move_req["side"]))
+    acts = me.get("active", [None, None])
+    gone = {acts[s] for s in faint if s < len(acts) and acts[s] is not None}
+    for mon, i in zip(side["pokemon"], request_order(me)):
+        if i in gone:
+            mon["condition"] = "0 fnt"
+    force = [s in faint and s < len(acts) and acts[s] is not None for s in range(2)]
+    return {"forceSwitch": force, "side": side, "noCancel": True}
 
 
 def _maxhp(mon: dict) -> int:
@@ -430,6 +456,25 @@ class Advisor:
             digits = [int(c) - 1 for c in t["choice"].split()[1]]
             t["order"] = digits[:4]
         return {"options": top}
+
+    def replace(self, own: OwnTeam, state: dict, faint: list[int]) -> dict:
+        """Which benched Pokemon to send in for the active slot(s) in `faint` (no turn passes)."""
+        me = state["me"]
+        acts = me.get("active", [None, None])
+        faint = sorted({int(s) for s in faint if int(s) in (0, 1) and int(s) < len(acts) and acts[int(s)] is not None})
+        if not faint:
+            return {"error": "Pick which of your active Pokemon fainted."}
+        mine = me.get("mons", {})
+        hp = lambda i: float(mine.get(i, mine.get(str(i), {})).get("hp", 100))  # noqa: E731
+        bench = [i for i in request_order(me) if i not in acts and hp(i) > 0]
+        if not bench:
+            return {"error": "You have no Pokemon left to send in."}
+        sess, _ = turn_session(own, state, faint)
+        if not sess.needs_action:
+            return {"error": "The rebuilt game is not asking for a replacement. Check the actives and HP.",
+                    "unknown": list(sess.unknown_lines)[:5]}
+        top, _ = self.top(lambda: turn_session(own, state, faint)[0], 3)
+        return {"options": top, "best": dict(top[0]) if top else None, "faint": faint}
 
     def turn(self, own: OwnTeam, state: dict, search: bool = True) -> dict:
         sess, lines = turn_session(own, state)
