@@ -1,0 +1,84 @@
+{
+ "team": [
+  [
+   "Charizard",
+   "Charizardite Y"
+  ],
+  [
+   "Venusaur",
+   "Focus Sash"
+  ],
+  [
+   "Annihilape",
+   null
+  ],
+  [
+   "Sneasler",
+   null
+  ],
+  [
+   "Incineroar",
+   "Chople Berry"
+  ],
+  [
+   "Sylveon",
+   "Fairy Feather"
+  ]
+ ],
+ "rounds": [
+  {
+   "base": 0.61875,
+   "base_recheck": 0.594375,
+   "top": [
+    [
+     "2:Annihilape",
+     0.795625
+    ],
+    [
+     "1:Kingambit",
+     0.76
+    ],
+    [
+     "1:Sneasler",
+     0.7537499999999999
+    ],
+    [
+     "1:Annihilape",
+     0.731875
+    ],
+    [
+     "1:Gengar",
+     0.69
+    ]
+   ],
+   "took": "2:Annihilape"
+  },
+  {
+   "base": 0.79,
+   "base_recheck": 0.775,
+   "top": [
+    [
+     "3:Sneasler",
+     0.8043750000000001
+    ],
+    [
+     "4:Sneasler",
+     0.76625
+    ],
+    [
+     "4:Farigiraf",
+     0.7625
+    ],
+    [
+     "1:Rillaboom",
+     0.760625
+    ],
+    [
+     "1:Sneasler",
+     0.723125
+    ]
+   ],
+   "took": "3:Sneasler"
+  }
+ ]
+}

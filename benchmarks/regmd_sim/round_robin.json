@@ -1,0 +1,106 @@
+{
+ "table": {
+  "Shishio_Ax": {
+   "TKL": 0.9075,
+   "Testing444": 0.945,
+   "Leon000": 0.215,
+   "FarigiBoy": 0.54,
+   "lorcylovesyou": 0.065,
+   "AdityaKS": 0.4325,
+   "Mahir_X": 0.27,
+   "C_Team2": 0.5875
+  },
+  "TKL": {
+   "Shishio_Ax": 0.09250000000000003,
+   "Testing444": 0.225,
+   "Leon000": 0.205,
+   "FarigiBoy": 0.7075,
+   "lorcylovesyou": 0.2675,
+   "AdityaKS": 0.5075,
+   "Mahir_X": 0.2925,
+   "C_Team2": 0.2175
+  },
+  "Testing444": {
+   "Shishio_Ax": 0.05500000000000005,
+   "TKL": 0.775,
+   "Leon000": 0.655,
+   "FarigiBoy": 0.6025,
+   "lorcylovesyou": 0.1275,
+   "AdityaKS": 0.4175,
+   "Mahir_X": 0.6725,
+   "C_Team2": 0.11
+  },
+  "Leon000": {
+   "Shishio_Ax": 0.785,
+   "TKL": 0.795,
+   "Testing444": 0.345,
+   "FarigiBoy": 0.5575,
+   "lorcylovesyou": 0.705,
+   "AdityaKS": 0.74,
+   "Mahir_X": 0.73,
+   "C_Team2": 0.765
+  },
+  "FarigiBoy": {
+   "Shishio_Ax": 0.45999999999999996,
+   "TKL": 0.2925,
+   "Testing444": 0.39749999999999996,
+   "Leon000": 0.4425,
+   "lorcylovesyou": 0.27,
+   "AdityaKS": 0.51,
+   "Mahir_X": 0.5025,
+   "C_Team2": 0.19
+  },
+  "lorcylovesyou": {
+   "Shishio_Ax": 0.935,
+   "TKL": 0.7324999999999999,
+   "Testing444": 0.8725,
+   "Leon000": 0.29500000000000004,
+   "FarigiBoy": 0.73,
+   "AdityaKS": 0.3475,
+   "Mahir_X": 0.7625,
+   "C_Team2": 0.4075
+  },
+  "AdityaKS": {
+   "Shishio_Ax": 0.5675,
+   "TKL": 0.49250000000000005,
+   "Testing444": 0.5825,
+   "Leon000": 0.26,
+   "FarigiBoy": 0.49,
+   "lorcylovesyou": 0.6525000000000001,
+   "Mahir_X": 0.275,
+   "C_Team2": 0.0625
+  },
+  "Mahir_X": {
+   "Shishio_Ax": 0.73,
+   "TKL": 0.7075,
+   "Testing444": 0.3275,
+   "Leon000": 0.27,
+   "FarigiBoy": 0.49750000000000005,
+   "lorcylovesyou": 0.23750000000000004,
+   "AdityaKS": 0.725,
+   "C_Team2": 0.89
+  },
+  "C_Team2": {
+   "Shishio_Ax": 0.4125,
+   "TKL": 0.7825,
+   "Testing444": 0.89,
+   "Leon000": 0.235,
+   "FarigiBoy": 0.81,
+   "lorcylovesyou": 0.5925,
+   "AdityaKS": 0.9375,
+   "Mahir_X": 0.10999999999999999
+  }
+ },
+ "avg": {
+  "Shishio_Ax": 0.4953125,
+  "TKL": 0.31437499999999996,
+  "Testing444": 0.426875,
+  "Leon000": 0.6778124999999999,
+  "FarigiBoy": 0.38312499999999994,
+  "lorcylovesyou": 0.6353125,
+  "AdityaKS": 0.42281250000000004,
+  "Mahir_X": 0.548125,
+  "C_Team2": 0.59625
+ },
+ "games_per_pair": 400
+}

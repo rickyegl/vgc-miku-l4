@@ -1,0 +1,2385 @@
+{
+ "games_per_pair": 200,
+ "duels": {
+  "Rillaboom|Sneasler": [
+   0.905,
+   0.0
+  ],
+  "Rillaboom|Heatran": [
+   0.61,
+   0.0
+  ],
+  "Rillaboom|Regidrago": [
+   0.275,
+   0.0
+  ],
+  "Rillaboom|Whimsicott": [
+   0.355,
+   0.0
+  ],
+  "Rillaboom|Basculegion": [
+   0.95,
+   0.0
+  ],
+  "Rillaboom|Incineroar": [
+   0.26,
+   0.0
+  ],
+  "Rillaboom|Garchomp": [
+   0.43,
+   0.0
+  ],
+  "Rillaboom|Froslass": [
+   0.02,
+   0.0
+  ],
+  "Rillaboom|Regieleki": [
+   0.985,
+   0.0
+  ],
+  "Rillaboom|Primarina": [
+   0.96,
+   0.0
+  ],
+  "Rillaboom|Gholdengo": [
+   0.17,
+   0.0
+  ],
+  "Rillaboom|Raichu": [
+   0.985,
+   0.0
+  ],
+  "Rillaboom|Farigiraf": [
+   0.725,
+   0.0
+  ],
+  "Rillaboom|Charizard": [
+   0.03,
+   0.0
+  ],
+  "Rillaboom|Kingambit": [
+   0.39,
+   0.0
+  ],
+  "Rillaboom|Floette-Eternal": [
+   0.75,
+   0.0
+  ],
+  "Rillaboom|Salamence": [
+   0.0,
+   0.0
+  ],
+  "Rillaboom|Archaludon": [
+   0.05,
+   0.0
+  ],
+  "Rillaboom|Indeedee-F": [
+   0.74,
+   0.0
+  ],
+  "Rillaboom|Pelipper": [
+   0.735,
+   0.0
+  ],
+  "Rillaboom|Staraptor": [
+   0.065,
+   0.0
+  ],
+  "Rillaboom|Dondozo": [
+   0.985,
+   0.0
+  ],
+  "Rillaboom|Tatsugiri-Curly": [
+   0.8,
+   0.0
+  ],
+  "Rillaboom|Ninetales-Alola": [
+   0.67,
+   0.0
+  ],
+  "Rillaboom|Latios": [
+   0.85,
+   0.0
+  ],
+  "Rillaboom|Terrakion": [
+   0.92,
+   0.0
+  ],
+  "Rillaboom|Annihilape": [
+   0.335,
+   0.0
+  ],
+  "Rillaboom|Swampert": [
+   0.855,
+   0.0
+  ],
+  "Rillaboom|Grimmsnarl": [
+   0.805,
+   0.0
+  ],
+  "Rillaboom|Gardevoir": [
+   0.905,
+   0.0
+  ],
+  "Rillaboom|Talonflame": [
+   0.24,
+   0.0
+  ],
+  "Rillaboom|Gengar": [
+   0.565,
+   0.0
+  ],
+  "Rillaboom|Venusaur": [
+   0.04,
+   0.0
+  ],
+  "Rillaboom|Sylveon": [
+   0.84,
+   0.0
+  ],
+  "Sneasler|Heatran": [
+   0.975,
+   0.0
+  ],
+  "Sneasler|Regidrago": [
+   0.665,
+   0.0
+  ],
+  "Sneasler|Whimsicott": [
+   0.805,
+   0.0
+  ],
+  "Sneasler|Basculegion": [
+   0.105,
+   0.0
+  ],
+  "Sneasler|Incineroar": [
+   0.825,
+   0.0
+  ],
+  "Sneasler|Garchomp": [
+   0.86,
+   0.0
+  ],
+  "Sneasler|Froslass": [
+   0.0,
+   0.0
+  ],
+  "Sneasler|Regieleki": [
+   0.385,
+   0.0
+  ],
+  "Sneasler|Primarina": [
+   0.745,
+   0.0
+  ],
+  "Sneasler|Gholdengo": [
+   0.0,
+   0.0
+  ],
+  "Sneasler|Raichu": [
+   0.505,
+   0.0
+  ],
+  "Sneasler|Farigiraf": [
+   0.0,
+   0.0
+  ],
+  "Sneasler|Charizard": [
+   0.25,
+   0.0
+  ],
+  "Sneasler|Kingambit": [
+   1.0,
+   0.0
+  ],
+  "Sneasler|Floette-Eternal": [
+   0.945,
+   0.0
+  ],
+  "Sneasler|Salamence": [
+   0.135,
+   0.0
+  ],
+  "Sneasler|Archaludon": [
+   0.615,
+   0.0
+  ],
+  "Sneasler|Indeedee-F": [
+   0.045,
+   0.0
+  ],
+  "Sneasler|Pelipper": [
+   0.26,
+   0.0
+  ],
+  "Sneasler|Staraptor": [
+   0.56,
+   0.0
+  ],
+  "Sneasler|Dondozo": [
+   0.18,
+   0.0
+  ],
+  "Sneasler|Tatsugiri-Curly": [
+   0.185,
+   0.0
+  ],
+  "Sneasler|Ninetales-Alola": [
+   0.74,
+   0.0
+  ],
+  "Sneasler|Latios": [
+   0.085,
+   0.0
+  ],
+  "Sneasler|Terrakion": [
+   0.8,
+   0.0
+  ],
+  "Sneasler|Annihilape": [
+   0.005,
+   0.0
+  ],
+  "Sneasler|Swampert": [
+   0.295,
+   0.0
+  ],
+  "Sneasler|Grimmsnarl": [
+   0.675,
+   0.0
+  ],
+  "Sneasler|Gardevoir": [
+   0.91,
+   0.0
+  ],
+  "Sneasler|Talonflame": [
+   0.135,
+   0.0
+  ],
+  "Sneasler|Gengar": [
+   0.155,
+   0.0
+  ],
+  "Sneasler|Venusaur": [
+   0.915,
+   0.0
+  ],
+  "Sneasler|Sylveon": [
+   0.92,
+   0.0
+  ],
+  "Heatran|Regidrago": [
+   0.555,
+   0.0
+  ],
+  "Heatran|Whimsicott": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Basculegion": [
+   0.03,
+   0.0
+  ],
+  "Heatran|Incineroar": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Garchomp": [
+   0.825,
+   0.0
+  ],
+  "Heatran|Froslass": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Regieleki": [
+   0.585,
+   0.0
+  ],
+  "Heatran|Primarina": [
+   0.035,
+   0.0
+  ],
+  "Heatran|Gholdengo": [
+   0.89,
+   0.0
+  ],
+  "Heatran|Raichu": [
+   0.78,
+   0.0
+  ],
+  "Heatran|Farigiraf": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Charizard": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Kingambit": [
+   0.665,
+   0.0
+  ],
+  "Heatran|Floette-Eternal": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Salamence": [
+   0.895,
+   0.0
+  ],
+  "Heatran|Archaludon": [
+   0.58,
+   0.0
+  ],
+  "Heatran|Indeedee-F": [
+   0.99,
+   0.0
+  ],
+  "Heatran|Pelipper": [
+   0.29,
+   0.0
+  ],
+  "Heatran|Staraptor": [
+   0.065,
+   0.0
+  ],
+  "Heatran|Dondozo": [
+   0.16,
+   0.0
+  ],
+  "Heatran|Tatsugiri-Curly": [
+   0.225,
+   0.0
+  ],
+  "Heatran|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Latios": [
+   0.955,
+   0.0
+  ],
+  "Heatran|Terrakion": [
+   0.215,
+   0.0
+  ],
+  "Heatran|Annihilape": [
+   0.035,
+   0.0
+  ],
+  "Heatran|Swampert": [
+   0.095,
+   0.0
+  ],
+  "Heatran|Grimmsnarl": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Gardevoir": [
+   0.995,
+   0.0
+  ],
+  "Heatran|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Gengar": [
+   0.66,
+   0.0
+  ],
+  "Heatran|Venusaur": [
+   1.0,
+   0.0
+  ],
+  "Heatran|Sylveon": [
+   1.0,
+   0.0
+  ],
+  "Regidrago|Whimsicott": [
+   0.015,
+   0.0
+  ],
+  "Regidrago|Basculegion": [
+   0.875,
+   0.0
+  ],
+  "Regidrago|Incineroar": [
+   0.765,
+   0.0
+  ],
+  "Regidrago|Garchomp": [
+   0.935,
+   0.0
+  ],
+  "Regidrago|Froslass": [
+   0.02,
+   0.0
+  ],
+  "Regidrago|Regieleki": [
+   0.74,
+   0.0
+  ],
+  "Regidrago|Primarina": [
+   0.0,
+   0.0
+  ],
+  "Regidrago|Gholdengo": [
+   0.195,
+   0.0
+  ],
+  "Regidrago|Raichu": [
+   0.97,
+   0.0
+  ],
+  "Regidrago|Farigiraf": [
+   0.385,
+   0.0
+  ],
+  "Regidrago|Charizard": [
+   0.65,
+   0.0
+  ],
+  "Regidrago|Kingambit": [
+   0.075,
+   0.0
+  ],
+  "Regidrago|Floette-Eternal": [
+   0.0,
+   0.0
+  ],
+  "Regidrago|Salamence": [
+   0.775,
+   0.0
+  ],
+  "Regidrago|Archaludon": [
+   0.12,
+   0.0
+  ],
+  "Regidrago|Indeedee-F": [
+   0.53,
+   0.0
+  ],
+  "Regidrago|Pelipper": [
+   0.92,
+   0.0
+  ],
+  "Regidrago|Staraptor": [
+   0.59,
+   0.0
+  ],
+  "Regidrago|Dondozo": [
+   0.95,
+   0.0
+  ],
+  "Regidrago|Tatsugiri-Curly": [
+   0.43,
+   0.0
+  ],
+  "Regidrago|Ninetales-Alola": [
+   0.005,
+   0.0
+  ],
+  "Regidrago|Latios": [
+   0.235,
+   0.0
+  ],
+  "Regidrago|Terrakion": [
+   0.7,
+   0.0
+  ],
+  "Regidrago|Annihilape": [
+   0.17,
+   0.0
+  ],
+  "Regidrago|Swampert": [
+   0.62,
+   0.0
+  ],
+  "Regidrago|Grimmsnarl": [
+   0.0,
+   0.0
+  ],
+  "Regidrago|Gardevoir": [
+   0.0,
+   0.0
+  ],
+  "Regidrago|Talonflame": [
+   0.945,
+   0.0
+  ],
+  "Regidrago|Gengar": [
+   0.315,
+   0.0
+  ],
+  "Regidrago|Venusaur": [
+   0.605,
+   0.0
+  ],
+  "Regidrago|Sylveon": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Basculegion": [
+   0.865,
+   0.0
+  ],
+  "Whimsicott|Incineroar": [
+   0.07,
+   0.0
+  ],
+  "Whimsicott|Garchomp": [
+   0.765,
+   0.0
+  ],
+  "Whimsicott|Froslass": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Regieleki": [
+   0.75,
+   0.0
+  ],
+  "Whimsicott|Primarina": [
+   0.155,
+   0.0
+  ],
+  "Whimsicott|Gholdengo": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Raichu": [
+   0.73,
+   0.0
+  ],
+  "Whimsicott|Farigiraf": [
+   0.11,
+   0.0
+  ],
+  "Whimsicott|Charizard": [
+   0.025,
+   0.0
+  ],
+  "Whimsicott|Kingambit": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Floette-Eternal": [
+   0.405,
+   0.0
+  ],
+  "Whimsicott|Salamence": [
+   0.135,
+   0.0
+  ],
+  "Whimsicott|Archaludon": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Indeedee-F": [
+   0.565,
+   0.0
+  ],
+  "Whimsicott|Pelipper": [
+   0.26,
+   0.0
+  ],
+  "Whimsicott|Staraptor": [
+   0.79,
+   0.0
+  ],
+  "Whimsicott|Dondozo": [
+   0.725,
+   0.0
+  ],
+  "Whimsicott|Tatsugiri-Curly": [
+   0.865,
+   0.0
+  ],
+  "Whimsicott|Ninetales-Alola": [
+   0.02,
+   0.0
+  ],
+  "Whimsicott|Latios": [
+   0.84,
+   0.0
+  ],
+  "Whimsicott|Terrakion": [
+   0.885,
+   0.0
+  ],
+  "Whimsicott|Annihilape": [
+   0.545,
+   0.0
+  ],
+  "Whimsicott|Swampert": [
+   0.525,
+   0.0
+  ],
+  "Whimsicott|Grimmsnarl": [
+   0.685,
+   0.0
+  ],
+  "Whimsicott|Gardevoir": [
+   0.305,
+   0.0
+  ],
+  "Whimsicott|Talonflame": [
+   0.03,
+   0.0
+  ],
+  "Whimsicott|Gengar": [
+   0.025,
+   0.0
+  ],
+  "Whimsicott|Venusaur": [
+   0.0,
+   0.0
+  ],
+  "Whimsicott|Sylveon": [
+   0.005,
+   0.0
+  ],
+  "Basculegion|Incineroar": [
+   0.275,
+   0.0
+  ],
+  "Basculegion|Garchomp": [
+   0.685,
+   0.0
+  ],
+  "Basculegion|Froslass": [
+   0.03,
+   0.0
+  ],
+  "Basculegion|Regieleki": [
+   0.03,
+   0.0
+  ],
+  "Basculegion|Primarina": [
+   0.01,
+   0.0
+  ],
+  "Basculegion|Gholdengo": [
+   0.26,
+   0.0
+  ],
+  "Basculegion|Raichu": [
+   1.0,
+   0.0
+  ],
+  "Basculegion|Farigiraf": [
+   0.42,
+   0.0
+  ],
+  "Basculegion|Charizard": [
+   0.955,
+   0.0
+  ],
+  "Basculegion|Kingambit": [
+   0.005,
+   0.0
+  ],
+  "Basculegion|Floette-Eternal": [
+   0.25,
+   0.0
+  ],
+  "Basculegion|Salamence": [
+   0.135,
+   0.0
+  ],
+  "Basculegion|Archaludon": [
+   0.03,
+   0.0
+  ],
+  "Basculegion|Indeedee-F": [
+   0.18,
+   0.0
+  ],
+  "Basculegion|Pelipper": [
+   0.09,
+   0.0
+  ],
+  "Basculegion|Staraptor": [
+   0.64,
+   0.0
+  ],
+  "Basculegion|Dondozo": [
+   0.005,
+   0.0
+  ],
+  "Basculegion|Tatsugiri-Curly": [
+   0.025,
+   0.0
+  ],
+  "Basculegion|Ninetales-Alola": [
+   0.475,
+   0.0
+  ],
+  "Basculegion|Latios": [
+   0.355,
+   0.0
+  ],
+  "Basculegion|Terrakion": [
+   0.995,
+   0.0
+  ],
+  "Basculegion|Annihilape": [
+   0.1,
+   0.0
+  ],
+  "Basculegion|Swampert": [
+   0.46,
+   0.0
+  ],
+  "Basculegion|Grimmsnarl": [
+   0.125,
+   0.0
+  ],
+  "Basculegion|Gardevoir": [
+   0.91,
+   0.0
+  ],
+  "Basculegion|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Basculegion|Gengar": [
+   0.01,
+   0.0
+  ],
+  "Basculegion|Venusaur": [
+   0.065,
+   0.0
+  ],
+  "Basculegion|Sylveon": [
+   0.21,
+   0.0
+  ],
+  "Incineroar|Garchomp": [
+   0.125,
+   0.0
+  ],
+  "Incineroar|Froslass": [
+   0.955,
+   0.0
+  ],
+  "Incineroar|Regieleki": [
+   0.72,
+   0.0
+  ],
+  "Incineroar|Primarina": [
+   0.0,
+   0.0
+  ],
+  "Incineroar|Gholdengo": [
+   0.83,
+   0.0
+  ],
+  "Incineroar|Raichu": [
+   0.66,
+   0.0
+  ],
+  "Incineroar|Farigiraf": [
+   1.0,
+   0.0
+  ],
+  "Incineroar|Charizard": [
+   0.69,
+   0.0
+  ],
+  "Incineroar|Kingambit": [
+   0.09,
+   0.0
+  ],
+  "Incineroar|Floette-Eternal": [
+   0.12,
+   0.0
+  ],
+  "Incineroar|Salamence": [
+   0.0,
+   0.0
+  ],
+  "Incineroar|Archaludon": [
+   0.045,
+   0.0
+  ],
+  "Incineroar|Indeedee-F": [
+   1.0,
+   0.0
+  ],
+  "Incineroar|Pelipper": [
+   0.115,
+   0.0
+  ],
+  "Incineroar|Staraptor": [
+   0.0,
+   0.0
+  ],
+  "Incineroar|Dondozo": [
+   0.0,
+   0.0
+  ],
+  "Incineroar|Tatsugiri-Curly": [
+   0.23,
+   0.0
+  ],
+  "Incineroar|Ninetales-Alola": [
+   0.96,
+   0.0
+  ],
+  "Incineroar|Latios": [
+   0.98,
+   0.0
+  ],
+  "Incineroar|Terrakion": [
+   0.03,
+   0.0
+  ],
+  "Incineroar|Annihilape": [
+   0.0,
+   0.0
+  ],
+  "Incineroar|Swampert": [
+   0.125,
+   0.0
+  ],
+  "Incineroar|Grimmsnarl": [
+   0.84,
+   0.0
+  ],
+  "Incineroar|Gardevoir": [
+   0.58,
+   0.0
+  ],
+  "Incineroar|Talonflame": [
+   0.995,
+   0.0
+  ],
+  "Incineroar|Gengar": [
+   0.97,
+   0.0
+  ],
+  "Incineroar|Venusaur": [
+   0.81,
+   0.0
+  ],
+  "Incineroar|Sylveon": [
+   0.58,
+   0.0
+  ],
+  "Garchomp|Froslass": [
+   0.0,
+   0.0
+  ],
+  "Garchomp|Regieleki": [
+   1.0,
+   0.0
+  ],
+  "Garchomp|Primarina": [
+   0.02,
+   0.0
+  ],
+  "Garchomp|Gholdengo": [
+   0.075,
+   0.0
+  ],
+  "Garchomp|Raichu": [
+   0.7,
+   0.0
+  ],
+  "Garchomp|Farigiraf": [
+   0.095,
+   0.0
+  ],
+  "Garchomp|Charizard": [
+   0.995,
+   0.0
+  ],
+  "Garchomp|Kingambit": [
+   0.175,
+   0.0
+  ],
+  "Garchomp|Floette-Eternal": [
+   0.055,
+   0.0
+  ],
+  "Garchomp|Salamence": [
+   0.065,
+   0.0
+  ],
+  "Garchomp|Archaludon": [
+   0.015,
+   0.0
+  ],
+  "Garchomp|Indeedee-F": [
+   0.355,
+   0.0
+  ],
+  "Garchomp|Pelipper": [
+   0.98,
+   0.0
+  ],
+  "Garchomp|Staraptor": [
+   0.135,
+   0.0
+  ],
+  "Garchomp|Dondozo": [
+   0.035,
+   0.0
+  ],
+  "Garchomp|Tatsugiri-Curly": [
+   0.235,
+   0.0
+  ],
+  "Garchomp|Ninetales-Alola": [
+   0.005,
+   0.0
+  ],
+  "Garchomp|Latios": [
+   0.005,
+   0.0
+  ],
+  "Garchomp|Terrakion": [
+   0.235,
+   0.0
+  ],
+  "Garchomp|Annihilape": [
+   0.055,
+   0.0
+  ],
+  "Garchomp|Swampert": [
+   0.105,
+   0.0
+  ],
+  "Garchomp|Grimmsnarl": [
+   0.175,
+   0.0
+  ],
+  "Garchomp|Gardevoir": [
+   0.115,
+   0.0
+  ],
+  "Garchomp|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Garchomp|Gengar": [
+   0.31,
+   0.0
+  ],
+  "Garchomp|Venusaur": [
+   0.7,
+   0.0
+  ],
+  "Garchomp|Sylveon": [
+   0.085,
+   0.0
+  ],
+  "Froslass|Regieleki": [
+   0.725,
+   0.0
+  ],
+  "Froslass|Primarina": [
+   0.07,
+   0.0
+  ],
+  "Froslass|Gholdengo": [
+   0.83,
+   0.0
+  ],
+  "Froslass|Raichu": [
+   0.63,
+   0.0
+  ],
+  "Froslass|Farigiraf": [
+   0.87,
+   0.0
+  ],
+  "Froslass|Charizard": [
+   0.035,
+   0.0
+  ],
+  "Froslass|Kingambit": [
+   0.0,
+   0.0
+  ],
+  "Froslass|Floette-Eternal": [
+   0.445,
+   0.0
+  ],
+  "Froslass|Salamence": [
+   1.0,
+   0.0
+  ],
+  "Froslass|Archaludon": [
+   0.135,
+   0.0
+  ],
+  "Froslass|Indeedee-F": [
+   0.96,
+   0.0
+  ],
+  "Froslass|Pelipper": [
+   1.0,
+   0.0
+  ],
+  "Froslass|Staraptor": [
+   0.995,
+   0.0
+  ],
+  "Froslass|Dondozo": [
+   0.405,
+   0.0
+  ],
+  "Froslass|Tatsugiri-Curly": [
+   0.37,
+   0.0
+  ],
+  "Froslass|Ninetales-Alola": [
+   0.985,
+   0.0
+  ],
+  "Froslass|Latios": [
+   0.945,
+   0.0
+  ],
+  "Froslass|Terrakion": [
+   0.945,
+   0.0
+  ],
+  "Froslass|Annihilape": [
+   0.195,
+   0.0
+  ],
+  "Froslass|Swampert": [
+   0.91,
+   0.0
+  ],
+  "Froslass|Grimmsnarl": [
+   0.97,
+   0.0
+  ],
+  "Froslass|Gardevoir": [
+   0.605,
+   0.0
+  ],
+  "Froslass|Talonflame": [
+   0.445,
+   0.0
+  ],
+  "Froslass|Gengar": [
+   0.085,
+   0.0
+  ],
+  "Froslass|Venusaur": [
+   0.99,
+   0.0
+  ],
+  "Froslass|Sylveon": [
+   0.435,
+   0.0
+  ],
+  "Regieleki|Primarina": [
+   0.645,
+   0.0
+  ],
+  "Regieleki|Gholdengo": [
+   0.195,
+   0.0
+  ],
+  "Regieleki|Raichu": [
+   0.655,
+   0.0
+  ],
+  "Regieleki|Farigiraf": [
+   0.35,
+   0.0
+  ],
+  "Regieleki|Charizard": [
+   0.98,
+   0.0
+  ],
+  "Regieleki|Kingambit": [
+   0.06,
+   0.0
+  ],
+  "Regieleki|Floette-Eternal": [
+   0.305,
+   0.0
+  ],
+  "Regieleki|Salamence": [
+   0.665,
+   0.0
+  ],
+  "Regieleki|Archaludon": [
+   0.01,
+   0.0
+  ],
+  "Regieleki|Indeedee-F": [
+   0.53,
+   0.0
+  ],
+  "Regieleki|Pelipper": [
+   1.0,
+   0.0
+  ],
+  "Regieleki|Staraptor": [
+   0.995,
+   0.0
+  ],
+  "Regieleki|Dondozo": [
+   1.0,
+   0.0
+  ],
+  "Regieleki|Tatsugiri-Curly": [
+   0.665,
+   0.0
+  ],
+  "Regieleki|Ninetales-Alola": [
+   0.23,
+   0.0
+  ],
+  "Regieleki|Latios": [
+   0.515,
+   0.0
+  ],
+  "Regieleki|Terrakion": [
+   0.765,
+   0.0
+  ],
+  "Regieleki|Annihilape": [
+   0.03,
+   0.0
+  ],
+  "Regieleki|Swampert": [
+   0.005,
+   0.0
+  ],
+  "Regieleki|Grimmsnarl": [
+   0.15,
+   0.0
+  ],
+  "Regieleki|Gardevoir": [
+   0.54,
+   0.0
+  ],
+  "Regieleki|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Regieleki|Gengar": [
+   0.7,
+   0.0
+  ],
+  "Regieleki|Venusaur": [
+   0.15,
+   0.0
+  ],
+  "Regieleki|Sylveon": [
+   0.07,
+   0.0
+  ],
+  "Primarina|Gholdengo": [
+   0.76,
+   0.0
+  ],
+  "Primarina|Raichu": [
+   0.155,
+   0.0
+  ],
+  "Primarina|Farigiraf": [
+   0.97,
+   0.0
+  ],
+  "Primarina|Charizard": [
+   0.615,
+   0.0
+  ],
+  "Primarina|Kingambit": [
+   0.21,
+   0.0
+  ],
+  "Primarina|Floette-Eternal": [
+   0.21,
+   0.0
+  ],
+  "Primarina|Salamence": [
+   0.895,
+   0.0
+  ],
+  "Primarina|Archaludon": [
+   0.27,
+   0.0
+  ],
+  "Primarina|Indeedee-F": [
+   1.0,
+   0.0
+  ],
+  "Primarina|Pelipper": [
+   0.955,
+   0.0
+  ],
+  "Primarina|Staraptor": [
+   0.89,
+   0.0
+  ],
+  "Primarina|Dondozo": [
+   0.88,
+   0.0
+  ],
+  "Primarina|Tatsugiri-Curly": [
+   1.0,
+   0.0
+  ],
+  "Primarina|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Primarina|Latios": [
+   0.91,
+   0.0
+  ],
+  "Primarina|Terrakion": [
+   0.985,
+   0.0
+  ],
+  "Primarina|Annihilape": [
+   0.675,
+   0.0
+  ],
+  "Primarina|Swampert": [
+   0.84,
+   0.0
+  ],
+  "Primarina|Grimmsnarl": [
+   0.845,
+   0.0
+  ],
+  "Primarina|Gardevoir": [
+   0.705,
+   0.0
+  ],
+  "Primarina|Talonflame": [
+   0.995,
+   0.0
+  ],
+  "Primarina|Gengar": [
+   0.11,
+   0.0
+  ],
+  "Primarina|Venusaur": [
+   0.05,
+   0.0
+  ],
+  "Primarina|Sylveon": [
+   0.39,
+   0.0
+  ],
+  "Gholdengo|Raichu": [
+   0.785,
+   0.0
+  ],
+  "Gholdengo|Farigiraf": [
+   0.96,
+   0.0
+  ],
+  "Gholdengo|Charizard": [
+   0.01,
+   0.0
+  ],
+  "Gholdengo|Kingambit": [
+   0.0,
+   0.0
+  ],
+  "Gholdengo|Floette-Eternal": [
+   0.94,
+   0.0
+  ],
+  "Gholdengo|Salamence": [
+   0.96,
+   0.0
+  ],
+  "Gholdengo|Archaludon": [
+   0.25,
+   0.0
+  ],
+  "Gholdengo|Indeedee-F": [
+   0.995,
+   0.0
+  ],
+  "Gholdengo|Pelipper": [
+   1.0,
+   0.0
+  ],
+  "Gholdengo|Staraptor": [
+   0.89,
+   0.0
+  ],
+  "Gholdengo|Dondozo": [
+   0.625,
+   0.0
+  ],
+  "Gholdengo|Tatsugiri-Curly": [
+   0.625,
+   0.0
+  ],
+  "Gholdengo|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Gholdengo|Latios": [
+   1.0,
+   0.0
+  ],
+  "Gholdengo|Terrakion": [
+   0.74,
+   0.0
+  ],
+  "Gholdengo|Annihilape": [
+   0.875,
+   0.0
+  ],
+  "Gholdengo|Swampert": [
+   0.06,
+   0.0
+  ],
+  "Gholdengo|Grimmsnarl": [
+   1.0,
+   0.0
+  ],
+  "Gholdengo|Gardevoir": [
+   0.725,
+   0.0
+  ],
+  "Gholdengo|Talonflame": [
+   0.91,
+   0.0
+  ],
+  "Gholdengo|Gengar": [
+   0.025,
+   0.0
+  ],
+  "Gholdengo|Venusaur": [
+   1.0,
+   0.0
+  ],
+  "Gholdengo|Sylveon": [
+   0.98,
+   0.0
+  ],
+  "Raichu|Farigiraf": [
+   0.19,
+   0.0
+  ],
+  "Raichu|Charizard": [
+   0.69,
+   0.0
+  ],
+  "Raichu|Kingambit": [
+   0.97,
+   0.0
+  ],
+  "Raichu|Floette-Eternal": [
+   0.245,
+   0.0
+  ],
+  "Raichu|Salamence": [
+   0.595,
+   0.0
+  ],
+  "Raichu|Archaludon": [
+   0.39,
+   0.0
+  ],
+  "Raichu|Indeedee-F": [
+   0.36,
+   0.0
+  ],
+  "Raichu|Pelipper": [
+   0.14,
+   0.0
+  ],
+  "Raichu|Staraptor": [
+   0.655,
+   0.0
+  ],
+  "Raichu|Dondozo": [
+   0.78,
+   0.0
+  ],
+  "Raichu|Tatsugiri-Curly": [
+   0.115,
+   0.0
+  ],
+  "Raichu|Ninetales-Alola": [
+   0.575,
+   0.0
+  ],
+  "Raichu|Latios": [
+   0.015,
+   0.0
+  ],
+  "Raichu|Terrakion": [
+   0.825,
+   0.0
+  ],
+  "Raichu|Annihilape": [
+   0.07,
+   0.0
+  ],
+  "Raichu|Swampert": [
+   0.335,
+   0.0
+  ],
+  "Raichu|Grimmsnarl": [
+   0.15,
+   0.0
+  ],
+  "Raichu|Gardevoir": [
+   0.665,
+   0.0
+  ],
+  "Raichu|Talonflame": [
+   0.805,
+   0.0
+  ],
+  "Raichu|Gengar": [
+   0.69,
+   0.0
+  ],
+  "Raichu|Venusaur": [
+   0.015,
+   0.0
+  ],
+  "Raichu|Sylveon": [
+   0.065,
+   0.0
+  ],
+  "Farigiraf|Charizard": [
+   0.455,
+   0.0
+  ],
+  "Farigiraf|Kingambit": [
+   0.0,
+   0.0
+  ],
+  "Farigiraf|Floette-Eternal": [
+   0.065,
+   0.0
+  ],
+  "Farigiraf|Salamence": [
+   0.38,
+   0.0
+  ],
+  "Farigiraf|Archaludon": [
+   0.0,
+   0.0
+  ],
+  "Farigiraf|Indeedee-F": [
+   0.735,
+   0.0
+  ],
+  "Farigiraf|Pelipper": [
+   0.625,
+   0.0
+  ],
+  "Farigiraf|Staraptor": [
+   0.705,
+   0.0
+  ],
+  "Farigiraf|Dondozo": [
+   0.7,
+   0.0
+  ],
+  "Farigiraf|Tatsugiri-Curly": [
+   0.345,
+   0.0
+  ],
+  "Farigiraf|Ninetales-Alola": [
+   0.225,
+   0.0
+  ],
+  "Farigiraf|Latios": [
+   0.625,
+   0.0
+  ],
+  "Farigiraf|Terrakion": [
+   0.77,
+   0.0
+  ],
+  "Farigiraf|Annihilape": [
+   0.69,
+   0.0
+  ],
+  "Farigiraf|Swampert": [
+   0.76,
+   0.0
+  ],
+  "Farigiraf|Grimmsnarl": [
+   0.0,
+   0.0
+  ],
+  "Farigiraf|Gardevoir": [
+   0.005,
+   0.0
+  ],
+  "Farigiraf|Talonflame": [
+   0.99,
+   0.0
+  ],
+  "Farigiraf|Gengar": [
+   0.75,
+   0.0
+  ],
+  "Farigiraf|Venusaur": [
+   0.935,
+   0.0
+  ],
+  "Farigiraf|Sylveon": [
+   0.01,
+   0.0
+  ],
+  "Charizard|Kingambit": [
+   0.61,
+   0.0
+  ],
+  "Charizard|Floette-Eternal": [
+   0.53,
+   0.0
+  ],
+  "Charizard|Salamence": [
+   0.135,
+   0.0
+  ],
+  "Charizard|Archaludon": [
+   0.63,
+   0.0
+  ],
+  "Charizard|Indeedee-F": [
+   0.54,
+   0.0
+  ],
+  "Charizard|Pelipper": [
+   0.715,
+   0.0
+  ],
+  "Charizard|Staraptor": [
+   0.82,
+   0.0
+  ],
+  "Charizard|Dondozo": [
+   0.96,
+   0.0
+  ],
+  "Charizard|Tatsugiri-Curly": [
+   0.09,
+   0.0
+  ],
+  "Charizard|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Charizard|Latios": [
+   0.195,
+   0.0
+  ],
+  "Charizard|Terrakion": [
+   0.025,
+   0.0
+  ],
+  "Charizard|Annihilape": [
+   0.355,
+   0.0
+  ],
+  "Charizard|Swampert": [
+   0.76,
+   0.0
+  ],
+  "Charizard|Grimmsnarl": [
+   0.71,
+   0.0
+  ],
+  "Charizard|Gardevoir": [
+   0.52,
+   0.0
+  ],
+  "Charizard|Talonflame": [
+   0.34,
+   0.0
+  ],
+  "Charizard|Gengar": [
+   0.885,
+   0.0
+  ],
+  "Charizard|Venusaur": [
+   0.31,
+   0.0
+  ],
+  "Charizard|Sylveon": [
+   0.51,
+   0.0
+  ],
+  "Kingambit|Floette-Eternal": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Salamence": [
+   0.985,
+   0.0
+  ],
+  "Kingambit|Archaludon": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Indeedee-F": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Pelipper": [
+   0.955,
+   0.0
+  ],
+  "Kingambit|Staraptor": [
+   0.005,
+   0.0
+  ],
+  "Kingambit|Dondozo": [
+   0.465,
+   0.0
+  ],
+  "Kingambit|Tatsugiri-Curly": [
+   0.945,
+   0.0
+  ],
+  "Kingambit|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Latios": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Terrakion": [
+   0.0,
+   0.0
+  ],
+  "Kingambit|Annihilape": [
+   0.095,
+   0.0
+  ],
+  "Kingambit|Swampert": [
+   0.63,
+   0.0
+  ],
+  "Kingambit|Grimmsnarl": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Gardevoir": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Talonflame": [
+   0.905,
+   0.0
+  ],
+  "Kingambit|Gengar": [
+   0.95,
+   0.0
+  ],
+  "Kingambit|Venusaur": [
+   1.0,
+   0.0
+  ],
+  "Kingambit|Sylveon": [
+   0.99,
+   0.0
+  ],
+  "Floette-Eternal|Salamence": [
+   1.0,
+   0.0
+  ],
+  "Floette-Eternal|Archaludon": [
+   0.08,
+   0.0
+  ],
+  "Floette-Eternal|Indeedee-F": [
+   0.925,
+   0.0
+  ],
+  "Floette-Eternal|Pelipper": [
+   0.95,
+   0.0
+  ],
+  "Floette-Eternal|Staraptor": [
+   0.975,
+   0.0
+  ],
+  "Floette-Eternal|Dondozo": [
+   0.93,
+   0.0
+  ],
+  "Floette-Eternal|Tatsugiri-Curly": [
+   1.0,
+   0.0
+  ],
+  "Floette-Eternal|Ninetales-Alola": [
+   0.91,
+   0.0
+  ],
+  "Floette-Eternal|Latios": [
+   0.995,
+   0.0
+  ],
+  "Floette-Eternal|Terrakion": [
+   0.93,
+   0.0
+  ],
+  "Floette-Eternal|Annihilape": [
+   0.925,
+   0.0
+  ],
+  "Floette-Eternal|Swampert": [
+   0.805,
+   0.0
+  ],
+  "Floette-Eternal|Grimmsnarl": [
+   0.755,
+   0.0
+  ],
+  "Floette-Eternal|Gardevoir": [
+   0.85,
+   0.0
+  ],
+  "Floette-Eternal|Talonflame": [
+   0.435,
+   0.0
+  ],
+  "Floette-Eternal|Gengar": [
+   0.095,
+   0.0
+  ],
+  "Floette-Eternal|Venusaur": [
+   0.165,
+   0.0
+  ],
+  "Floette-Eternal|Sylveon": [
+   0.33,
+   0.0
+  ],
+  "Salamence|Archaludon": [
+   0.005,
+   0.0
+  ],
+  "Salamence|Indeedee-F": [
+   0.34,
+   0.0
+  ],
+  "Salamence|Pelipper": [
+   0.505,
+   0.0
+  ],
+  "Salamence|Staraptor": [
+   1.0,
+   0.0
+  ],
+  "Salamence|Dondozo": [
+   0.98,
+   0.0
+  ],
+  "Salamence|Tatsugiri-Curly": [
+   0.39,
+   0.0
+  ],
+  "Salamence|Ninetales-Alola": [
+   0.01,
+   0.0
+  ],
+  "Salamence|Latios": [
+   0.46,
+   0.0
+  ],
+  "Salamence|Terrakion": [
+   0.935,
+   0.0
+  ],
+  "Salamence|Annihilape": [
+   0.23,
+   0.0
+  ],
+  "Salamence|Swampert": [
+   0.205,
+   0.0
+  ],
+  "Salamence|Grimmsnarl": [
+   0.875,
+   0.0
+  ],
+  "Salamence|Gardevoir": [
+   0.145,
+   0.0
+  ],
+  "Salamence|Talonflame": [
+   0.99,
+   0.0
+  ],
+  "Salamence|Gengar": [
+   0.36,
+   0.0
+  ],
+  "Salamence|Venusaur": [
+   0.925,
+   0.0
+  ],
+  "Salamence|Sylveon": [
+   0.02,
+   0.0
+  ],
+  "Archaludon|Indeedee-F": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Pelipper": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Staraptor": [
+   0.315,
+   0.0
+  ],
+  "Archaludon|Dondozo": [
+   0.57,
+   0.0
+  ],
+  "Archaludon|Tatsugiri-Curly": [
+   0.835,
+   0.0
+  ],
+  "Archaludon|Ninetales-Alola": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Latios": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Terrakion": [
+   0.02,
+   0.0
+  ],
+  "Archaludon|Annihilape": [
+   0.16,
+   0.0
+  ],
+  "Archaludon|Swampert": [
+   0.48,
+   0.0
+  ],
+  "Archaludon|Grimmsnarl": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Gardevoir": [
+   0.96,
+   0.0
+  ],
+  "Archaludon|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Gengar": [
+   0.735,
+   0.0
+  ],
+  "Archaludon|Venusaur": [
+   1.0,
+   0.0
+  ],
+  "Archaludon|Sylveon": [
+   0.995,
+   0.0
+  ],
+  "Indeedee-F|Pelipper": [
+   0.97,
+   0.0
+  ],
+  "Indeedee-F|Staraptor": [
+   0.46,
+   0.0
+  ],
+  "Indeedee-F|Dondozo": [
+   0.805,
+   0.0
+  ],
+  "Indeedee-F|Tatsugiri-Curly": [
+   0.37,
+   0.0
+  ],
+  "Indeedee-F|Ninetales-Alola": [
+   0.12,
+   0.0
+  ],
+  "Indeedee-F|Latios": [
+   0.335,
+   0.0
+  ],
+  "Indeedee-F|Terrakion": [
+   0.965,
+   0.0
+  ],
+  "Indeedee-F|Annihilape": [
+   0.88,
+   0.0
+  ],
+  "Indeedee-F|Swampert": [
+   0.69,
+   0.0
+  ],
+  "Indeedee-F|Grimmsnarl": [
+   0.0,
+   0.0
+  ],
+  "Indeedee-F|Gardevoir": [
+   0.005,
+   0.0
+  ],
+  "Indeedee-F|Talonflame": [
+   1.0,
+   0.0
+  ],
+  "Indeedee-F|Gengar": [
+   0.955,
+   0.0
+  ],
+  "Indeedee-F|Venusaur": [
+   0.85,
+   0.0
+  ],
+  "Indeedee-F|Sylveon": [
+   0.01,
+   0.0
+  ],
+  "Pelipper|Staraptor": [
+   0.99,
+   0.0
+  ],
+  "Pelipper|Dondozo": [
+   0.825,
+   0.0
+  ],
+  "Pelipper|Tatsugiri-Curly": [
+   0.09,
+   0.0
+  ],
+  "Pelipper|Ninetales-Alola": [
+   0.615,
+   0.0
+  ],
+  "Pelipper|Latios": [
+   0.11,
+   0.0
+  ],
+  "Pelipper|Terrakion": [
+   0.575,
+   0.0
+  ],
+  "Pelipper|Annihilape": [
+   0.9,
+   0.0
+  ],
+  "Pelipper|Swampert": [
+   0.755,
+   0.0
+  ],
+  "Pelipper|Grimmsnarl": [
+   0.47,
+   0.0
+  ],
+  "Pelipper|Gardevoir": [
+   0.14,
+   0.0
+  ],
+  "Pelipper|Talonflame": [
+   0.71,
+   0.0
+  ],
+  "Pelipper|Gengar": [
+   0.315,
+   0.0
+  ],
+  "Pelipper|Venusaur": [
+   0.325,
+   0.0
+  ],
+  "Pelipper|Sylveon": [
+   0.07,
+   0.0
+  ],
+  "Staraptor|Dondozo": [
+   0.66,
+   0.0
+  ],
+  "Staraptor|Tatsugiri-Curly": [
+   0.205,
+   0.0
+  ],
+  "Staraptor|Ninetales-Alola": [
+   0.85,
+   0.0
+  ],
+  "Staraptor|Latios": [
+   0.135,
+   0.0
+  ],
+  "Staraptor|Terrakion": [
+   1.0,
+   0.0
+  ],
+  "Staraptor|Annihilape": [
+   0.83,
+   0.0
+  ],
+  "Staraptor|Swampert": [
+   0.855,
+   0.0
+  ],
+  "Staraptor|Grimmsnarl": [
+   0.925,
+   0.0
+  ],
+  "Staraptor|Gardevoir": [
+   0.54,
+   0.0
+  ],
+  "Staraptor|Talonflame": [
+   0.32,
+   0.0
+  ],
+  "Staraptor|Gengar": [
+   0.51,
+   0.0
+  ],
+  "Staraptor|Venusaur": [
+   0.535,
+   0.0
+  ],
+  "Staraptor|Sylveon": [
+   0.11,
+   0.0
+  ],
+  "Dondozo|Tatsugiri-Curly": [
+   0.215,
+   0.0
+  ],
+  "Dondozo|Ninetales-Alola": [
+   0.97,
+   0.0
+  ],
+  "Dondozo|Latios": [
+   0.19,
+   0.0
+  ],
+  "Dondozo|Terrakion": [
+   0.905,
+   0.0
+  ],
+  "Dondozo|Annihilape": [
+   0.21,
+   0.0
+  ],
+  "Dondozo|Swampert": [
+   0.75,
+   0.0
+  ],
+  "Dondozo|Grimmsnarl": [
+   0.8,
+   0.0
+  ],
+  "Dondozo|Gardevoir": [
+   0.5,
+   0.0
+  ],
+  "Dondozo|Talonflame": [
+   0.995,
+   0.0
+  ],
+  "Dondozo|Gengar": [
+   0.25,
+   0.0
+  ],
+  "Dondozo|Venusaur": [
+   0.015,
+   0.0
+  ],
+  "Dondozo|Sylveon": [
+   0.245,
+   0.0
+  ],
+  "Tatsugiri-Curly|Ninetales-Alola": [
+   0.215,
+   0.0
+  ],
+  "Tatsugiri-Curly|Latios": [
+   0.205,
+   0.0
+  ],
+  "Tatsugiri-Curly|Terrakion": [
+   0.635,
+   0.0
+  ],
+  "Tatsugiri-Curly|Annihilape": [
+   0.16,
+   0.0
+  ],
+  "Tatsugiri-Curly|Swampert": [
+   0.855,
+   0.0
+  ],
+  "Tatsugiri-Curly|Grimmsnarl": [
+   0.06,
+   0.0
+  ],
+  "Tatsugiri-Curly|Gardevoir": [
+   0.015,
+   0.0
+  ],
+  "Tatsugiri-Curly|Talonflame": [
+   0.905,
+   0.0
+  ],
+  "Tatsugiri-Curly|Gengar": [
+   0.77,
+   0.0
+  ],
+  "Tatsugiri-Curly|Venusaur": [
+   0.63,
+   0.0
+  ],
+  "Tatsugiri-Curly|Sylveon": [
+   0.0,
+   0.0
+  ],
+  "Ninetales-Alola|Latios": [
+   0.75,
+   0.0
+  ],
+  "Ninetales-Alola|Terrakion": [
+   0.145,
+   0.0
+  ],
+  "Ninetales-Alola|Annihilape": [
+   0.015,
+   0.0
+  ],
+  "Ninetales-Alola|Swampert": [
+   0.895,
+   0.0
+  ],
+  "Ninetales-Alola|Grimmsnarl": [
+   0.765,
+   0.0
+  ],
+  "Ninetales-Alola|Gardevoir": [
+   0.24,
+   0.0
+  ],
+  "Ninetales-Alola|Talonflame": [
+   0.79,
+   0.0
+  ],
+  "Ninetales-Alola|Gengar": [
+   0.0,
+   0.0
+  ],
+  "Ninetales-Alola|Venusaur": [
+   0.315,
+   0.0
+  ],
+  "Ninetales-Alola|Sylveon": [
+   0.355,
+   0.0
+  ],
+  "Latios|Terrakion": [
+   0.965,
+   0.0
+  ],
+  "Latios|Annihilape": [
+   0.135,
+   0.0
+  ],
+  "Latios|Swampert": [
+   0.2,
+   0.0
+  ],
+  "Latios|Grimmsnarl": [
+   0.0,
+   0.0
+  ],
+  "Latios|Gardevoir": [
+   0.005,
+   0.0
+  ],
+  "Latios|Talonflame": [
+   0.91,
+   0.0
+  ],
+  "Latios|Gengar": [
+   0.3,
+   0.0
+  ],
+  "Latios|Venusaur": [
+   0.515,
+   0.0
+  ],
+  "Latios|Sylveon": [
+   0.01,
+   0.0
+  ],
+  "Terrakion|Annihilape": [
+   0.0,
+   0.0
+  ],
+  "Terrakion|Swampert": [
+   0.535,
+   0.0
+  ],
+  "Terrakion|Grimmsnarl": [
+   0.095,
+   0.0
+  ],
+  "Terrakion|Gardevoir": [
+   0.215,
+   0.0
+  ],
+  "Terrakion|Talonflame": [
+   0.99,
+   0.0
+  ],
+  "Terrakion|Gengar": [
+   0.525,
+   0.0
+  ],
+  "Terrakion|Venusaur": [
+   0.315,
+   0.0
+  ],
+  "Terrakion|Sylveon": [
+   0.145,
+   0.0
+  ],
+  "Annihilape|Swampert": [
+   0.955,
+   0.0
+  ],
+  "Annihilape|Grimmsnarl": [
+   0.9,
+   0.0
+  ],
+  "Annihilape|Gardevoir": [
+   0.895,
+   0.0
+  ],
+  "Annihilape|Talonflame": [
+   0.735,
+   0.0
+  ],
+  "Annihilape|Gengar": [
+   0.89,
+   0.0
+  ],
+  "Annihilape|Venusaur": [
+   0.91,
+   0.0
+  ],
+  "Annihilape|Sylveon": [
+   0.365,
+   0.0
+  ],
+  "Swampert|Grimmsnarl": [
+   0.45,
+   0.0
+  ],
+  "Swampert|Gardevoir": [
+   0.51,
+   0.0
+  ],
+  "Swampert|Talonflame": [
+   0.865,
+   0.0
+  ],
+  "Swampert|Gengar": [
+   0.91,
+   0.0
+  ],
+  "Swampert|Venusaur": [
+   0.025,
+   0.0
+  ],
+  "Swampert|Sylveon": [
+   0.24,
+   0.0
+  ],
+  "Grimmsnarl|Gardevoir": [
+   0.36,
+   0.0
+  ],
+  "Grimmsnarl|Talonflame": [
+   0.345,
+   0.0
+  ],
+  "Grimmsnarl|Gengar": [
+   0.05,
+   0.0
+  ],
+  "Grimmsnarl|Venusaur": [
+   0.01,
+   0.0
+  ],
+  "Grimmsnarl|Sylveon": [
+   0.03,
+   0.0
+  ],
+  "Gardevoir|Talonflame": [
+   0.58,
+   0.0
+  ],
+  "Gardevoir|Gengar": [
+   0.04,
+   0.0
+  ],
+  "Gardevoir|Venusaur": [
+   0.33,
+   0.0
+  ],
+  "Gardevoir|Sylveon": [
+   0.09,
+   0.0
+  ],
+  "Talonflame|Gengar": [
+   0.15,
+   0.0
+  ],
+  "Talonflame|Venusaur": [
+   0.455,
+   0.0
+  ],
+  "Talonflame|Sylveon": [
+   0.1,
+   0.0
+  ],
+  "Gengar|Venusaur": [
+   0.94,
+   0.0
+  ],
+  "Gengar|Sylveon": [
+   0.535,
+   0.0
+  ],
+  "Venusaur|Sylveon": [
+   0.855,
+   0.0
+  ]
+ }
+}
