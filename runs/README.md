@@ -106,3 +106,28 @@ pairs as the rule-bot rematches. 400 games per row unless noted.
 
 Fast: about 50 ms median and 1-1.5 s p95 per move decision. Live: 62 ms median and 9.2 s p95 (endgame depth 2).
 The option B v3 head and its 30-minute gate are on branch `option-ab-v3`.
+
+## regmd_ft: fine-tune the 192M model on real Reg M-D teams (`regmd_ft_results/`)
+
+Planned, not run yet. Starts a new run from the 192.3M weights (`--init-mode checkpoint`; the saved model has
+no optimizer state, so Muon starts fresh) in `gen9championsvgc2026regmd`, with `regmd_ft_results/overrides.json`:
+the same model and trainer settings, cosine LR 1e-4 to 2e-5 over 80M steps, entropy 0.01 to 0.005, no HP
+shaping, `snapshot_every` 5M. The model already has an embedding for every species in the engine; the 8 species
+new in Reg M-D (Heatran, Regieleki, Regidrago, Basculegion, Latios, Latias, Regirock, Cobalion) start from their
+untrained embeddings.
+
+Teams: `data/teams/regmd_train_pool.json` (1,199 teams, from `scripts/build_regmd_pool.py`): 55 tournament team
+sheets and ~310 variants with other real sets of the same species, ~360 teams built from the 100 most used teams
+on Pikalytics (more for the more used ones), every team built in this project and ~150 variants, and 300 teams of
+the old Reg M-C pool that are legal in Reg M-D. The held-out pool `benchmarks/team_pools/regmd_eval_tournament.json`
+is 16 tournament sheets whose species sets appear in no training team (`check_team_leakage.py`: 0 leaks).
+
+```
+python scripts/colab_train_chunk.py --run runs/regmd_ft --minutes 30 \
+  --init-mode checkpoint --bc-checkpoint play.pt \
+  --teams data/teams/regmd_train_pool.json --eval-teams benchmarks/team_pools/regmd_eval_tournament.json \
+  --overrides runs/regmd_ft_results/overrides.json
+```
+
+A CPU smoke test (64 envs, 23 updates) trained, saved and resumed: 84% vs the heuristic on random Reg M-D sets
+and 95% greedy on the held-out tournament teams at the start.

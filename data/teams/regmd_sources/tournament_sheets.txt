@@ -1,0 +1,498 @@
+# source: tournament team sheets linked from pikalytics.com/topteams (Reg M-D, updated 2026-12-09), read 2026-12-14; EVs are not on sheets
+# 1
+Sneasler|White Herb|Unburden|Adamant|Fake Out/Close Combat/Dire Claw/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/High Horsepower
+Salamence|Salamencite|Intimidate|Timid|Protect/Hyper Voice/Draco Meteor/Tailwind
+Heatran|Shuca Berry|Flash Fire|Modest|Magma Storm/Substitute/Earth Power/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Protect/Zap Cannon/Focus Blast/Fake Out
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+# 2
+Regirock|Grassy Seed|Clear Body|Impish|Rock Slide/Body Press/Protect/Iron Defense
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/U-turn/Grassy Glide/Wood Hammer
+Floette-Eternal|Floettite|Flower Veil|Modest|Moonblast/Draining Kiss/Calm Mind/Protect
+Incineroar|Sitrus Berry|Intimidate|Careful|Fake Out/Flare Blitz/Parting Shot/Throat Chop
+Basculegion|Focus Sash|Adaptability|Adamant|Last Respects/Liquidation/Aqua Jet/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Fake Out/Focus Blast/Protect
+# 3
+Metagross|Metagrossite|Clear Body|Jolly|Steel Roller/Stomping Tantrum/Psychic Fangs/Protect
+Whimsicott|Focus Sash|Prankster|Timid|Tailwind/Moonblast/Encore/Protect
+Sneasler|Psychic Seed|Unburden|Adamant|Close Combat/Rock Slide/Protect/Dire Claw
+Meganium|Meganiumite|Overgrow|Modest|Solar Beam/Weather Ball/Dazzling Gleam/Protect
+Indeedee-F|Rocky Helmet|Psychic Surge|Bold|Psychic/Helping Hand/Follow Me/Protect
+Regidrago|Dragon Fang|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Protect/Earth Power
+# 4
+Regieleki|Focus Sash|Transistor|Timid|Thunderbolt/Round/Electroweb/Protect
+Sylveon|Fairy Feather|Pixilate|Modest|Hyper Voice/Quick Attack/Round/Protect
+Sneasler|White Herb|Unburden|Jolly|Fake Out/Close Combat/Dire Claw/Protect
+Rillaboom|Assault Vest|Grassy Surge|Jolly|Fake Out/Grassy Glide/Wood Hammer/U-turn
+Garchomp|Garchompite Z|Rough Skin|Modest|Draco Meteor/Flamethrower/Earth Power/Protect
+Kingambit|Life Orb|Defiant|Adamant|Swords Dance/Protect/Sucker Punch/Kowtow Cleave
+# 5
+Basculegion|Choice Band|Swift Swim|Jolly|Aqua Jet/Flip Turn/Wave Crash/Last Respects
+Pelipper|Damp Rock|Drizzle|Bold|Weather Ball/Hurricane/Wide Guard/Tailwind
+Archaludon|Assault Vest|Stamina|Calm|Electro Shot/Dragon Pulse/Snarl/Flash Cannon
+Golisopod|Golisopite|Emergency Exit|Adamant|Protect/Iron Head/Leech Life/Sucker Punch
+Raichu|Raichunite X|Lightning Rod|Jolly|Fake Out/Volt Switch/Volt Tackle/Rain Dance
+Sneasler|Electric Seed|Unburden|Adamant|Protect/Swords Dance/Close Combat/Dire Claw
+# 6
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Fake Out/Wood Hammer/U-turn
+Heatran|Heatranite|Flash Fire|Modest|Earth Power/Heat Wave/Protect/Magma Storm
+Sneasler|Grassy Seed|Unburden|Adamant|Close Combat/Protect/Gunk Shot/Fake Out
+Garchomp|Choice Scarf|Rough Skin|Adamant|Dragon Claw/Rock Slide/Stomping Tantrum/Rock Tomb
+Ninetales-Alola|Light Clay|Snow Warning|Timid|Blizzard/Aurora Veil/Protect/Encore
+Milotic|Leftovers|Competitive|Calm|Protect/Coil/Muddy Water/Hypnosis
+# 7
+Sneasler|Focus Sash|Poison Touch|Jolly|Fake Out/Close Combat/Dire Claw/Coaching
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Protect/Zap Cannon/Focus Blast
+Golisopod|Golisopite|Emergency Exit|Adamant|Protect/Drill Run/Leech Life/Iron Head
+Arcanine|Mirror Herb|Intimidate|Adamant|Protect/Extreme Speed/Will-O-Wisp/Flare Blitz
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Protect/Psychic/Thunderbolt/Trick Room
+Primarina|Leftovers|Liquid Voice|Modest|Protect/Calm Mind/Hyper Voice/Moonblast
+# 8
+Cobalion|Grassy Seed|Justified|Impish|Iron Head/Body Press/Iron Defense/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/High Horsepower/Fake Out/Grassy Glide
+Latios|Life Orb|Levitate|Timid|Draco Meteor/Luster Purge/Tailwind/Protect
+Floette-Eternal|Floettite|Flower Veil|Modest|Dazzling Gleam/Draining Kiss/Calm Mind/Protect
+Tyranitar|Tyranitarite|Sand Stream|Jolly|Rock Slide/Knock Off/Dragon Dance/Protect
+Excadrill|Focus Sash|Sand Rush|Jolly|Iron Head/High Horsepower/Rock Slide/Protect
+# 9
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Rillaboom|Miracle Seed|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+Basculegion|Choice Scarf|Adaptability|Jolly|Wave Crash/Last Respects/Aqua Jet/Flip Turn
+Staraptor|Staraptite|Intimidate|Jolly|Close Combat/Brave Bird/Tailwind/Protect
+Kingambit|Assault Vest|Defiant|Adamant|Kowtow Cleave/Sucker Punch/Iron Head/Low Kick
+# 10
+Whimsicott|Focus Sash|Prankster|Timid|Tailwind/Moonblast/Encore/Protect
+Regidrago|Life Orb|Dragon's Maw|Timid|Draco Meteor/Earth Power/Dragon Energy/Protect
+Gholdengo|Choice Specs|Good as Gold|Modest|Make It Rain/Shadow Ball/Power Gem/Trick
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/High Horsepower/Grassy Glide/Fake Out
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Rock Tomb/Gunk Shot/Protect
+Charizard|Charizardite Y|Drought|Modest|Heat Wave/Weather Ball/Scorching Sands/Protect
+# 11
+Basculegion|Focus Sash|Adaptability|Adamant|Aqua Jet/Last Respects/Liquidation/Protect
+Floette-Eternal|Floettite|Flower Veil|Modest|Calm Mind/Draining Kiss/Moonblast/Protect
+Incineroar|Sitrus Berry|Intimidate|Careful|Snarl/Fake Out/Flare Blitz/Parting Shot
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/High Horsepower/Wood Hammer
+Salamence|Salamencite|Intimidate|Timid|Draco Meteor/Hyper Voice/Protect/Tailwind
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Dire Claw/Fake Out/Protect
+# 12
+Floette-Eternal|Floettite|Flower Veil|Modest|Dazzling Gleam/Protect/Calm Mind/Draining Kiss
+Sableye|Wide Lens|Prankster|Calm|Fake Out/Rain Dance/Will-O-Wisp/Snarl
+Overqwil|Life Orb|Swift Swim|Adamant|Protect/Gunk Shot/Throat Chop/Liquidation
+Pelipper|Choice Scarf|Drizzle|Timid|Tailwind/Hurricane/Weather Ball/Muddy Water
+Archaludon|Leftovers|Stamina|Modest|Dragon Pulse/Aura Sphere/Electro Shot/Protect
+Basculegion-F|Focus Sash|Swift Swim|Modest|Muddy Water/Ice Beam/Shadow Ball/Protect
+# 13
+Garchomp|Garchompite Z|Rough Skin|Modest|Draco Meteor/Earth Power/Power Gem/Protect
+Heatran|Heatranite|Flash Fire|Modest|Heat Wave/Magma Storm/Earth Power/Protect
+Regieleki|Life Orb|Transistor|Modest|Thunderbolt/Electroweb/Volt Switch/Protect
+Basculegion|Choice Scarf|Adaptability|Jolly|Wave Crash/Flip Turn/Aqua Jet/Last Respects
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Wood Hammer/U-turn/Fake Out
+Ninetales-Alola|Light Clay|Snow Warning|Timid|Blizzard/Aurora Veil/Encore/Protect
+# 14
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Regieleki|Magnet|Transistor|Modest|Thunderbolt/Electroweb/Protect/Volt Switch
+Basculegion|Life Orb|Adaptability|Adamant|Wave Crash/Last Respects/Protect/Aqua Jet
+Farigiraf|Sitrus Berry|Armor Tail|Sassy|Psychic/Protect/Trick Room/Helping Hand
+Camerupt|Cameruptite|Solid Rock|Quiet|Heat Wave/Earth Power/Ancient Power/Protect
+Floette-Eternal|Floettite|Flower Veil|Modest|Moonblast/Dazzling Gleam/Calm Mind/Protect
+# 15
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Regieleki|Magnet|Transistor|Modest|Thunderbolt/Electroweb/Volt Switch/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Wood Hammer/High Horsepower/Fake Out
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Primarina|Rindo Berry|Liquid Voice|Modest|Hyper Voice/Moonblast/Haze/Protect
+Sneasler|Grassy Seed|Unburden|Adamant|Close Combat/Dire Claw/Swords Dance/Protect
+# 16
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Salamence|Salamencite|Intimidate|Timid|Hyper Voice/Draco Meteor/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/High Horsepower
+Heatran|Life Orb|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Sneasler|Grassy Seed|Unburden|Adamant|Dire Claw/Close Combat/Rock Slide/Protect
+Basculegion|Choice Scarf|Adaptability|Jolly|Wave Crash/Last Respects/Aqua Jet/Flip Turn
+# 17
+Heatran|Leftovers|Flash Fire|Modest|Heat Wave/Earth Power/Flash Cannon/Protect
+Primarina|Sitrus Berry|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+Regieleki|Focus Sash|Transistor|Modest|Thunder Cage/Electroweb/Volt Switch/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/Stomping Tantrum
+Garchomp|Life Orb|Rough Skin|Jolly|Stomping Tantrum/Rock Slide/Dragon Claw/Protect
+Froslass|Froslassite|Snow Cloak|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+# 18
+Salamence|Salamencite|Intimidate|Timid|Draco Meteor/Hyper Voice/Tailwind/Protect
+Tyranitar|Tyranitarite|Sand Stream|Jolly|Rock Slide/Knock Off/Dragon Dance/Protect
+Excadrill|Focus Sash|Sand Rush|Adamant|Iron Head/High Horsepower/Rock Slide/Protect
+Heatran|Life Orb|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Milotic|Sitrus Berry|Competitive|Calm|Scald/Ice Beam/Haze/Protect
+Pawmot|Assault Vest|Iron Fist|Jolly|Double Shock/Close Combat/Ice Punch/Fake Out
+# 19
+Latias|Latiasite|Levitate|Timid|Protect/Mist Ball/Tailwind/Dragon Pulse
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Wood Hammer/Fake Out/U-turn
+Incineroar|Sitrus Berry|Intimidate|Impish|Fake Out/Darkest Lariat/Flare Blitz/Parting Shot
+Floette-Eternal|Floettite|Flower Veil|Modest|Moonblast/Dazzling Gleam/Calm Mind/Protect
+Gholdengo|Choice Specs|Good as Gold|Modest|Make It Rain/Shadow Ball/Power Gem/Thunderbolt
+Terrakion|Life Orb|Justified|Jolly|Rock Slide/Close Combat/High Horsepower/Protect
+# 20
+Gardevoir|Gardevoirite|Trace|Modest|Protect/Hyper Voice/Expanding Force/Aura Sphere
+Indeedee-F|Rocky Helmet|Psychic Surge|Calm|Dazzling Gleam/Trick Room/Follow Me/Helping Hand
+Archaludon|Leftovers|Stamina|Modest|Protect/Draco Meteor/Flash Cannon/Electro Shot
+Pelipper|Focus Sash|Drizzle|Modest|Protect/Weather Ball/Hurricane/Tailwind
+Regidrago|Choice Specs|Dragon's Maw|Timid|Earth Power/Dragon Energy/Dragon Pulse/Ancient Power
+Talonflame|Sharp Beak|Gale Wings|Jolly|Protect/Tailwind/Dual Wingbeat/Flare Blitz
+# 21
+Charizard|Charizardite Y|Blaze|Modest|Heat Wave/Weather Ball/Solar Beam/Protect
+Venusaur|Life Orb|Chlorophyll|Modest|Earth Power/Sludge Bomb/Sleep Powder/Protect
+Garchomp|Choice Band|Rough Skin|Adamant|Earthquake/Rock Slide/Dragon Claw/Stomping Tantrum
+Basculegion|Choice Scarf|Adaptability|Adamant|Wave Crash/Last Respects/Aqua Jet/Flip Turn
+Farigiraf|Sitrus Berry|Armor Tail|Bold|Psychic/Helping Hand/Protect/Trick Room
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Encore/Tailwind/Protect
+# 22
+Salamence|Salamencite|Intimidate|Timid|Double-Edge/Draco Meteor/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/U-turn
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Incineroar|Sitrus Berry|Intimidate|Impish|Flare Blitz/Throat Chop/Fake Out/Parting Shot
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+# 23
+Regidrago|Life Orb|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Earth Power/Protect
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Tailwind/Encore/Charm
+Staraptor|Staraptite|Intimidate|Jolly|Close Combat/Brave Bird/Roost/Protect
+Indeedee-F|Rocky Helmet|Psychic Surge|Bold|Follow Me/Helping Hand/Trick Room/Psychic
+Gardevoir|Gardevoirite|Synchronize|Modest|Hyper Voice/Expanding Force/Thunderbolt/Protect
+Heatran|Assault Vest|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Power Gem
+# 24
+Froslass|Froslassite|Cursed Body|Timid|Protect/Blizzard/Shadow Ball/Aurora Veil
+Latias|Latiasite|Levitate|Timid|Protect/Dragon Pulse/Mist Ball/Calm Mind
+Regieleki|Focus Sash|Transistor|Timid|Protect/Thunderbolt/Electroweb/Volt Switch
+Sneasler|Grassy Seed|Unburden|Adamant|Protect/Close Combat/Gunk Shot/Acrobatics
+Heatran|Shuca Berry|Flash Fire|Modest|Protect/Heat Wave/Flash Cannon/Earth Power
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/High Horsepower/Grassy Glide
+# 25
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Primarina|Leftovers|Liquid Voice|Timid|Hyper Voice/Moonblast/Haze/Protect
+Regidrago|Choice Scarf|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Dragon Pulse/Earth Power
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+# 26
+Incineroar|Sitrus Berry|Intimidate|Adamant|Flare Blitz/Darkest Lariat/Fake Out/Parting Shot
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Knock Off/Grassy Glide/Fake Out
+Sneasler|Grassy Seed|Unburden|Adamant|Close Combat/Dire Claw/Fake Out/Protect
+Floette-Eternal|Floettite|Flower Veil|Timid|Moonblast/Dazzling Gleam/Protect/Calm Mind
+Dondozo|Leftovers|Oblivious|Careful|Earthquake/Wave Crash/Order Up/Protect
+Tatsugiri|Tatsugirinite|Commander|Modest|Draco Meteor/Muddy Water/Protect/Icy Wind
+# 27
+Latias|Latiasite|Levitate|Timid|Mist Ball/Draco Meteor/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+Incineroar|Sitrus Berry|Intimidate|Careful|Throat Chop/Flare Blitz/Fake Out/Parting Shot
+Sneasler|Grassy Seed|Unburden|Adamant|Dire Claw/Close Combat/Swords Dance/Protect
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Earth Power/Flash Cannon/Protect
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+# 28
+Garchomp|Choice Scarf|Rough Skin|Adamant|Earthquake/Dragon Claw/Stomping Tantrum/Rock Slide
+Venusaur|Life Orb|Chlorophyll|Modest|Solar Beam/Sludge Bomb/Earth Power/Protect
+Incineroar|Sitrus Berry|Intimidate|Careful|Flare Blitz/Throat Chop/Fake Out/Parting Shot
+Charizard|Charizardite Y|Blaze|Modest|Heat Wave/Weather Ball/Helping Hand/Protect
+Toxapex|Leftovers|Regenerator|Bold|Infestation/Toxic/Wide Guard/Baneful Bunker
+Sylveon|Fairy Feather|Pixilate|Modest|Hyper Voice/Hyper Beam/Yawn/Detect
+# 29
+Primarina|Choice Specs|Liquid Voice|Modest|Hyper Voice/Energy Ball/Dazzling Gleam/Moonblast
+Raichu|Raichunite Y|Lightning Rod|Timid|Protect/Fake Out/Focus Blast/Zap Cannon
+Regidrago|Dragon Fang|Dragon's Maw|Modest|Dragon Energy/Draco Meteor/Earth Power/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/High Horsepower/Fake Out
+Arcanine-Hisui|Focus Sash|Rock Head|Adamant|Flare Blitz/Extreme Speed/Protect/Head Smash
+Farigiraf|Sitrus Berry|Armor Tail|Bold|Trick Room/Helping Hand/Protect/Psychic
+# 31
+Charizard|Charizardite Y|Blaze|Modest|Heat Wave/Solar Beam/Scorching Sands/Protect
+Whimsicott|Focus Sash|Prankster|Timid|Grass Knot/Tailwind/Encore/Protect
+Annihilape|Life Orb|Defiant|Adamant|Close Combat/Phantom Force/Gunk Shot/Protect
+Gardevoir|Gardevoirite|Trace|Timid|Expanding Force/Hyper Voice/Thunderbolt/Protect
+Indeedee-F|Rocky Helmet|Psychic Surge|Bold|Psyshock/Follow Me/Helping Hand/Protect
+Basculegion|Choice Scarf|Adaptability|Jolly|Wave Crash/Flip Turn/Last Respects/Icy Wind
+# 32
+Charizard|Charizardite Y|Blaze|Timid|Protect/Heat Wave/Weather Ball/Scorching Sands
+Talonflame|Sharp Beak|Gale Wings|Jolly|Tailwind/Flare Blitz/Brave Bird/Protect
+Regidrago|Choice Scarf|Dragon's Maw|Timid|Draco Meteor/Dragon Energy/Earth Power/Dragon Pulse
+Gyarados|Gyaradosite|Intimidate|Adamant|Waterfall/Protect/Dragon Dance/Crunch
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Fake Out/Wood Hammer/U-turn
+Sneasler|Grassy Seed|Unburden|Adamant|Close Combat/Dire Claw/Fake Out/Protect
+# 33
+Farigiraf|Sitrus Berry|Armor Tail|Relaxed|Nasty Plot/Psychic/Thunderbolt/Trick Room
+Dragonite|Dragoninite|Multiscale|Quiet|Dragon Pulse/Thunder/Hydro Pump/Protect
+Sinistcha|Leftovers|Hospitality|Sassy|Matcha Gotcha/Trick Room/Rage Powder/Protect
+Heatran|Air Balloon|Flash Fire|Modest|Heat Wave/Earth Power/Magma Storm/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Kingambit|Weakness Policy|Defiant|Brave|Iron Head/Kowtow Cleave/Sucker Punch/Low Kick
+# 34
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Staraptor|Staraptite|Intimidate|Jolly|Close Combat/Brave Bird/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Primarina|Mystic Water|Liquid Voice|Modest|Hyper Voice/Moonblast/Haze/Protect
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Psychic/Helping Hand/Protect/Trick Room
+Heatran|Life Orb|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+# 35
+Regieleki|Life Orb|Transistor|Modest|Volt Switch/Thunderbolt/Electroweb/Protect
+Garchomp|Choice Scarf|Rough Skin|Jolly|Stomping Tantrum/Rock Slide/Dragon Claw/Poison Jab
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Sneasler|Grassy Seed|Unburden|Adamant|Rock Tomb/Dire Claw/Close Combat/Fake Out
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Heatran|Leftovers|Flash Fire|Modest|Heat Wave/Protect/Substitute/Earth Power
+# 36
+Regirock|Grassy Seed|Clear Body|Impish|Rock Slide/Body Press/Protect/Iron Defense
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/U-turn/Grassy Glide/Wood Hammer
+Floette-Eternal|Floettite|Flower Veil|Modest|Moonblast/Draining Kiss/Calm Mind/Protect
+Incineroar|Sitrus Berry|Intimidate|Careful|Parting Shot/Fake Out/Throat Chop/Flare Blitz
+Basculegion|Focus Sash|Adaptability|Adamant|Last Respects/Liquidation/Aqua Jet/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Fake Out/Focus Blast/Protect
+# 38
+Sneasler|Focus Sash|Poison Touch|Jolly|Fake Out/Dire Claw/Close Combat/Protect
+Kingambit|Life Orb|Defiant|Adamant|Kowtow Cleave/Sucker Punch/Swords Dance/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+Incineroar|Sitrus Berry|Intimidate|Sassy|Flare Blitz/Fake Out/Parting Shot/Helping Hand
+Garchomp|Garchompite Z|Rough Skin|Modest|Dragon Pulse/Power Gem/Earth Power/Protect
+Floette-Eternal|Floettite|Flower Veil|Modest|Moonblast/Dazzling Gleam/Calm Mind/Protect
+# 39
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Psychic/Trick Room/Protect/Helping Hand
+Primarina|Leftovers|Liquid Voice|Quiet|Hyper Voice/Moonblast/Calm Mind/Protect
+Incineroar|Shuca Berry|Intimidate|Relaxed|Flare Blitz/Fake Out/Parting Shot/Darkest Lariat
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/U-turn
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Camerupt|Cameruptite|Solid Rock|Quiet|Earth Power/Heat Wave/Ancient Power/Protect
+# 40
+Floette-Eternal|Floettite|Flower Veil|Modest|Dazzling Gleam/Moonblast/Calm Mind/Protect
+Heatran|Life Orb|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Latias|Haban Berry|Levitate|Timid|Dragon Pulse/Mist Ball/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Wood Hammer/High Horsepower/Fake Out
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Basculegion|Focus Sash|Adaptability|Adamant|Liquidation/Aqua Jet/Protect/Last Respects
+# 41
+Heatran|Shuca Berry|Flash Fire|Modest|Magma Storm/Earth Power/Substitute/Protect
+Sneasler|White Herb|Unburden|Adamant|Dire Claw/Close Combat/Fake Out/Protect
+Salamence|Salamencite|Intimidate|Timid|Draco Meteor/Hyper Voice/Tailwind/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/High Horsepower/Fake Out
+# 42
+Whimsicott|Focus Sash|Prankster|Timid|Protect/Moonblast/Tailwind/Encore
+Heatran|Heatranite|Flash Fire|Modest|Protect/Flash Cannon/Heat Wave/Earth Power
+Indeedee-F|Psychic Seed|Psychic Surge|Relaxed|Follow Me/Helping Hand/Trick Room/Terrain Pulse
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Floette-Eternal|Floettite|Flower Veil|Modest|Protect/Dazzling Gleam/Moonblast/Calm Mind
+Staraptor|Staraptite|Intimidate|Timid|Protect/Brave Bird/Roost/Close Combat
+# 43
+Salamence|Salamencite|Intimidate|Timid|Hyper Voice/Draco Meteor/Tailwind/Protect
+Sneasler|Grassy Seed|Unburden|Adamant|Dire Claw/Close Combat/Acrobatics/Protect
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Arcanine-Hisui|Focus Sash|Rock Head|Jolly|Flare Blitz/Head Smash/Extreme Speed/Protect
+Kingambit|Life Orb|Defiant|Adamant|Kowtow Cleave/Sucker Punch/Iron Head/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+# 44
+Latias|Haban Berry|Levitate|Timid|Draco Meteor/Mist Ball/Icy Wind/Tailwind
+Heatran|Heatranite|Flash Fire|Modest|Heat Wave/Earth Power/Substitute/Protect
+Rillaboom|Miracle Seed|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Sneasler|Grassy Seed|Unburden|Adamant|Fake Out/Close Combat/Dire Claw/Rock Tomb
+Kingambit|Assault Vest|Defiant|Adamant|Kowtow Cleave/Sucker Punch/Iron Head/Low Kick
+Regidrago|Choice Scarf|Dragon's Maw|Timid|Draco Meteor/Dragon Energy/Dragon Pulse/Earth Power
+# 45
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Glaceon|Never-Melt Ice|Snow Cloak|Modest|Blizzard/Freeze-Dry/Mud Shot/Shadow Ball
+Incineroar|Sitrus Berry|Intimidate|Careful|Fake Out/Flare Blitz/Snarl/Parting Shot
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+Sneasler|Grassy Seed|Unburden|Adamant|Dire Claw/Close Combat/Swords Dance/Protect
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+# 46
+Primarina|Sitrus Berry|Liquid Voice|Modest|Hyper Voice/Moonblast/Protect/Haze
+Latias|Haban Berry|Levitate|Timid|Tailwind/Draco Meteor/Mist Ball/Protect
+Sneasler|Grassy Seed|Unburden|Adamant|Rock Slide/Gunk Shot/Close Combat/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Fake Out/Grassy Glide/High Horsepower
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Heatran|Shuca Berry|Flash Fire|Modest|Earth Power/Heat Wave/Substitute/Protect
+# 47
+Latios|Life Orb|Levitate|Timid|Draco Meteor/Luster Purge/Protect/Tailwind
+Annihilape|Sitrus Berry|Defiant|Careful|Bulk Up/Drain Punch/Protect/Rage Fist
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Focus Blast/Protect/Zap Cannon
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/High Horsepower/Wood Hammer
+Ninetales-Alola|Light Clay|Snow Warning|Timid|Aurora Veil/Blizzard/Disable/Encore
+Heatran|Shuca Berry|Flash Fire|Modest|Earth Power/Magma Storm/Protect/Substitute
+# 49
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Tailwind/Protect/Encore
+Regidrago|Life Orb|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Protect/Earth Power
+Gholdengo|Choice Specs|Good as Gold|Modest|Make It Rain/Shadow Ball/Trick/Power Gem
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Gunk Shot/Protect/Rock Tomb
+Charizard|Charizardite Y|Blaze|Modest|Heat Wave/Weather Ball/Protect/Solar Beam
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/High Horsepower
+# 50
+Cobalion|Psychic Seed|Justified|Impish|Iron Head/Body Press/Iron Defense/Protect
+Indeedee-F|Sitrus Berry|Psychic Surge|Relaxed|Psychic/Trick Room/Follow Me/Heal Pulse
+Delphox|Delphoxite|Blaze|Timid|Heat Wave/Expanding Force/Encore/Protect
+Torkoal|Leftovers|Drought|Relaxed|Burning Jealousy/Yawn/Helping Hand/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/High Horsepower/Fake Out
+Garchomp|Garchompite Z|Rough Skin|Modest|Draco Meteor/Power Gem/Earth Power/Protect
+# 51
+Metagross|Metagrossite|Clear Body|Adamant|Iron Head/Psychic Fangs/Body Press/Protect
+Regidrago|Choice Scarf|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Earth Power/Dragon Pulse
+Arcanine-Hisui|Choice Band|Intimidate|Jolly|Flare Blitz/Head Smash/Rock Slide/Extreme Speed
+Indeedee-F|Psychic Seed|Psychic Surge|Calm|Psychic/Follow Me/Helping Hand/Protect
+Venusaur|Venusaurite|Overgrow|Modest|Giga Drain/Sludge Bomb/Earth Power/Protect
+Grimmsnarl|Light Clay|Prankster|Impish|Spirit Break/Light Screen/Reflect/Fake Tears
+# 52
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/High Horsepower
+Raichu|Raichunite Y|Lightning Rod|Timid|Fake Out/Zap Cannon/Focus Blast/Protect
+Incineroar|Mirror Herb|Intimidate|Careful|Fake Out/Flare Blitz/Throat Chop/Parting Shot
+Gholdengo|Life Orb|Good as Gold|Modest|Make It Rain/Shadow Ball/Nasty Plot/Protect
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+Salamence|Salamencite|Intimidate|Hasty|Hyper Voice/Double-Edge/Tailwind/Protect
+# 53
+Incineroar|Sitrus Berry|Intimidate|Careful|Fake Out/Flare Blitz/Snarl/Parting Shot
+Kingambit|Life Orb|Defiant|Adamant|Kowtow Cleave/Sucker Punch/Swords Dance/Protect
+Sneasler|Focus Sash|Poison Touch|Jolly|Fake Out/Dire Claw/Close Combat/Coaching
+Floette-Eternal|Floettite|Flower Veil|Modest|Draining Kiss/Moonblast/Protect/Calm Mind
+Garchomp|Garchompite|Rough Skin|Adamant|Scale Shot/Stomping Tantrum/Rock Slide/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/High Horsepower/Fake Out
+# 54
+Baxcalibur|Baxcalibrite|Thermal Exchange|Adamant|Glaive Rush/Ice Shard/High Horsepower/Protect
+Ninetales-Alola|Choice Scarf|Snow Warning|Modest|Blizzard/Moonblast/Freeze-Dry/Dark Pulse
+Annihilape|Sitrus Berry|Defiant|Jolly|Close Combat/Rage Fist/Coaching/Protect
+Palafin|Mystic Water|Zero to Hero|Adamant|Wave Crash/Jet Punch/Haze/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Wood Hammer/Grassy Glide/U-turn
+Heatran|Heatranite|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+# 55
+Gengar|Gengarite|Cursed Body|Timid|Shadow Ball/Sludge Bomb/Icy Wind/Protect
+Regidrago|Choice Scarf|Dragon's Maw|Modest|Dragon Energy/Draco Meteor/Earth Power/Sleep Talk
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Earth Power/Flash Cannon/Protect
+Ninetales-Alola|Focus Sash|Snow Warning|Timid|Blizzard/Moonblast/Aurora Veil/Protect
+Rillaboom|Life Orb|Grassy Surge|Adamant|Wood Hammer/Fake Out/Grassy Glide/High Horsepower
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Dire Claw/Fake Out/Protect
+# 57
+Basculegion|Focus Sash|Adaptability|Adamant|Last Respects/Liquidation/Aqua Jet/Protect
+Heatran|Assault Vest|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Power Gem
+Indeedee-F|Psychic Seed|Psychic Surge|Relaxed|Psychic/Helping Hand/Trick Room/Follow Me
+Metagross|Metagrossite|Clear Body|Adamant|Steel Roller/Stomping Tantrum/Psychic Fangs/Protect
+Regidrago|Life Orb|Dragon's Maw|Modest|Dragon Energy/Draco Meteor/Earth Power/Protect
+Whimsicott|Fairy Feather|Prankster|Timid|Moonblast/Tailwind/Encore/Protect
+# 58
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Protect/Fake Out
+Arcanine-Hisui|Focus Sash|Rock Head|Jolly|Flare Blitz/Protect/Extreme Speed/Head Smash
+Gholdengo|Life Orb|Good as Gold|Modest|Make It Rain/Shadow Ball/Protect/Nasty Plot
+Staraptor|Staraptite|Intimidate|Jolly|Close Combat/Protect/Tailwind/Brave Bird
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/U-turn/Grassy Glide/Fake Out
+Primarina|Leftovers|Liquid Voice|Modest|Hyper Voice/Moonblast/Calm Mind/Protect
+# 59
+Froslass|Froslassite|Cursed Body|Timid|Blizzard/Shadow Ball/Aurora Veil/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/High Horsepower/Fake Out
+Heatran|Life Orb|Flash Fire|Modest|Heat Wave/Flash Cannon/Earth Power/Protect
+Sneasler|White Herb|Unburden|Jolly|Dire Claw/Close Combat/Fake Out/Protect
+Garchomp|Garchompite Z|Rough Skin|Modest|Draco Meteor/Power Gem/Earth Power/Protect
+Toxapex|Leftovers|Regenerator|Relaxed|Infestation/Toxic/Wide Guard/Baneful Bunker
+# 61
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Psychic/Trick Room/Thunderbolt/Protect
+Incineroar|White Herb|Intimidate|Adamant|Darkest Lariat/Flare Blitz/Parting Shot/Fake Out
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Sylveon|Fairy Feather|Pixilate|Modest|Hyper Voice/Moonblast/Yawn/Detect
+Regieleki|Focus Sash|Transistor|Modest|Electroweb/Thunderbolt/Volt Switch/Protect
+Camerupt|Cameruptite|Solid Rock|Quiet|Ancient Power/Heat Wave/Earth Power/Protect
+# 62
+Floette-Eternal|Floettite|Flower Veil|Modest|Dazzling Gleam/Protect/Light of Ruin/Moonblast
+Regidrago|Dragon Fang|Dragon's Maw|Modest|Draco Meteor/Protect/Earth Power/Dragon Energy
+Sneasler|Grassy Seed|Unburden|Adamant|Gunk Shot/Protect/Acrobatics/Close Combat
+Kingambit|Life Orb|Defiant|Adamant|Kowtow Cleave/Protect/Swords Dance/Sucker Punch
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Protect/Tailwind/Encore
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/High Horsepower/Wood Hammer
+# 63
+Froslass|Froslassite|Cursed Body|Timid|Protect/Blizzard/Shadow Ball/Aurora Veil
+Regieleki|Focus Sash|Transistor|Timid|Protect/Electroweb/Volt Switch/Thunderbolt
+Sneasler|Grassy Seed|Unburden|Adamant|Protect/Fake Out/Acrobatics/Close Combat
+Heatran|Shuca Berry|Flash Fire|Modest|Protect/Substitute/Earth Power/Magma Storm
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Fake Out/Grassy Glide/Wood Hammer/High Horsepower
+Milotic|Leftovers|Competitive|Bold|Protect/Coil/Hypnosis/Muddy Water
+# 65
+Regidrago|Life Orb|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Earth Power/Protect
+Typhlosion-Hisui|Choice Specs|Blaze|Timid|Eruption/Shadow Ball/Fire Blast/Focus Blast
+Glimmora|Glimmoranite|Toxic Debris|Modest|Sludge Bomb/Power Gem/Earth Power/Spiky Shield
+Primarina|Sitrus Berry|Liquid Voice|Modest|Hyper Voice/Moonblast/Haze/Protect
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Tailwind/Sunny Day/Protect
+Tsareena|Choice Scarf|Queenly Majesty|Jolly|Power Whip/Triple Axel/Low Sweep/Zen Headbutt
+# 66
+Delphox|Delphoxite|Blaze|Timid|Heat Wave/Psychic/Nasty Plot/Protect
+Staraptor|Staraptite|Intimidate|Jolly|Brave Bird/Close Combat/Roost/Protect
+Regidrago|Dragon Fang|Dragon's Maw|Timid|Dragon Energy/Draco Meteor/Earth Power/Protect
+Gholdengo|Life Orb|Good as Gold|Timid|Make It Rain/Shadow Ball/Nasty Plot/Protect
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Tailwind/Light Screen/Fake Tears
+Farigiraf|Sitrus Berry|Armor Tail|Relaxed|Expanding Force/Helping Hand/Imprison/Trick Room
+# 67
+Pelipper|Sitrus Berry|Drizzle|Modest|Weather Ball/Hurricane/Tailwind/Wide Guard
+Venusaur|Focus Sash|Chlorophyll|Modest|Sludge Bomb/Earth Power/Sleep Powder/Protect
+Archaludon|Assault Vest|Stamina|Bold|Dragon Pulse/Electro Shot/Aura Sphere/Snarl
+Charizard|Charizardite Y|Blaze|Modest|Heat Wave/Weather Ball/Solar Beam/Protect
+Swampert|Swampertite|Torrent|Adamant|Wave Crash/High Horsepower/Ice Punch/Protect
+Grimmsnarl|Light Clay|Prankster|Sassy|Spirit Break/Parting Shot/Reflect/Light Screen
+# 68
+Froslass|Froslassite|Cursed Body|Modest|Blizzard/Shadow Ball/Protect/Aurora Veil
+Heatran|Leftovers|Flash Fire|Modest|Earth Power/Protect/Magma Storm/Substitute
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/Fake Out/Superpower
+Primarina|Grassy Seed|Liquid Voice|Modest|Calm Mind/Hyper Voice/Moonblast/Protect
+Garchomp|Garchompite Z|Rough Skin|Modest|Earth Power/Draco Meteor/Power Gem/Protect
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Fake Out/Protect/Dire Claw
+# 70
+Blastoise|Blastoisinite|Rain Dish|Quiet|Water Spout/Aura Sphere/Dark Pulse/Fake Out
+Farigiraf|Sitrus Berry|Armor Tail|Sassy|Psychic/Helping Hand/Rain Dance/Trick Room
+Kingambit|Chople Berry|Defiant|Brave|Kowtow Cleave/Sucker Punch/Iron Head/Swords Dance
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/U-turn/Fake Out
+Raichu|Raichunite X|Lightning Rod|Jolly|Volt Tackle/Volt Switch/Fake Out/Feint
+Dragonite|Choice Band|Inner Focus|Adamant|Dragon Claw/Extreme Speed/Aerial Ace/Stomping Tantrum
+# 74
+Tyranitar|Tyranitarite|Sand Stream|Jolly|Protect/Rock Slide/Knock Off/High Horsepower
+Staraptor|Staraptite|Intimidate|Jolly|Protect/Close Combat/Brave Bird/Tailwind
+Excadrill|Focus Sash|Sand Rush|Adamant|Protect/Iron Head/High Horsepower/Rock Slide
+Heatran|Shuca Berry|Flash Fire|Modest|Protect/Heat Wave/Flash Cannon/Earth Power
+Milotic|Rindo Berry|Competitive|Modest|Protect/Scald/Icy Wind/Haze
+Sinistcha|Sitrus Berry|Hospitality|Bold|Protect/Matcha Gotcha/Rage Powder/Strength Sap
+# 75
+Annihilape|Leftovers|Defiant|Brave|Protect/Rage Fist/Bulk Up/Drain Punch
+Incineroar|Assault Vest|Intimidate|Adamant|Darkest Lariat/Fake Out/Snarl/Flare Blitz
+Sylveon|Choice Specs|Pixilate|Quiet|Hyper Beam/Hyper Voice/Mystical Fire/Moonblast
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Psychic/Beat Up/Thunderbolt/Trick Room
+Charizard|Charizardite Y|Blaze|Modest|Weather Ball/Scorching Sands/Heat Wave/Protect
+Venusaur|Focus Sash|Chlorophyll|Mild|Sleep Powder/Sludge Bomb/Leaf Storm/Protect
+# 76
+Whimsicott|Focus Sash|Prankster|Timid|Moonblast/Tailwind/Encore/Protect
+Regidrago|Life Orb|Dragon's Maw|Modest|Dragon Energy/Dragon Pulse/Earth Power/Protect
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Dire Claw/Throat Chop/Protect
+Indeedee-F|Psychic Seed|Psychic Surge|Bold|Psychic/Follow Me/Trick Room/Helping Hand
+Gardevoir|Gardevoirite|Trace|Timid|Hyper Voice/Expanding Force/Protect/Calm Mind
+Gengar|Gengarite|Cursed Body|Timid|Shadow Ball/Protect/Sludge Bomb/Destiny Bond
+# 77
+Excadrill|Focus Sash|Sand Rush|Adamant|High Horsepower/Iron Head/Rock Slide/Protect
+Tyranitar|Tyranitarite|Sand Stream|Jolly|Knock Off/Rock Slide/Low Kick/Protect
+Salamence|Salamencite|Intimidate|Timid|Hyper Voice/Draco Meteor/Tailwind/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Wood Hammer/Grassy Glide/U-turn/Fake Out
+Milotic|Sitrus Berry|Competitive|Calm|Scald/Ice Beam/Haze/Protect
+Heatran|Shuca Berry|Flash Fire|Modest|Heat Wave/Earth Power/Flash Cannon/Protect
+# 80
+Gengar|Gengarite|Cursed Body|Modest|Sludge Bomb/Shadow Ball/Perish Song/Protect
+Espathra|Grassy Seed|Speed Boost|Timid|Calm Mind/Lumina Crash/Baton Pass/Protect
+Rillaboom|Occa Berry|Grassy Surge|Sassy|U-turn/Fake Out/Grassy Glide/Protect
+Politoed|Sitrus Berry|Drizzle|Calm|Muddy Water/Perish Song/Psych Up/Protect
+Archaludon|Leftovers|Stamina|Calm|Electro Shot/Dragon Pulse/Snarl/Protect
+Incineroar|Chople Berry|Intimidate|Sassy|Fake Out/Flare Blitz/Parting Shot/Protect
+# 83
+Indeedee-F|Rocky Helmet|Psychic Surge|Relaxed|Psychic/Follow Me/Helping Hand/Trick Room
+Milotic|Psychic Seed|Competitive|Sassy|Muddy Water/Coil/Recover/Haze
+Raichu|Raichunite Y|Lightning Rod|Timid|Zap Cannon/Focus Blast/Fake Out/Protect
+Armarouge|Weakness Policy|Flash Fire|Quiet|Armor Cannon/Expanding Force/Protect/Trick Room
+Aerodactyl|Focus Sash|Unnerve|Jolly|Tailwind/Dual Wingbeat/Rock Slide/Wide Guard
+Mamoswine|Life Orb|Oblivious|Adamant|Icicle Crash/Ice Shard/High Horsepower/Protect
+# 84
+Farigiraf|Sitrus Berry|Armor Tail|Calm|Trick Room/Psychic/Helping Hand/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Fake Out/Wood Hammer/U-turn
+Heatran|Heatranite|Flash Fire|Modest|Heat Wave/Magma Storm/Earth Power/Protect
+Regidrago|Dragon Fang|Dragon's Maw|Modest|Dragon Energy/Draco Meteor/Earth Power/Protect
+Primarina|Life Orb|Liquid Voice|Quiet|Hyper Voice/Moonblast/Haze/Protect
+Staraptor|Staraptite|Intimidate|Jolly|Close Combat/Dual Wingbeat/Tailwind/Protect
+# 85
+Tatsugiri|Tatsugirinite|Commander|Timid|Draco Meteor/Muddy Water/Taunt/Protect
+Dondozo|Leftovers|Unaware|Impish|Wave Crash/Body Press/Order Up/Protect
+Rillaboom|Assault Vest|Grassy Surge|Adamant|Grassy Glide/Fake Out/High Horsepower/Wood Hammer
+Sneasler|White Herb|Unburden|Adamant|Close Combat/Dire Claw/Fake Out/Protect
+Kingambit|Life Orb|Defiant|Adamant|Kowtow Cleave/Protect/Swords Dance/Sucker Punch
+Froslass|Froslassite|Snow Warning|Timid|Blizzard/Shadow Ball/Protect/Aurora Veil

@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "format": "gen9championsvgc2026regmd",
+  "generator": "scripts/build_regmd_pool.py",
+  "seed": 1,
+  "teams": 16
+ },
+ "teams": [
+  {
+   "text": "Indeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Psychic\n- Follow Me\n- Helping Hand\n- Trick Room\n\nMilotic @ Psychic Seed\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Muddy Water\n- Coil\n- Recover\n- Haze\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nArmarouge @ Weakness Policy\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Armor Cannon\n- Expanding Force\n- Protect\n- Trick Room\n\nAerodactyl @ Focus Sash\nAbility: Unnerve\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Tailwind\n- Dual Wingbeat\n- Rock Slide\n- Wide Guard\n\nMamoswine @ Life Orb\nAbility: Oblivious\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Icicle Crash\n- Ice Shard\n- High Horsepower\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 83"
+  },
+  {
+   "text": "Sneasler @ Focus Sash\nAbility: Poison Touch\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Fake Out\n- Close Combat\n- Dire Claw\n- Coaching\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fake Out\n- Protect\n- Zap Cannon\n- Focus Blast\n\nGolisopod @ Golisopite\nAbility: Emergency Exit\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Drill Run\n- Leech Life\n- Iron Head\n\nArcanine @ Mirror Herb\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Extreme Speed\n- Will-O-Wisp\n- Flare Blitz\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n- Protect\n- Psychic\n- Thunderbolt\n- Trick Room\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Calm Mind\n- Hyper Voice\n- Moonblast\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 7"
+  },
+  {
+   "text": "Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Flare Blitz\n- Darkest Lariat\n- Fake Out\n- Parting Shot\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wood Hammer\n- Knock Off\n- Grassy Glide\n- Fake Out\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nFloette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Dazzling Gleam\n- Protect\n- Calm Mind\n\nDondozo @ Leftovers\nAbility: Oblivious\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Earthquake\n- Wave Crash\n- Order Up\n- Protect\n\nTatsugiri @ Tatsugirinite\nAbility: Commander\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Muddy Water\n- Protect\n- Icy Wind\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 26"
+  },
+  {
+   "text": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Grassy Glide\n- Fake Out\n- Wood Hammer\n- U-turn\n\nHeatran @ Heatranite\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Earth Power\n- Heat Wave\n- Protect\n- Magma Storm\n\nSneasler @ Grassy Seed\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Protect\n- Gunk Shot\n- Fake Out\n\nGarchomp @ Choice Scarf\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n- Rock Tomb\n\nNinetales-Alola @ Light Clay\nAbility: Snow Warning\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Aurora Veil\n- Protect\n- Encore\n\nMilotic @ Leftovers\nAbility: Competitive\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n- Protect\n- Coil\n- Muddy Water\n- Hypnosis\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 6"
+  },
+  {
+   "text": "Salamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Double-Edge\n- Draco Meteor\n- Tailwind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- Fake Out\n- U-turn\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nIncineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Flare Blitz\n- Throat Chop\n- Fake Out\n- Parting Shot\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 22"
+  },
+  {
+   "text": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nRegieleki @ Magnet\nAbility: Transistor\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Thunderbolt\n- Electroweb\n- Protect\n- Volt Switch\n\nBasculegion @ Life Orb\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wave Crash\n- Last Respects\n- Protect\n- Aqua Jet\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Psychic\n- Protect\n- Trick Room\n- Helping Hand\n\nCamerupt @ Cameruptite\nAbility: Solid Rock\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Heat Wave\n- Earth Power\n- Ancient Power\n- Protect\n\nFloette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Moonblast\n- Dazzling Gleam\n- Calm Mind\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 14"
+  },
+  {
+   "text": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fake Out\n- Zap Cannon\n- Focus Blast\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Brave Bird\n- Tailwind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nPrimarina @ Mystic Water\nAbility: Liquid Voice\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hyper Voice\n- Moonblast\n- Haze\n- Protect\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n- Psychic\n- Helping Hand\n- Protect\n- Trick Room\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 34"
+  },
+  {
+   "text": "Whimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Tailwind\n- Encore\n- Protect\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dragon Energy\n- Dragon Pulse\n- Earth Power\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Dire Claw\n- Throat Chop\n- Protect\n\nIndeedee-F @ Psychic Seed\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Psychic\n- Follow Me\n- Trick Room\n- Helping Hand\n\nGardevoir @ Gardevoirite\nAbility: Trace\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Expanding Force\n- Protect\n- Calm Mind\n\nGengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Protect\n- Sludge Bomb\n- Destiny Bond\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 76"
+  },
+  {
+   "text": "Froslass @ Froslassite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Shadow Ball\n- Aurora Veil\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Dire Claw\n- Close Combat\n- Fake Out\n- Protect\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Power Gem\n- Earth Power\n- Protect\n\nToxapex @ Leftovers\nAbility: Regenerator\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Infestation\n- Toxic\n- Wide Guard\n- Baneful Bunker\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 59"
+  },
+  {
+   "text": "Rillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Fake Out\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Fake Out\n- Zap Cannon\n- Focus Blast\n- Protect\n\nIncineroar @ Mirror Herb\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Throat Chop\n- Parting Shot\n\nGholdengo @ Life Orb\nAbility: Good as Gold\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Make It Rain\n- Shadow Ball\n- Nasty Plot\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nHasty Nature\n- Hyper Voice\n- Double-Edge\n- Tailwind\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 52"
+  },
+  {
+   "text": "Floette-Eternal @ Floettite\nAbility: Flower Veil\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Dazzling Gleam\n- Moonblast\n- Calm Mind\n- Protect\n\nHeatran @ Life Orb\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Protect\n\nLatias @ Haban Berry\nAbility: Levitate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Pulse\n- Mist Ball\n- Tailwind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n- Fake Out\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nBasculegion @ Focus Sash\nAbility: Adaptability\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Liquidation\n- Aqua Jet\n- Protect\n- Last Respects\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 40"
+  },
+  {
+   "text": "Blastoise @ Blastoisinite\nAbility: Rain Dish\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nQuiet Nature\n- Water Spout\n- Aura Sphere\n- Dark Pulse\n- Fake Out\n\nFarigiraf @ Sitrus Berry\nAbility: Armor Tail\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nSassy Nature\n- Psychic\n- Helping Hand\n- Rain Dance\n- Trick Room\n\nKingambit @ Chople Berry\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 Def\nBrave Nature\n- Kowtow Cleave\n- Sucker Punch\n- Iron Head\n- Swords Dance\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- U-turn\n- Fake Out\n\nRaichu @ Raichunite X\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Volt Tackle\n- Volt Switch\n- Fake Out\n- Feint\n\nDragonite @ Choice Band\nAbility: Inner Focus\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Dragon Claw\n- Extreme Speed\n- Aerial Ace\n- Stomping Tantrum\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 70"
+  },
+  {
+   "text": "Metagross @ Metagrossite\nAbility: Clear Body\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Iron Head\n- Psychic Fangs\n- Body Press\n- Protect\n\nRegidrago @ Choice Scarf\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Dragon Pulse\n\nArcanine-Hisui @ Choice Band\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Flare Blitz\n- Head Smash\n- Rock Slide\n- Extreme Speed\n\nIndeedee-F @ Psychic Seed\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n- Psychic\n- Follow Me\n- Helping Hand\n- Protect\n\nVenusaur @ Venusaurite\nAbility: Overgrow\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Giga Drain\n- Sludge Bomb\n- Earth Power\n- Protect\n\nGrimmsnarl @ Light Clay\nAbility: Prankster\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Spirit Break\n- Light Screen\n- Reflect\n- Fake Tears\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 51"
+  },
+  {
+   "text": "Cobalion @ Psychic Seed\nAbility: Justified\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nImpish Nature\n- Iron Head\n- Body Press\n- Iron Defense\n- Protect\n\nIndeedee-F @ Sitrus Berry\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Psychic\n- Trick Room\n- Follow Me\n- Heal Pulse\n\nDelphox @ Delphoxite\nAbility: Blaze\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Heat Wave\n- Expanding Force\n- Encore\n- Protect\n\nTorkoal @ Leftovers\nAbility: Drought\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nRelaxed Nature\n- Burning Jealousy\n- Yawn\n- Helping Hand\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Wood Hammer\n- Grassy Glide\n- High Horsepower\n- Fake Out\n\nGarchomp @ Garchompite Z\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Draco Meteor\n- Power Gem\n- Earth Power\n- Protect\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 50"
+  },
+  {
+   "text": "Tyranitar @ Tyranitarite\nAbility: Sand Stream\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Rock Slide\n- Knock Off\n- High Horsepower\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Close Combat\n- Brave Bird\n- Tailwind\n\nExcadrill @ Focus Sash\nAbility: Sand Rush\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Protect\n- Iron Head\n- High Horsepower\n- Rock Slide\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Heat Wave\n- Flash Cannon\n- Earth Power\n\nMilotic @ Rindo Berry\nAbility: Competitive\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Protect\n- Scald\n- Icy Wind\n- Haze\n\nSinistcha @ Sitrus Berry\nAbility: Hospitality\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Protect\n- Matcha Gotcha\n- Rage Powder\n- Strength Sap\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 74"
+  },
+  {
+   "text": "Regidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n- Protect\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Moonblast\n- Tailwind\n- Encore\n- Charm\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Brave Bird\n- Roost\n- Protect\n\nIndeedee-F @ Rocky Helmet\nAbility: Psychic Surge\nLevel: 50\nEVs: 32 HP / 32 Def / 2 SpD\nBold Nature\n- Follow Me\n- Helping Hand\n- Trick Room\n- Psychic\n\nGardevoir @ Gardevoirite\nAbility: Synchronize\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Hyper Voice\n- Expanding Force\n- Thunderbolt\n- Protect\n\nHeatran @ Assault Vest\nAbility: Flash Fire\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nModest Nature\n- Heat Wave\n- Flash Cannon\n- Earth Power\n- Power Gem\n",
+   "source": "tournament_holdout",
+   "ref": "sheet 23"
+  }
+ ]
+}

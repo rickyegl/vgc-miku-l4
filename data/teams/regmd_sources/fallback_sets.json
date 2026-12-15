@@ -1,0 +1,1026 @@
+{
+ "Rillaboom": {
+  "item": "Assault Vest",
+  "ability": "Grassy Surge",
+  "nature": "Adamant",
+  "evs": "32 HP / 32 Atk / 2 Spe",
+  "moves": [
+   "Grassy Glide",
+   "Fake Out",
+   "Wood Hammer",
+   "High Horsepower"
+  ],
+  "alt_items": [
+   "Miracle Seed",
+   "Life Orb"
+  ]
+ },
+ "Sneasler": {
+  "item": "White Herb",
+  "ability": "Unburden",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Close Combat",
+   "Protect",
+   "Dire Claw",
+   "Fake Out"
+  ],
+  "alt_items": [
+   "Grassy Seed",
+   "Psychic Seed",
+   "Focus Sash"
+  ]
+ },
+ "Heatran": {
+  "item": "Shuca Berry",
+  "ability": "Flash Fire",
+  "nature": "Modest",
+  "evs": "32 HP / 32 SpA / 2 Spe",
+  "moves": [
+   "Earth Power",
+   "Protect",
+   "Heat Wave",
+   "Flash Cannon"
+  ],
+  "alt_items": [
+   "Heatranite",
+   "Life Orb"
+  ]
+ },
+ "Regidrago": {
+  "item": "Life Orb",
+  "ability": "Dragon's Maw",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Dragon Energy",
+   "Earth Power",
+   "Draco Meteor",
+   "Protect"
+  ],
+  "alt_items": [
+   "Dragon Fang",
+   "Choice Scarf"
+  ]
+ },
+ "Whimsicott": {
+  "item": "Focus Sash",
+  "ability": "Prankster",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Tailwind",
+   "Moonblast",
+   "Protect",
+   "Encore"
+  ],
+  "alt_items": [
+   "Occa Berry",
+   "Babiri Berry"
+  ]
+ },
+ "Basculegion": {
+  "item": "Choice Scarf",
+  "ability": "Adaptability",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Last Respects",
+   "Aqua Jet",
+   "Wave Crash",
+   "Flip Turn"
+  ],
+  "alt_items": [
+   "Choice Band",
+   "Life Orb"
+  ]
+ },
+ "Incineroar": {
+  "item": "Sitrus Berry",
+  "ability": "Intimidate",
+  "nature": "Careful",
+  "evs": "32 HP / 14 Def / 20 SpD",
+  "moves": [
+   "Fake Out",
+   "Flare Blitz",
+   "Parting Shot",
+   "Darkest Lariat"
+  ],
+  "alt_items": [
+   "Chople Berry",
+   "Safety Goggles"
+  ]
+ },
+ "Garchomp": {
+  "item": "Life Orb",
+  "ability": "Rough Skin",
+  "nature": "Jolly",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Protect",
+   "Dragon Claw",
+   "Rock Slide",
+   "Stomping Tantrum"
+  ],
+  "alt_items": [
+   "Garchompite Z",
+   "Choice Scarf"
+  ]
+ },
+ "Froslass": {
+  "item": "Froslassite",
+  "ability": "Cursed Body",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Blizzard",
+   "Shadow Ball",
+   "Protect",
+   "Aurora Veil"
+  ],
+  "alt_items": [
+   "Focus Sash"
+  ]
+ },
+ "Regieleki": {
+  "item": "Focus Sash",
+  "ability": "Transistor",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Volt Switch",
+   "Electroweb",
+   "Thunderbolt",
+   "Protect"
+  ],
+  "alt_items": [
+   "Magnet",
+   "Life Orb"
+  ]
+ },
+ "Primarina": {
+  "item": "Leftovers",
+  "ability": "Liquid Voice",
+  "nature": "Modest",
+  "evs": "21 HP / 24 Def / 5 SpA / 16 Spe",
+  "moves": [
+   "Hyper Voice",
+   "Moonblast",
+   "Protect",
+   "Calm Mind"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Sitrus Berry"
+  ]
+ },
+ "Gholdengo": {
+  "item": "Choice Specs",
+  "ability": "Good as Gold",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Make It Rain",
+   "Shadow Ball",
+   "Power Gem",
+   "Trick"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Metal Coat"
+  ]
+ },
+ "Raichu": {
+  "item": "Raichunite Y",
+  "ability": "Lightning Rod",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Fake Out",
+   "Protect",
+   "Focus Blast",
+   "Zap Cannon"
+  ],
+  "alt_items": [
+   "Raichunite X",
+   "Focus Sash"
+  ]
+ },
+ "Farigiraf": {
+  "item": "Sitrus Berry",
+  "ability": "Armor Tail",
+  "nature": "Bold",
+  "evs": "29 HP / 14 Def / 23 SpD",
+  "moves": [
+   "Trick Room",
+   "Helping Hand",
+   "Psychic",
+   "Protect"
+  ],
+  "alt_items": [
+   "Leftovers",
+   "Mental Herb"
+  ]
+ },
+ "Charizard": {
+  "item": "Charizardite Y",
+  "ability": "Blaze",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Heat Wave",
+   "Weather Ball",
+   "Solar Beam",
+   "Protect"
+  ],
+  "alt_items": [
+   "Charizardite X",
+   "Life Orb"
+  ]
+ },
+ "Kingambit": {
+  "item": "Assault Vest",
+  "ability": "Defiant",
+  "nature": "Adamant",
+  "evs": "32 HP / 32 Atk / 2 SpD",
+  "moves": [
+   "Sucker Punch",
+   "Kowtow Cleave",
+   "Iron Head",
+   "Low Kick"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Chople Berry"
+  ]
+ },
+ "Floette-Eternal": {
+  "item": "Floettite",
+  "ability": "Flower Veil",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Protect",
+   "Dazzling Gleam",
+   "Moonblast",
+   "Calm Mind"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Fairy Feather"
+  ]
+ },
+ "Salamence": {
+  "item": "Salamencite",
+  "ability": "Intimidate",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Protect",
+   "Hyper Voice",
+   "Tailwind",
+   "Draco Meteor"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Focus Sash"
+  ]
+ },
+ "Archaludon": {
+  "item": "Assault Vest",
+  "ability": "Stamina",
+  "nature": "Modest",
+  "evs": "32 HP / 32 SpD / 2 Spe",
+  "moves": [
+   "Electro Shot",
+   "Flash Cannon",
+   "Dragon Pulse",
+   "Snarl"
+  ],
+  "alt_items": [
+   "Leftovers",
+   "Rocky Helmet"
+  ]
+ },
+ "Indeedee-F": {
+  "item": "Rocky Helmet",
+  "ability": "Psychic Surge",
+  "nature": "Relaxed",
+  "evs": "32 HP / 32 Def / 2 SpD",
+  "moves": [
+   "Follow Me",
+   "Helping Hand",
+   "Psychic",
+   "Trick Room"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Psychic Seed"
+  ]
+ },
+ "Pelipper": {
+  "item": "Sitrus Berry",
+  "ability": "Drizzle",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Weather Ball",
+   "Hurricane",
+   "Tailwind",
+   "Wide Guard"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Damp Rock"
+  ]
+ },
+ "Staraptor": {
+  "item": "Staraptite",
+  "ability": "Intimidate",
+  "nature": "Jolly",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Close Combat",
+   "Protect",
+   "Brave Bird",
+   "Tailwind"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Life Orb"
+  ]
+ },
+ "Dondozo": {
+  "item": "Leftovers",
+  "ability": "Unaware",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Order Up",
+   "Protect",
+   "Wave Crash",
+   "Earthquake"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Assault Vest"
+  ]
+ },
+ "Tatsugiri-Curly": {
+  "item": "Tatsugirinite",
+  "ability": "Commander",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Protect",
+   "Muddy Water",
+   "Draco Meteor",
+   "Icy Wind"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Focus Sash"
+  ]
+ },
+ "Ninetales-Alola": {
+  "item": "Light Clay",
+  "ability": "Snow Warning",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Blizzard",
+   "Aurora Veil",
+   "Protect",
+   "Encore"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Choice Scarf"
+  ]
+ },
+ "Latios": {
+  "item": "Life Orb",
+  "ability": "Levitate",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Luster Purge",
+   "Draco Meteor",
+   "Protect",
+   "Tailwind"
+  ],
+  "alt_items": [
+   "Latiosite",
+   "Choice Scarf"
+  ]
+ },
+ "Terrakion": {
+  "item": "Life Orb",
+  "ability": "Justified",
+  "nature": "Jolly",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Rock Slide",
+   "Protect",
+   "Close Combat",
+   "High Horsepower"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Choice Band"
+  ]
+ },
+ "Annihilape": {
+  "item": "Sitrus Berry",
+  "ability": "Defiant",
+  "nature": "Adamant",
+  "evs": "29 HP / 1 Atk / 30 SpD / 6 Spe",
+  "moves": [
+   "Rage Fist",
+   "Protect",
+   "Drain Punch",
+   "Bulk Up"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Leftovers"
+  ]
+ },
+ "Swampert": {
+  "item": "Swampertite",
+  "ability": "Torrent",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Protect",
+   "Wave Crash",
+   "Ice Punch",
+   "High Horsepower"
+  ],
+  "alt_items": [
+   "Leftovers",
+   "Sitrus Berry"
+  ]
+ },
+ "Grimmsnarl": {
+  "item": "Light Clay",
+  "ability": "Prankster",
+  "nature": "Careful",
+  "evs": "32 HP / 19 Def / 15 SpD",
+  "moves": [
+   "Light Screen",
+   "Reflect",
+   "Parting Shot",
+   "Spirit Break"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Roseli Berry"
+  ]
+ },
+ "Gardevoir": {
+  "item": "Gardevoirite",
+  "ability": "Trace",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Protect",
+   "Hyper Voice",
+   "Expanding Force",
+   "Thunderbolt"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Focus Sash"
+  ]
+ },
+ "Talonflame": {
+  "item": "Sharp Beak",
+  "ability": "Gale Wings",
+  "nature": "Jolly",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Tailwind",
+   "Flare Blitz",
+   "Protect",
+   "Dual Wingbeat"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Expert Belt"
+  ]
+ },
+ "Gengar": {
+  "item": "Gengarite",
+  "ability": "Cursed Body",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Shadow Ball",
+   "Protect",
+   "Sludge Bomb",
+   "Perish Song"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Choice Scarf"
+  ]
+ },
+ "Venusaur": {
+  "item": "Focus Sash",
+  "ability": "Chlorophyll",
+  "nature": "Modest",
+  "evs": "2 Def / 32 SpA / 32 Spe",
+  "moves": [
+   "Leaf Storm",
+   "Sludge Bomb",
+   "Sleep Powder",
+   "Protect"
+  ],
+  "alt_items": [
+   "Venusaurite",
+   "Life Orb"
+  ]
+ },
+ "Sylveon": {
+  "item": "Fairy Feather",
+  "ability": "Pixilate",
+  "nature": "Modest",
+  "evs": "32 HP / 2 Def / 32 SpA",
+  "moves": [
+   "Hyper Voice",
+   "Hyper Beam",
+   "Detect",
+   "Quick Attack"
+  ],
+  "alt_items": [
+   "Choice Specs",
+   "Leftovers"
+  ]
+ },
+ "Glaceon": {
+  "item": "Choice Specs",
+  "ability": "Snow Cloak",
+  "nature": "Modest",
+  "evs": "32 HP / 32 SpA / 2 Spe",
+  "moves": [
+   "Blizzard",
+   "Freeze-Dry",
+   "Shadow Ball",
+   "Ice Shard"
+  ],
+  "alt_items": [
+   "Never-Melt Ice",
+   "Focus Sash"
+  ]
+ },
+ "Sinistcha": {
+  "item": "Sitrus Berry",
+  "ability": "Hospitality",
+  "nature": "Bold",
+  "evs": "32 HP / 14 Def / 20 SpD",
+  "moves": [
+   "Matcha Gotcha",
+   "Rage Powder",
+   "Trick Room",
+   "Protect"
+  ],
+  "alt_items": [
+   "Rocky Helmet",
+   "Kasib Berry"
+  ]
+ },
+ "Dragonite": {
+  "item": "Dragoninite",
+  "ability": "Inner Focus",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Extreme Speed",
+   "Dragon Claw",
+   "Tailwind",
+   "Protect"
+  ],
+  "alt_items": [
+   "Choice Band",
+   "Life Orb"
+  ]
+ },
+ "Metagross": {
+  "item": "Metagrossite",
+  "ability": "Clear Body",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Psychic Fangs",
+   "Stomping Tantrum",
+   "Protect",
+   "Iron Head"
+  ],
+  "alt_items": [
+   "Assault Vest",
+   "Choice Band"
+  ]
+ },
+ "Hydreigon": {
+  "item": "Choice Scarf",
+  "ability": "Levitate",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Dark Pulse",
+   "Draco Meteor",
+   "Earth Power",
+   "Snarl"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Focus Sash"
+  ]
+ },
+ "Gyarados": {
+  "item": "Gyaradosite",
+  "ability": "Intimidate",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Waterfall",
+   "Protect",
+   "Dragon Dance",
+   "Crunch"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Leftovers"
+  ]
+ },
+ "Corviknight": {
+  "item": "Leftovers",
+  "ability": "Mirror Armor",
+  "nature": "Impish",
+  "evs": "32 HP / 32 Def / 2 SpD",
+  "moves": [
+   "Brave Bird",
+   "Tailwind",
+   "Roost",
+   "Iron Head"
+  ],
+  "alt_items": [
+   "Rocky Helmet",
+   "Sitrus Berry"
+  ]
+ },
+ "Azumarill": {
+  "item": "Sitrus Berry",
+  "ability": "Huge Power",
+  "nature": "Adamant",
+  "evs": "32 HP / 32 Atk / 2 SpD",
+  "moves": [
+   "Aqua Jet",
+   "Play Rough",
+   "Protect",
+   "Liquidation"
+  ],
+  "alt_items": [
+   "Assault Vest",
+   "Choice Band"
+  ]
+ },
+ "Starmie": {
+  "item": "Starminite",
+  "ability": "Natural Cure",
+  "nature": "Jolly",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Protect",
+   "Skill Swap",
+   "Liquidation",
+   "Ice Spinner"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Life Orb"
+  ]
+ },
+ "Chesnaught": {
+  "item": "Chesnaughtite",
+  "ability": "Bulletproof",
+  "nature": "Relaxed",
+  "evs": "32 HP / 32 Atk / 2 SpD",
+  "moves": [
+   "Spiky Shield",
+   "Wood Hammer",
+   "Wide Guard",
+   "Body Press"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Leftovers"
+  ]
+ },
+ "Dragalge": {
+  "item": "Dragalgite",
+  "ability": "Adaptability",
+  "nature": "Quiet",
+  "evs": "32 HP / 2 Def / 32 SpA",
+  "moves": [
+   "Sludge Bomb",
+   "Protect",
+   "Draco Meteor",
+   "Dragon Pulse"
+  ],
+  "alt_items": [
+   "Assault Vest",
+   "Life Orb"
+  ]
+ },
+ "Toxapex": {
+  "item": "Leftovers",
+  "ability": "Regenerator",
+  "nature": "Bold",
+  "evs": "32 HP / 18 Def / 16 SpD",
+  "moves": [
+   "Toxic",
+   "Baneful Bunker",
+   "Infestation",
+   "Wide Guard"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Rocky Helmet"
+  ]
+ },
+ "Sableye": {
+  "item": "Light Clay",
+  "ability": "Prankster",
+  "nature": "Careful",
+  "evs": "32 HP / 9 Def / 25 SpD",
+  "moves": [
+   "Encore",
+   "Light Screen",
+   "Will-O-Wisp",
+   "Fake Out"
+  ],
+  "alt_items": [
+   "Roseli Berry",
+   "Sitrus Berry"
+  ]
+ },
+ "Ninetales": {
+  "item": "Charcoal",
+  "ability": "Drought",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Heat Wave",
+   "Solar Beam",
+   "Protect",
+   "Scorching Sands"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Heat Rock"
+  ]
+ },
+ "Inteleon": {
+  "item": "Scope Lens",
+  "ability": "Sniper",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Snipe Shot",
+   "Ice Beam",
+   "Protect",
+   "Vacuum Wave"
+  ],
+  "alt_items": [
+   "Choice Scarf",
+   "Focus Sash"
+  ]
+ },
+ "Basculegion-F": {
+  "item": "Focus Sash",
+  "ability": "Swift Swim",
+  "nature": "Modest",
+  "evs": "2 Def / 32 SpA / 32 Spe",
+  "moves": [
+   "Shadow Ball",
+   "Muddy Water",
+   "Protect",
+   "Ice Beam"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Choice Scarf"
+  ]
+ },
+ "Drampa": {
+  "item": "Drampanite",
+  "ability": "Cloud Nine",
+  "nature": "Quiet",
+  "evs": "32 HP / 2 Def / 32 SpA",
+  "moves": [
+   "Earth Power",
+   "Protect",
+   "Hyper Voice",
+   "Dragon Pulse"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Expert Belt"
+  ]
+ },
+ "Pyroar": {
+  "item": "Pyroarite",
+  "ability": "Unnerve",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Protect",
+   "Heat Wave",
+   "Overheat",
+   "Scorching Sands"
+  ],
+  "alt_items": [
+   "Charcoal",
+   "Choice Specs"
+  ]
+ },
+ "Avalugg": {
+  "item": "Leftovers",
+  "ability": "Sturdy",
+  "nature": "Impish",
+  "evs": "32 HP / 32 Def / 2 SpD",
+  "moves": [
+   "Body Press",
+   "Wide Guard",
+   "Mirror Coat",
+   "Ice Spinner"
+  ],
+  "alt_items": [
+   "Rocky Helmet",
+   "Sitrus Berry"
+  ]
+ },
+ "Camerupt": {
+  "item": "Cameruptite",
+  "ability": "Solid Rock",
+  "nature": "Quiet",
+  "evs": "32 HP / 2 Def / 32 SpA",
+  "moves": [
+   "Earth Power",
+   "Protect",
+   "Heat Wave",
+   "Ancient Power"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Charcoal"
+  ]
+ },
+ "Milotic": {
+  "item": "Leftovers",
+  "ability": "Competitive",
+  "nature": "Calm",
+  "evs": "32 HP / 17 Def / 8 SpA / 5 SpD / 4 Spe",
+  "moves": [
+   "Protect",
+   "Scald",
+   "Ice Beam",
+   "Haze"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Mystic Water"
+  ]
+ },
+ "Excadrill": {
+  "item": "Focus Sash",
+  "ability": "Sand Rush",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Iron Head",
+   "Protect",
+   "High Horsepower",
+   "Rock Slide"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Soft Sand"
+  ]
+ },
+ "Tyranitar": {
+  "item": "Tyranitarite",
+  "ability": "Sand Stream",
+  "nature": "Adamant",
+  "evs": "18 HP / 16 Atk / 32 Spe",
+  "moves": [
+   "Rock Slide",
+   "Knock Off",
+   "Protect",
+   "Dragon Dance"
+  ],
+  "alt_items": [
+   "Sitrus Berry",
+   "Chople Berry"
+  ]
+ },
+ "Regirock": {
+  "item": "Grassy Seed",
+  "ability": "Clear Body",
+  "nature": "Impish",
+  "evs": "25 HP / 30 Def / 10 SpD / 1 Spe",
+  "moves": [
+   "Body Press",
+   "Protect",
+   "Iron Defense",
+   "Rock Slide"
+  ],
+  "alt_items": [
+   "Leftovers",
+   "Sitrus Berry"
+  ]
+ },
+ "Latias": {
+  "item": "Latiasite",
+  "ability": "Levitate",
+  "nature": "Timid",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Mist Ball",
+   "Protect",
+   "Tailwind",
+   "Draco Meteor"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Sitrus Berry"
+  ]
+ },
+ "Cobalion": {
+  "item": "Grassy Seed",
+  "ability": "Justified",
+  "nature": "Impish",
+  "evs": "21 HP / 31 Def / 8 SpD / 6 Spe",
+  "moves": [
+   "Protect",
+   "Body Press",
+   "Iron Defense",
+   "Iron Head"
+  ],
+  "alt_items": [
+   "Leftovers",
+   "Sitrus Berry"
+  ]
+ },
+ "Typhlosion-Hisui": {
+  "item": "Choice Specs",
+  "ability": "Blaze",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Eruption",
+   "Shadow Ball",
+   "Heat Wave",
+   "Focus Blast"
+  ],
+  "alt_items": [
+   "Charcoal",
+   "Life Orb"
+  ]
+ },
+ "Tsareena": {
+  "item": "Wide Lens",
+  "ability": "Queenly Majesty",
+  "nature": "Adamant",
+  "evs": "2 HP / 32 Atk / 32 Spe",
+  "moves": [
+   "Triple Axel",
+   "Power Whip",
+   "Protect",
+   "High Jump Kick"
+  ],
+  "alt_items": [
+   "Life Orb",
+   "Focus Sash"
+  ]
+ },
+ "Glimmora": {
+  "item": "Glimmoranite",
+  "ability": "Toxic Debris",
+  "nature": "Modest",
+  "evs": "2 HP / 32 SpA / 32 Spe",
+  "moves": [
+   "Power Gem",
+   "Earth Power",
+   "Spiky Shield",
+   "Sludge Bomb"
+  ],
+  "alt_items": [
+   "Focus Sash",
+   "Life Orb"
+  ]
+ }
+}

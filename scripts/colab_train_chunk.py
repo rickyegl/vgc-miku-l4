@@ -57,8 +57,10 @@ def parse():
     ap.add_argument("--eval-teams", default=str(ROOT / "benchmarks" / "team_pools" / "regmc_eval_50.json"),
                     help="held-out Reg M-C teams for a second evaluation (skipped if the file is missing)")
     ap.add_argument("--eval-teams2", default=None, help="a second held-out pool, logged as eval_pool2_greedy")
-    ap.add_argument("--init-mode", choices=("scratch", "bc"), default="scratch")
-    ap.add_argument("--bc-checkpoint", help="model state_dict from scripts/train_bc.py, with --init-mode bc")
+    ap.add_argument("--init-mode", choices=("scratch", "bc", "checkpoint"), default="scratch",
+                    help="bc / checkpoint: start a new run from the model weights in --bc-checkpoint "
+                         "(a train_bc.py state_dict, or any saved run checkpoint for fine-tuning)")
+    ap.add_argument("--bc-checkpoint", help="model weights to start from, with --init-mode bc or checkpoint")
     ap.add_argument("--teams", help="team pool (directory of export texts or a JSON list)")
     ap.add_argument("--device")
     ap.add_argument("--overrides", help="JSON file of PPOConfig overrides (e.g. from scripts/bench_update.py); ignored if missing")
@@ -95,9 +97,9 @@ def main():
     latest = run / "ckpt" / "latest.pt"
     cfg = build_config(args)
     init = None
-    if not latest.exists() and args.init_mode == "bc":
+    if not latest.exists() and args.init_mode in ("bc", "checkpoint"):
         if not args.bc_checkpoint:
-            raise SystemExit("--init-mode bc needs --bc-checkpoint")
+            raise SystemExit(f"--init-mode {args.init_mode} needs --bc-checkpoint")
         init = torch.load(args.bc_checkpoint, map_location="cpu", weights_only=True)
         init = init.get("model", init)  # scripts/train_bc.py saves {"model": state_dict, ...}
     tr = Trainer(cfg, device=args.device, init_state=init)
@@ -112,18 +114,18 @@ def main():
         while time.time() < deadline:
             row = tr.iterate()
             if args.eval_every and tr.updates % args.eval_every == 0:
-                ev = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets", bf16=cfg.bf16)
+                ev = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets", fmt=cfg.fmt, bf16=cfg.bf16)
                 row["eval"] = ev
                 # Greedy play is a cleaner early signal than sampling from a high-entropy policy.
                 row["eval_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles, teams="sets",
-                                                      greedy=True, bf16=cfg.bf16)
+                                                      greedy=True, fmt=cfg.fmt, bf16=cfg.bf16)
                 # Random sets above (comparable across the run); the held-out Reg M-C teams here (the target).
                 if args.eval_teams and Path(args.eval_teams).exists():
                     row["eval_pool_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles,
-                                                               teams=args.eval_teams, greedy=True, bf16=cfg.bf16)
+                                                               teams=args.eval_teams, greedy=True, fmt=cfg.fmt, bf16=cfg.bf16)
                 if args.eval_teams2 and Path(args.eval_teams2).exists():
                     row["eval_pool2_greedy"] = evaluate_builtin(tr.net, "simple_heuristics", battles=args.eval_battles,
-                                                                teams=args.eval_teams2, greedy=True, bf16=cfg.bf16)
+                                                                teams=args.eval_teams2, greedy=True, fmt=cfg.fmt, bf16=cfg.bf16)
             mf.write(json.dumps(row) + "\n")
             mf.flush()
             print(f"upd {row['updates']} steps {row['env_steps']:,} sps {row.get('env_steps_per_sec') or 0:,.0f} "
