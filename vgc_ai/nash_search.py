@@ -51,6 +51,11 @@ class SearchConfig:
     device: str = "cpu"
     bf16: bool = True  # autocast bf16 when device is CUDA
     seed: int = 0
+    # Keep the policy's own first choice unless the search's pick beats it, against
+    # the opponent's equilibrium mix, by at least `keep_margin` (value units, 0.05 =
+    # 2.5 points of win chance) and `keep_se` standard errors. 0 turns the check off.
+    keep_margin: float = 0.0
+    keep_se: float = 0.0
 
     @classmethod
     def preset(cls, name: str, **overrides) -> "SearchConfig":
@@ -58,6 +63,10 @@ class SearchConfig:
             "fast": dict(samples=4, top_m=8, rolls=1, iters=150, endgame_mons=3, depth2_top=4, depth2_samples=2),
             "live": dict(samples=8, top_m=8, rolls=1, iters=200, endgame_mons=4, depth2_top=6, depth2_samples=4),
             "full": dict(samples=64, top_m=24, rolls=1, iters=200, endgame_mons=4, depth2_top=6, depth2_samples=4),
+            # The move advisor: more belief samples and rolls so one press gives the same
+            # answer as the next, and the policy's pick stands unless clearly beaten.
+            "advisor": dict(samples=16, top_m=8, rolls=2, iters=200, endgame_mons=3, depth2_top=4, depth2_samples=2,
+                            keep_margin=0.05, keep_se=2.0),
         }
         if name not in presets:
             raise ValueError(f"unknown search preset {name!r}; expected one of {sorted(presets)}")
@@ -132,9 +141,29 @@ class NashSearch:
         br = np.zeros(len(ours))
         br[int(np.argmax(np.where(valid.any(1), (A * valid) @ q / np.maximum(valid @ q, 1e-9), -2.0)))] = 1.0
         mix = cfg.nash_weight * x + (1 - cfg.nash_weight) * br
+        mix = mix / mix.sum()
+        # Each of our candidates' value against the opponent's equilibrium mix, with its standard error.
+        count, var = self._stats
+        w = valid @ y
+        row = np.where(w > 0, (A * valid) @ y / np.maximum(w, 1e-12), np.nan)
+        se = np.sqrt((valid * var / np.maximum(count, 1)) @ (y * y)) / np.maximum(w, 1e-12)
         self.last = {"kind": "move", "search": True, "value": v, "ours": ours, "theirs": theirs,
-                     "x": x, "y": y, "prior": p_ours, "worlds": len(worlds), "depth": depth, "A": A}
-        return self._pick(ours, mix / mix.sum())
+                     "x": x, "y": y, "prior": p_ours, "worlds": len(worlds), "depth": depth, "A": A,
+                     "row_value": row, "row_se": se, "kept_policy": False,
+                     "root": float(np.mean(self._critic(worlds, side)))}
+        if cfg.greedy and (cfg.keep_margin > 0 or cfg.keep_se > 0):
+            top, best = int(np.argmax(p_ours)), int(np.argmax(mix))
+            if best != top and np.isfinite(row[top]):
+                gain = row[best] - row[top] if np.isfinite(row[best]) else -np.inf
+                need = max(cfg.keep_margin, cfg.keep_se * float(np.hypot(se[best], se[top])))
+                self.last.update(gain=float(gain), need=float(need), search_pick=int(best))
+                if gain < need:
+                    self.last["kept_policy"] = True
+                    self.last["picked"] = top
+                    return int(ours[top])
+            self.last["picked"] = best
+            return int(ours[best])
+        return self._pick(ours, mix)
 
     def _pick(self, choices, probs):
         if self.cfg.greedy:
@@ -160,6 +189,7 @@ class NashSearch:
         theirs, q = self._foe_candidates(worlds, foe, top)
         n, m = len(ours), len(theirs)
         total = np.zeros((n, m))
+        total2 = np.zeros((n, m))
         count = np.zeros((n, m))
         pending = []  # (i, j, battle) awaiting forced-switch resolution
         base = int(self.rng.integers(1 << 30))
@@ -183,10 +213,14 @@ class NashSearch:
         leaves = []  # (i, j, battle) to score with the critic
         for i, j, f in pending:
             if f.over:
-                total[i, j] += _terminal(f, side)
+                t = _terminal(f, side)
+                total[i, j] += t
+                total2[i, j] += t * t
                 count[i, j] += 1
             elif depth > 1 and remaining_mons(f) > 0:
-                total[i, j] += self._subgame_value(f, side)
+                t = self._subgame_value(f, side)
+                total[i, j] += t
+                total2[i, j] += t * t
                 count[i, j] += 1
             else:
                 leaves.append((i, j, f))
@@ -194,9 +228,13 @@ class NashSearch:
             vals = self._critic([f for _, _, f in leaves], side)
             for (i, j, _), v in zip(leaves, vals):
                 total[i, j] += v
+                total2[i, j] += v * v
                 count[i, j] += 1
         valid = count > 0
         A = np.where(valid, total / np.maximum(count, 1), 0.0)
+        # Per-cell sample variance (the last call to finish is the top-level one).
+        var = np.where(count > 1, (total2 - count * A * A) / np.maximum(count - 1, 1), 1.0)
+        self._stats = (count, np.maximum(var, 0.0))
         return A, valid, theirs, q
 
     def _subgame_value(self, battle, side):

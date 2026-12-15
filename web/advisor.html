@@ -54,6 +54,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .opt .pct{margin-left:auto;text-align:right;font-weight:800;font-size:18px}
 .opt .pct small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
 .bar{height:6px;background:#0d1222;border-radius:4px;overflow:hidden;margin-top:6px}
+.winnow{margin:2px 0 8px;font-size:15px;color:var(--muted)}.winnow b{color:var(--you);font-size:20px;margin-left:4px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--you2),var(--you))}
 .sect{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-weight:700;font-size:14px;letter-spacing:.3px;text-transform:uppercase}
 .sect .dot{width:9px;height:9px;border-radius:50%}
@@ -631,6 +632,26 @@ function pickLines(lines) {
   });
 }
 
+const pct = x => Math.round(x * 100) + "%";
+// Why this is the pick, in a line.
+function whyText(R) {
+  const b = R.best || {};
+  if (R.kind === "replace") return "The model's pick to replace the fainted Pokémon. The turn doesn't change.";
+  if (!b.searched) return "The model's first choice.";
+  if (b.first_win != null) return "A search over their likely replies rates this above the model's first choice (" + pct(b.win) + " vs " + pct(b.first_win) + " win chance).";
+  if (b.kept_policy && b.search_alt_win != null) return "The model's first choice. The search leaned slightly to another move (" + pct(b.search_alt_win) + "), but not by enough to trust over the model.";
+  return "The model's first choice, and a search over their likely replies agrees.";
+}
+// The bar shows the win chance when the search scored the move, else how much the model favours it.
+function scoreView(win, p, isBest) {
+  const main = win != null ? win : p;
+  if (main == null) return null;
+  const label = win != null
+    ? pct(win) + " win chance" + (isBest ? " if you do this" : "") + (p != null ? " · model's pick " + pct(p) : "")
+    : pct(p) + " model's pick";
+  return h("div", {}, h("div", { class: "bar" }, h("i", { style: `width:${Math.round(main * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, label));
+}
+
 function sheetView() {
   const R = S.result;
   if (!R || S.step !== "battle") return null;
@@ -641,12 +662,11 @@ function sheetView() {
     h("div", { class: "in" },
       h("div", { class: "grab" }),
       h("h2", { style: "margin:0 0 4px" }, R.kind === "replace" ? "Send in" : "Turn " + R.turn + ": do this"),
-      h("div", { class: "hint", style: "margin:0" }, R.kind === "replace" ? "The model's pick to replace the fainted Pokémon. The turn doesn't change." : R.best && R.best.searched ? "Checked with a short search over likely replies." : "The model's first choice."),
-      best ? h("div", { class: "pick best" }, pickLines(best.lines),
-        bestP ? h("div", {}, h("div", { class: "bar" }, h("i", { style: `width:${Math.round(bestP.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(bestP.p * 100) + "% model confidence")) : null) : null,
+      R.win != null ? h("div", { class: "winnow" }, "Your win chance now ", h("b", {}, pct(R.win))) : null,
+      h("div", { class: "hint", style: "margin:0" }, whyText(R)),
+      best ? h("div", { class: "pick best" }, pickLines(best.lines), scoreView(best.win != null ? best.win : null, bestP ? bestP.p : null, true)) : null,
       R.options.filter(o => !best || o.choice !== best.choice).length ? h("div", { class: "sect", style: "color:var(--muted)" }, "Other options") : null,
-      R.options.filter(o => !best || o.choice !== best.choice).map(o => h("div", { class: "pick" }, pickLines(o.lines),
-        h("div", { class: "bar" }, h("i", { style: `width:${Math.round(o.p * 100)}%` })), h("div", { class: "hint", style: "margin:4px 0 0" }, Math.round(o.p * 100) + "%"))),
+      R.options.filter(o => !best || o.choice !== best.choice).map(o => h("div", { class: "pick" }, pickLines(o.lines), scoreView(o.win, o.p, false))),
       R.kind === "replace"
         ? h("button", { class: "btn", onclick: () => applyReplace(best ? best.lines : []) }, "Send them in")
         : h("button", { class: "btn", onclick: () => { S.result = null; S.turn++; S.me.protected = [false, false]; S.foe.protected = [false, false]; save(); render(); window.scrollTo(0, 0); } }, "Next turn"),

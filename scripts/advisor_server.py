@@ -193,7 +193,7 @@ def main():
     ap.add_argument("--port", type=int, default=8001)
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--format", default=A.FMT)
-    ap.add_argument("--search-preset", default="fast")
+    ap.add_argument("--search-preset", default="advisor")
     args = ap.parse_args()
     import torch
 

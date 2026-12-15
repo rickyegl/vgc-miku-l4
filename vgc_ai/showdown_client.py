@@ -84,6 +84,7 @@ class SearchPlayer:
         self.search = NashSearch(net, cfg)
         self.rng = np.random.default_rng(seed + 7919)
         self._warned_no_bridge = False
+        self.last_battle, self.last_sidx = None, None
         self.stats = {"move_turns": 0, "searched": 0, "fallback_no_bridge": 0, "fallback_bridge_error": 0,
                       "fallback_illegal": 0, "fallback_no_search": 0, "ms": []}
 
@@ -119,6 +120,7 @@ class SearchPlayer:
         if str(sess.request_kind).lower() != "move":
             return self.raw.choose(sess)
         self.stats["move_turns"] += 1
+        self.last_battle, self.last_sidx, self.search.last = None, None, {}
         t0 = time.perf_counter()
         try:
             battle = self._battle(sess)
@@ -132,6 +134,7 @@ class SearchPlayer:
                 self._warned_no_bridge = True
             return self._fallback(sess, "fallback_no_bridge")
         idx = self.search.choose(battle, self.side_of(sess))
+        self.last_battle, self.last_sidx = battle, None
         self.stats["ms"].append((time.perf_counter() - t0) * 1e3)
         if idx is None:
             return self._fallback(sess, "fallback_no_search")
@@ -142,6 +145,7 @@ class SearchPlayer:
         if sidx is not None and 0 <= sidx < len(mask) and mask[sidx]:
             if self.search.last.get("search", False):
                 self.stats["searched"] += 1
+            self.last_sidx = int(sidx)
             return sess.choice(sidx)
         return self._fallback(sess, "fallback_illegal")
 

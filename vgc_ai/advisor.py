@@ -424,10 +424,22 @@ def describe_choice(text: str, sess_view_names: dict) -> list[dict]:
     return out
 
 
+# Critic value (tanh, -1 loss .. +1 win), averaged over guessed opponent sets, to a
+# win chance: an isotonic fit on 300 self-play games, 9,005 decisions
+# (scripts/calibrate_win_odds.py, regmd_ft 73M). Raw (v + 1) / 2 ran 10-15 points
+# high in the middle, because guessed sets make the opponent look weaker than it is.
+WIN_GRID = [-1.0, -0.9, -0.8, -0.7, -0.6, -0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+WIN_KNOTS = [0.01, 0.013, 0.067, 0.11, 0.133, 0.143, 0.19, 0.283, 0.32, 0.401, 0.412, 0.435, 0.457, 0.494, 0.547, 0.601, 0.666, 0.734, 0.785, 0.914, 0.99]
+
+
+def win_chance(v: float) -> float:
+    return float(np.interp(v, WIN_GRID, WIN_KNOTS))
+
+
 @dataclass
 class Advisor:
     net: object
-    search_preset: str = "fast"
+    search_preset: str = "advisor"
     device: str = "cpu"
 
     def __post_init__(self):
@@ -447,12 +459,13 @@ class Advisor:
         for j in order[:k]:
             a0, a1 = pairs[j]
             idx = JOINT + a0 if d.kind == "preview" else a0 * SLOT + a1
-            out.append({"choice": make().choice(idx), "p": float(probs[j])})
+            out.append({"choice": make().choice(idx), "p": float(probs[j]), "idx": int(idx)})
         return out, d.kind
 
     def preview(self, own: OwnTeam, opp_species: list[str]) -> dict:
         top, _ = self.top(lambda: preview_session(own, opp_species), 3)
         for t in top:
+            t.pop("idx", None)
             digits = [int(c) - 1 for c in t["choice"].split()[1]]
             t["order"] = digits[:4]
         return {"options": top}
@@ -474,6 +487,11 @@ class Advisor:
             return {"error": "The rebuilt game is not asking for a replacement. Check the actives and HP.",
                     "unknown": list(sess.unknown_lines)[:5]}
         top, _ = self.top(lambda: turn_session(own, state, faint)[0], 3)
+        for o in top:
+            o.pop("idx", None)
+            after = _after_switch(state, o["choice"])
+            if after is not None:
+                o["win"] = self.win_now(lambda: turn_session(own, after)[0])
         return {"options": top, "best": dict(top[0]) if top else None, "faint": faint}
 
     def turn(self, own: OwnTeam, state: dict, search: bool = True) -> dict:
@@ -490,8 +508,77 @@ class Advisor:
             ms = (time.perf_counter() - t0) * 1e3
             searched = self.search.stats["searched"] > before["searched"]
             best = {"choice": choice, "searched": searched}
+            win = self._search_odds(sess, top, best) if searched else None
+        else:
+            win = None
+        if win is None:
+            win = self.win_now(lambda: turn_session(own, state)[0])
+        for o in top:
+            o.pop("idx", None)
         return {"options": top, "best": best, "search_ms": ms, "unknown": list(sess.unknown_lines)[:5],
-                "slots": [_slot_info(own, state, s) for s in range(2)]}
+                "slots": [_slot_info(own, state, s) for s in range(2)], "win": win}
+
+    def _search_odds(self, sess, top, best) -> float | None:
+        """Puts the search's own win chance on each option it scored; returns the position's."""
+        L, sp = self.search.search.last, self.search
+        if not L.get("search") or sp.last_battle is None:
+            return None
+        side = sp.side_of(sess)
+        scored = {}
+        for i, a in enumerate(L["ours"]):
+            sidx = sp.to_session_index(sp.last_battle, side, int(a))
+            if sidx is not None and np.isfinite(L["row_value"][i]):
+                scored[sidx] = (float(L["row_value"][i]), float(L["row_se"][i]), i)
+        for o in top:
+            if o["idx"] in scored:
+                o["win"] = win_chance(scored[o["idx"]][0])
+        if sp.last_sidx in scored:
+            v, se, i = scored[sp.last_sidx]
+            best.update(win=win_chance(v), kept_policy=bool(L.get("kept_policy")))
+            first = int(np.argmax(L["prior"]))
+            if first != i:
+                best["first_win"] = win_chance(float(L["row_value"][first]))
+            elif L.get("kept_policy") and "search_pick" in L:
+                # The search leaned to another move, but not by enough to trust over the model.
+                best["search_alt_win"] = win_chance(float(L["row_value"][L["search_pick"]]))
+        return win_chance(L["root"])
+
+    @torch.no_grad()
+    def win_now(self, make, k: int = 16) -> float | None:
+        """Win chance of the position: the critic averaged over k guesses of the opponent's sets."""
+        try:
+            sess = make()
+            battle = self.search._battle(sess)
+            if battle is None:
+                return None
+            side = self.search.side_of(sess)
+            ns = self.search.search
+            worlds = ns.sampler.determinized(battle, side, k, seed=int(ns.rng.integers(1 << 30)))
+            if not worlds:
+                return None
+            return win_chance(float(np.mean(ns._critic(worlds, side))))
+        except Exception:  # noqa: BLE001 - odds are optional; the move advice stands without them
+            return None
+
+
+def _after_switch(state: dict, choice: str) -> dict | None:
+    """The state once a replacement choice ("switch k, pass") has sent its Pokemon in."""
+    st = json.loads(json.dumps(state))
+    me = st["me"]
+    order = request_order(me)
+    act = list(me.get("active", [None, None]))
+    since = list(me.get("since", [1, 1]))
+    changed = False
+    for slot, part in enumerate(choice.split(",")[:2]):
+        w = part.split()
+        if len(w) == 2 and w[0] == "switch" and w[1].isdigit() and 0 < int(w[1]) <= len(order):
+            act[slot] = order[int(w[1]) - 1]
+            since[slot] = int(st.get("turn", 1))
+            changed = True
+    if not changed:
+        return None
+    me["active"], me["since"] = act, since
+    return st
 
 
 def _slot_info(own: OwnTeam, state: dict, slot: int) -> dict | None:
