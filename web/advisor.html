@@ -372,6 +372,22 @@ function teamView() {
   return out;
 }
 
+// Fills their six from a pasted list (see parseOpp).
+function fillOpp(text) {
+  const r = parseOpp(text || "");
+  if (!r.names.length) { S.pasteNote = "I couldn't find any names in that."; render(); return; }
+  S.opp = [...r.names, "", "", "", "", "", ""].slice(0, 6); S.preview = null;
+  S.pasteNote = (r.bad.length ? "Check " + r.bad.join(", ") + ": I couldn't match " + (r.bad.length > 1 ? "those names" : "that name") + ". " : "") + (r.extra ? "Only the first six were used." : "");
+  save(); render();
+}
+// One tap: reads the clipboard (the browser may ask first). If it can't, the manual box opens.
+async function pasteOpp() {
+  let text = null;
+  try { if (navigator.clipboard && navigator.clipboard.readText) text = await navigator.clipboard.readText(); } catch (e) {}
+  if (text == null) { S.pasteNote = "Your browser didn't let me read the clipboard. Long-press the box below, paste, then tap Fill their team."; render(); return; }
+  if (!text.trim()) { S.pasteNote = "The clipboard is empty. Copy the list first."; render(); return; }
+  fillOpp(text);
+}
 function previewView() {
   const out = [];
   out.push(h("div", { class: "card" },
@@ -380,16 +396,11 @@ function previewView() {
     h("div", { class: "grid6" }, S.opp.map((sp, i) => h("div", { class: "mon" },
       sprite(sp),
       ac({ value: sp, placeholder: "Species", source: SRC.species, sprites: true, commit: v => { S.opp[i] = v; save(); render(); } })))),
-    h("details", { open: !!S.pasteNote || undefined }, h("summary", {}, "Paste their team"),
+    h("button", { class: "btn ghost small", onclick: pasteOpp }, "Paste their team from clipboard"),
+    h("details", { open: !!S.pasteNote || undefined }, h("summary", {}, "Or paste it by hand"),
       h("div", { class: "hint", style: "margin:2px 0 6px" }, 'A list of 4 to 6 names, like ["Garchomp","Ninetales-Alola","Basculegion-F","Kingambit"]. Commas or one per line work too.'),
       h("textarea", { id: "opppaste", style: "min-height:84px", placeholder: '["Charizard","Garchomp","Sinistcha","Kingambit"]' }),
-      h("button", { class: "btn ghost small", onclick: () => {
-        const r = parseOpp($("#opppaste").value);
-        if (!r.names.length) { S.pasteNote = "I couldn't find any names in that."; render(); return; }
-        S.opp = [...r.names, "", "", "", "", "", ""].slice(0, 6); S.preview = null;
-        S.pasteNote = (r.bad.length ? "Check " + r.bad.join(", ") + ": I couldn't match " + (r.bad.length > 1 ? "those names" : "that name") + ". " : "") + (r.extra ? "Only the first six were used." : "");
-        save(); render();
-      } }, "Fill their team"),
+      h("button", { class: "btn ghost small", onclick: () => fillOpp($("#opppaste").value) }, "Fill their team"),
       S.pasteNote ? h("div", { class: "err" }, S.pasteNote) : null),
     h("button", { class: "btn", onclick: () => run(async () => {
       if (S.opp.filter(Boolean).length < 2) throw new Error("Add at least two of their Pokémon.");
