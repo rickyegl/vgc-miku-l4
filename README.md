@@ -259,6 +259,9 @@ search). Sprites load from Pokémon Showdown's sprite server.
 
     python scripts/advisor_server.py --checkpoint play.pt --port 8001
 
+The advisor runs the Reg M-D fine-tuned model (`regmd_ft`, 73.4M steps from the 192M model; see
+`runs/README.md`) since 2026-12-15: make `play.pt` from its checkpoint with only `cfg` and `model` kept.
+
 `vgc_ai/advisor.py` rebuilds the typed state as the Showdown text a player
 would have seen and feeds it to a `ChannelSession`, so the model reads it as
 it reads a live game (checked against real engine games: same picks on
