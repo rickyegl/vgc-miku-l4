@@ -1,0 +1,1328 @@
+{
+ "method": "Damage benchmarks in the pikapro engine (Lv 50, 1 stat point = +1 stat), opponents' sets as in the popular-teams test; then 48 games per usage unit vs the Pikalytics top 30, regmd_ft 73M both sides",
+ "games": {
+  "current": {
+   "weighted": 0.727637288376725,
+   "ci95": 0.014237226429858701
+  },
+  "new": {
+   "weighted": 0.7353135225494382,
+   "ci95": 0.01413481609483026
+  },
+  "new_minus_Azumarill": {
+   "weighted": 0.7405080736946934,
+   "ci95": 0.014129721872361698
+  },
+  "new_minus_Incineroar": {
+   "weighted": 0.7278818110684308,
+   "ci95": 0.014357982382058475
+  },
+  "new_minus_Sylveon": {
+   "weighted": 0.7164016929862,
+   "ci95": 0.01440853272154051
+  }
+ },
+ "chosen_team": "Gengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Protect\n- Sludge Bomb\n- Perish Song\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n\nAzumarill @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 32 HP / 28 Atk / 6 SpD\nAdamant Nature\n- Aqua Jet\n- Play Rough\n- Protect\n- Liquidation\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Protect\n- Dire Claw\n- Fake Out\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 20 Def / 14 SpD\nImpish Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 10 Def / 24 SpA\nModest Nature\n- Hyper Voice\n- Moonblast\n- Yawn\n- Detect",
+ "benchmarks": {
+  "Azumarill": [
+   {
+    "nature": "Adamant",
+    "evs": "32 HP / 32 Atk / 2 SpD",
+    "stats": {
+     "max_hp": 207,
+     "atk": 112,
+     "def": 100,
+     "spa": 72,
+     "spd": 102,
+     "spe": 70
+    },
+    "def": {
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Grassy Glide": [
+      0.90625,
+      0.8485809178743962
+     ],
+     "Regieleki Thunderbolt": [
+      0.3125,
+      0.9918478260869565
+     ],
+     "Regieleki Electroweb": [
+      1.0,
+      0.489088788938864
+     ],
+     "Gholdengo Make It Rain": [
+      0.9655172413793104,
+      0.8092620356488422
+     ],
+     "Heatran Flash Cannon": [
+      1.0,
+      0.4844504830917874
+     ],
+     "Sneasler Dire Claw": [
+      0.71875,
+      0.9527475845410629
+     ],
+     "Raichu-Mega-Y Zap Cannon": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Liquidation vs Heatran": [
+      0.25,
+      0.9450757575757576
+     ],
+     "Liquidation vs Incineroar": [
+      0.0,
+      0.6280940594059407
+     ],
+     "Play Rough vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Play Rough vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Play Rough vs Sneasler": [
+      0.46153846153846156,
+      0.9674179323860852
+     ],
+     "Liquidation vs Basculegion": [
+      0.0,
+      0.35723350253807107
+     ]
+    }
+   },
+   {
+    "nature": "Adamant",
+    "evs": "32 HP / 32 Atk / 2 Def",
+    "stats": {
+     "max_hp": 207,
+     "atk": 112,
+     "def": 102,
+     "spa": 72,
+     "spd": 100,
+     "spe": 70
+    },
+    "def": {
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Grassy Glide": [
+      0.90625,
+      0.8371074879227053
+     ],
+     "Regieleki Thunderbolt": [
+      0.1875,
+      0.9978864734299516
+     ],
+     "Regieleki Electroweb": [
+      1.0,
+      0.5030817924371148
+     ],
+     "Gholdengo Make It Rain": [
+      0.9655172413793104,
+      0.8219223721472595
+     ],
+     "Heatran Flash Cannon": [
+      1.0,
+      0.4913949275362318
+     ],
+     "Sneasler Dire Claw": [
+      0.8125,
+      0.9432367149758454
+     ],
+     "Raichu-Mega-Y Zap Cannon": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Liquidation vs Heatran": [
+      0.25,
+      0.9450757575757576
+     ],
+     "Liquidation vs Incineroar": [
+      0.0,
+      0.6280940594059407
+     ],
+     "Play Rough vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Play Rough vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Play Rough vs Sneasler": [
+      0.46153846153846156,
+      0.9674179323860852
+     ],
+     "Liquidation vs Basculegion": [
+      0.0,
+      0.35723350253807107
+     ]
+    }
+   },
+   {
+    "nature": "Adamant",
+    "evs": "32 HP / 16 Atk / 18 Def",
+    "stats": {
+     "max_hp": 207,
+     "atk": 94,
+     "def": 118,
+     "spa": 72,
+     "spd": 100,
+     "spe": 70
+    },
+    "def": {
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Grassy Glide": [
+      0.90625,
+      0.7398852657004831
+     ],
+     "Regieleki Thunderbolt": [
+      0.1875,
+      0.9978864734299516
+     ],
+     "Regieleki Electroweb": [
+      1.0,
+      0.5030817924371148
+     ],
+     "Gholdengo Make It Rain": [
+      0.9655172413793104,
+      0.8219223721472595
+     ],
+     "Heatran Flash Cannon": [
+      1.0,
+      0.4913949275362318
+     ],
+     "Sneasler Dire Claw": [
+      0.90625,
+      0.8235205314009661
+     ],
+     "Raichu-Mega-Y Zap Cannon": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Liquidation vs Heatran": [
+      0.0,
+      0.7964015151515151
+     ],
+     "Liquidation vs Incineroar": [
+      0.0,
+      0.53125
+     ],
+     "Play Rough vs Regidrago": [
+      0.8846153846153846,
+      0.9990280477645098
+     ],
+     "Play Rough vs Garchomp": [
+      0.46153846153846156,
+      0.9675675675675676
+     ],
+     "Play Rough vs Sneasler": [
+      0.038461538461538436,
+      0.8356197942185205
+     ],
+     "Liquidation vs Basculegion": [
+      0.0,
+      0.29790609137055835
+     ]
+    }
+   },
+   {
+    "nature": "Adamant",
+    "evs": "32 HP / 16 Atk / 18 SpD",
+    "stats": {
+     "max_hp": 207,
+     "atk": 94,
+     "def": 100,
+     "spa": 72,
+     "spd": 118,
+     "spe": 70
+    },
+    "def": {
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Grassy Glide": [
+      0.90625,
+      0.8485809178743962
+     ],
+     "Regieleki Thunderbolt": [
+      0.90625,
+      0.9071557971014492
+     ],
+     "Regieleki Electroweb": [
+      1.0,
+      0.41879060469765117
+     ],
+     "Gholdengo Make It Rain": [
+      0.9655172413793104,
+      0.7026486756621688
+     ],
+     "Heatran Flash Cannon": [
+      1.0,
+      0.4154589371980676
+     ],
+     "Sneasler Dire Claw": [
+      0.71875,
+      0.9527475845410629
+     ],
+     "Raichu-Mega-Y Zap Cannon": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Liquidation vs Heatran": [
+      0.0,
+      0.7964015151515151
+     ],
+     "Liquidation vs Incineroar": [
+      0.0,
+      0.53125
+     ],
+     "Play Rough vs Regidrago": [
+      0.8846153846153846,
+      0.9990280477645098
+     ],
+     "Play Rough vs Garchomp": [
+      0.46153846153846156,
+      0.9675675675675676
+     ],
+     "Play Rough vs Sneasler": [
+      0.038461538461538436,
+      0.8356197942185205
+     ],
+     "Liquidation vs Basculegion": [
+      0.0,
+      0.29790609137055835
+     ]
+    }
+   },
+   {
+    "nature": "Adamant",
+    "evs": "32 HP / 2 Atk / 16 Def / 16 SpD",
+    "stats": {
+     "max_hp": 207,
+     "atk": 79,
+     "def": 116,
+     "spa": 72,
+     "spd": 116,
+     "spe": 70
+    },
+    "def": {
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Grassy Glide": [
+      0.90625,
+      0.7398852657004831
+     ],
+     "Regieleki Thunderbolt": [
+      0.90625,
+      0.921346618357488
+     ],
+     "Regieleki Electroweb": [
+      1.0,
+      0.4347826086956522
+     ],
+     "Gholdengo Make It Rain": [
+      0.9655172413793104,
+      0.7166416791604199
+     ],
+     "Heatran Flash Cannon": [
+      1.0,
+      0.42300724637681164
+     ],
+     "Sneasler Dire Claw": [
+      0.90625,
+      0.8371074879227053
+     ],
+     "Raichu-Mega-Y Zap Cannon": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Liquidation vs Heatran": [
+      0.0,
+      0.6688762626262627
+     ],
+     "Liquidation vs Incineroar": [
+      0.0,
+      0.4486386138613861
+     ],
+     "Play Rough vs Regidrago": [
+      0.038461538461538436,
+      0.9034990280477645
+     ],
+     "Play Rough vs Garchomp": [
+      0.038461538461538436,
+      0.830977130977131
+     ],
+     "Play Rough vs Sneasler": [
+      0.038461538461538436,
+      0.7089661930426263
+     ],
+     "Liquidation vs Basculegion": [
+      0.0,
+      0.2511104060913706
+     ]
+    }
+   }
+  ],
+  "Incineroar": [
+   {
+    "nature": "Careful",
+    "evs": "32 HP / 14 Def / 20 SpD",
+    "stats": {
+     "max_hp": 202,
+     "atk": 135,
+     "def": 124,
+     "spa": 90,
+     "spd": 143,
+     "spe": 80
+    },
+    "def": {
+     "Sneasler Close Combat": [
+      1.0,
+      0.6208230198019803
+     ],
+     "Basculegion Wave Crash": [
+      0.625,
+      0.9579207920792079
+     ],
+     "Heatran Earth Power": [
+      1.0,
+      0.5315594059405941
+     ],
+     "Primarina Hyper Voice": [
+      1.0,
+      0.4712252475247525
+     ],
+     "Garchomp Stomping Tantrum": [
+      0.90625,
+      0.629795792079208
+     ],
+     "Rillaboom High Horsepower": [
+      1.0,
+      0.44488448844884493
+     ],
+     "Regidrago Earth Power": [
+      1.0,
+      0.5434715346534653
+     ],
+     "Raichu-Mega-Y Focus Blast": [
+      1.0,
+      0.38196163366336633
+     ]
+    },
+    "off": {}
+   },
+   {
+    "nature": "Impish",
+    "evs": "32 HP / 20 Def / 14 SpD",
+    "stats": {
+     "max_hp": 202,
+     "atk": 135,
+     "def": 143,
+     "spa": 90,
+     "spd": 124,
+     "spe": 80
+    },
+    "def": {
+     "Sneasler Close Combat": [
+      1.0,
+      0.5344987623762376
+     ],
+     "Basculegion Wave Crash": [
+      0.90625,
+      0.8474628712871288
+     ],
+     "Heatran Earth Power": [
+      1.0,
+      0.6076732673267327
+     ],
+     "Primarina Hyper Voice": [
+      1.0,
+      0.5556930693069307
+     ],
+     "Garchomp Stomping Tantrum": [
+      0.90625,
+      0.551361386138614
+     ],
+     "Rillaboom High Horsepower": [
+      1.0,
+      0.38481848184818485
+     ],
+     "Regidrago Earth Power": [
+      1.0,
+      0.619430693069307
+     ],
+     "Raichu-Mega-Y Focus Blast": [
+      1.0,
+      0.43935643564356436
+     ]
+    },
+    "off": {}
+   },
+   {
+    "nature": "Careful",
+    "evs": "32 HP / 2 Def / 32 SpD",
+    "stats": {
+     "max_hp": 202,
+     "atk": 135,
+     "def": 112,
+     "spa": 90,
+     "spd": 156,
+     "spe": 80
+    },
+    "def": {
+     "Sneasler Close Combat": [
+      0.9375,
+      0.6839418316831682
+     ],
+     "Basculegion Wave Crash": [
+      0.1875,
+      0.9956683168316832
+     ],
+     "Heatran Earth Power": [
+      1.0,
+      0.4832920792079208
+     ],
+     "Primarina Hyper Voice": [
+      1.0,
+      0.4464727722772277
+     ],
+     "Garchomp Stomping Tantrum": [
+      0.90625,
+      0.6789913366336633
+     ],
+     "Rillaboom High Horsepower": [
+      0.9333333333333333,
+      0.49009900990099
+     ],
+     "Regidrago Earth Power": [
+      1.0,
+      0.49365717821782173
+     ],
+     "Raichu-Mega-Y Focus Blast": [
+      1.0,
+      0.34730816831683164
+     ]
+    },
+    "off": {}
+   },
+   {
+    "nature": "Impish",
+    "evs": "32 HP / 32 Def / 2 SpD",
+    "stats": {
+     "max_hp": 202,
+     "atk": 135,
+     "def": 156,
+     "spa": 90,
+     "spd": 112,
+     "spe": 80
+    },
+    "def": {
+     "Sneasler Close Combat": [
+      1.0,
+      0.49118193069306926
+     ],
+     "Basculegion Wave Crash": [
+      0.90625,
+      0.7806311881188119
+     ],
+     "Heatran Earth Power": [
+      0.96875,
+      0.6726485148514851
+     ],
+     "Primarina Hyper Voice": [
+      1.0,
+      0.6098391089108911
+     ],
+     "Garchomp Stomping Tantrum": [
+      0.90625,
+      0.5199566831683168
+     ],
+     "Rillaboom High Horsepower": [
+      1.0,
+      0.35346534653465345
+     ],
+     "Regidrago Earth Power": [
+      0.9375,
+      0.677134900990099
+     ],
+     "Raichu-Mega-Y Focus Blast": [
+      1.0,
+      0.4801980198019802
+     ]
+    },
+    "off": {}
+   }
+  ],
+  "Sylveon": [
+   {
+    "nature": "Modest",
+    "evs": "32 HP / 2 Def / 32 SpA",
+    "stats": {
+     "max_hp": 202,
+     "atk": 76,
+     "def": 87,
+     "spa": 178,
+     "spd": 150,
+     "spe": 80
+    },
+    "def": {
+     "Heatran Flash Cannon": [
+      0.96875,
+      0.6695544554455446
+     ],
+     "Gholdengo Make It Rain": [
+      0.0,
+      1.0
+     ],
+     "Sneasler Dire Claw": [
+      0.0,
+      1.0
+     ],
+     "Froslass-Mega Shadow Ball": [
+      1.0,
+      0.3233292079207921
+     ],
+     "Rillaboom Wood Hammer": [
+      0.1875,
+      0.9964418316831684
+     ],
+     "Charizard-Mega-Y Heat Wave": [
+      1.0,
+      0.5015232292460016
+     ],
+     "Basculegion Wave Crash": [
+      0.375,
+      0.9832920792079208
+     ]
+    },
+    "off": {
+     "Hyper Voice vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Sneasler": [
+      0.03125,
+      0.8057324840764332
+     ],
+     "Hyper Voice vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Rillaboom": [
+      0.0,
+      0.25120772946859904
+     ],
+     "Hyper Voice vs Basculegion": [
+      0.0,
+      0.5896256345177665
+     ]
+    }
+   },
+   {
+    "nature": "Modest",
+    "evs": "32 HP / 32 SpA / 2 Spe",
+    "stats": {
+     "max_hp": 202,
+     "atk": 76,
+     "def": 85,
+     "spa": 178,
+     "spd": 150,
+     "spe": 82
+    },
+    "def": {
+     "Heatran Flash Cannon": [
+      0.96875,
+      0.6695544554455446
+     ],
+     "Gholdengo Make It Rain": [
+      0.0,
+      1.0
+     ],
+     "Sneasler Dire Claw": [
+      0.0,
+      1.0
+     ],
+     "Froslass-Mega Shadow Ball": [
+      1.0,
+      0.3233292079207921
+     ],
+     "Rillaboom Wood Hammer": [
+      0.09375,
+      0.999535891089109
+     ],
+     "Charizard-Mega-Y Heat Wave": [
+      1.0,
+      0.5015232292460016
+     ],
+     "Basculegion Wave Crash": [
+      0.3125,
+      0.9907178217821782
+     ]
+    },
+    "off": {
+     "Hyper Voice vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Sneasler": [
+      0.03125,
+      0.8057324840764332
+     ],
+     "Hyper Voice vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Rillaboom": [
+      0.0,
+      0.25120772946859904
+     ],
+     "Hyper Voice vs Basculegion": [
+      0.0,
+      0.5896256345177665
+     ]
+    }
+   },
+   {
+    "nature": "Modest",
+    "evs": "32 HP / 14 Def / 20 SpA",
+    "stats": {
+     "max_hp": 202,
+     "atk": 76,
+     "def": 99,
+     "spa": 165,
+     "spd": 150,
+     "spe": 80
+    },
+    "def": {
+     "Heatran Flash Cannon": [
+      0.96875,
+      0.6695544554455446
+     ],
+     "Gholdengo Make It Rain": [
+      0.0,
+      1.0
+     ],
+     "Sneasler Dire Claw": [
+      0.5,
+      0.9761757425742574
+     ],
+     "Froslass-Mega Shadow Ball": [
+      1.0,
+      0.3233292079207921
+     ],
+     "Rillaboom Wood Hammer": [
+      0.84375,
+      0.932549504950495
+     ],
+     "Charizard-Mega-Y Heat Wave": [
+      1.0,
+      0.5015232292460016
+     ],
+     "Basculegion Wave Crash": [
+      0.90625,
+      0.9034653465346534
+     ]
+    },
+    "off": {
+     "Hyper Voice vs Regidrago": [
+      0.71875,
+      0.9904106498194946
+     ],
+     "Moonblast vs Sneasler": [
+      0.03125,
+      0.7448248407643312
+     ],
+     "Hyper Voice vs Garchomp": [
+      0.71875,
+      0.9890202702702703
+     ],
+     "Moonblast vs Rillaboom": [
+      0.0,
+      0.25120772946859904
+     ],
+     "Hyper Voice vs Basculegion": [
+      0.0,
+      0.5463197969543148
+     ]
+    }
+   },
+   {
+    "nature": "Bold",
+    "evs": "32 HP / 32 Def / 2 SpA",
+    "stats": {
+     "max_hp": 202,
+     "atk": 76,
+     "def": 128,
+     "spa": 132,
+     "spd": 150,
+     "spe": 80
+    },
+    "def": {
+     "Heatran Flash Cannon": [
+      0.96875,
+      0.6695544554455446
+     ],
+     "Gholdengo Make It Rain": [
+      0.0,
+      1.0
+     ],
+     "Sneasler Dire Claw": [
+      0.90625,
+      0.7920792079207921
+     ],
+     "Froslass-Mega Shadow Ball": [
+      1.0,
+      0.3233292079207921
+     ],
+     "Rillaboom Wood Hammer": [
+      0.90625,
+      0.7478341584158416
+     ],
+     "Charizard-Mega-Y Heat Wave": [
+      1.0,
+      0.5015232292460016
+     ],
+     "Basculegion Wave Crash": [
+      0.9375,
+      0.7181311881188119
+     ]
+    },
+    "off": {
+     "Hyper Voice vs Regidrago": [
+      0.03125,
+      0.8297608303249098
+     ],
+     "Moonblast vs Sneasler": [
+      0.0,
+      0.6044984076433121
+     ],
+     "Hyper Voice vs Garchomp": [
+      0.03125,
+      0.8302364864864865
+     ],
+     "Moonblast vs Rillaboom": [
+      0.0,
+      0.25120772946859904
+     ],
+     "Hyper Voice vs Basculegion": [
+      0.0,
+      0.4375
+     ]
+    }
+   },
+   {
+    "nature": "Modest",
+    "evs": "2 HP / 32 SpA / 32 Spe",
+    "stats": {
+     "max_hp": 172,
+     "atk": 76,
+     "def": 85,
+     "spa": 178,
+     "spd": 150,
+     "spe": 112
+    },
+    "def": {
+     "Heatran Flash Cannon": [
+      0.96875,
+      0.7721656976744187
+     ],
+     "Gholdengo Make It Rain": [
+      0.0,
+      1.0
+     ],
+     "Sneasler Dire Claw": [
+      0.0,
+      1.0
+     ],
+     "Froslass-Mega Shadow Ball": [
+      1.0,
+      0.37972383720930236
+     ],
+     "Rillaboom Wood Hammer": [
+      0.0,
+      1.0
+     ],
+     "Charizard-Mega-Y Heat Wave": [
+      1.0,
+      0.5889982110912343
+     ],
+     "Basculegion Wave Crash": [
+      0.0,
+      1.0
+     ]
+    },
+    "off": {
+     "Hyper Voice vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Sneasler": [
+      0.0,
+      0.8061305732484076
+     ],
+     "Hyper Voice vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Moonblast vs Rillaboom": [
+      0.0,
+      0.44912439613526567
+     ],
+     "Hyper Voice vs Basculegion": [
+      0.0,
+      0.5840736040609138
+     ]
+    }
+   }
+  ],
+  "Garchomp": [
+   {
+    "nature": "Jolly",
+    "evs": "2 HP / 32 Atk / 32 Spe",
+    "stats": {
+     "max_hp": 185,
+     "atk": 182,
+     "def": 115,
+     "spa": 90,
+     "spd": 105,
+     "spe": 169
+    },
+    "def": {
+     "Froslass-Mega Blizzard": [
+      0.0,
+      1.0
+     ],
+     "Primarina Moonblast": [
+      0.5,
+      0.9817567567567568
+     ],
+     "Regidrago Draco Meteor": [
+      0.0,
+      1.0
+     ],
+     "Whimsicott Moonblast": [
+      0.90625,
+      0.8028716216216216
+     ],
+     "Rillaboom Wood Hammer": [
+      1.0,
+      0.8800675675675675
+     ]
+    },
+    "off": {
+     "Dragon Claw vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Rock Slide vs Froslass-Mega": [
+      0.033333333333333326,
+      0.8247165532879818
+     ],
+     "Stomping Tantrum vs Incineroar": [
+      0.09375,
+      0.629795792079208
+     ],
+     "Stomping Tantrum vs Gholdengo": [
+      1.0,
+      1.0
+     ],
+     "Dragon Claw vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Rock Slide vs Whimsicott": [
+      0.0,
+      0.3888077858880779
+     ],
+     "Stomping Tantrum vs Raichu-Mega-Y": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "nature": "Adamant",
+    "evs": "2 HP / 32 Atk / 32 Spe",
+    "stats": {
+     "max_hp": 185,
+     "atk": 200,
+     "def": 115,
+     "spa": 90,
+     "spd": 105,
+     "spe": 154
+    },
+    "def": {
+     "Froslass-Mega Blizzard": [
+      0.0,
+      1.0
+     ],
+     "Primarina Moonblast": [
+      0.5,
+      0.9817567567567568
+     ],
+     "Regidrago Draco Meteor": [
+      0.0,
+      1.0
+     ],
+     "Whimsicott Moonblast": [
+      0.90625,
+      0.8028716216216216
+     ],
+     "Rillaboom Wood Hammer": [
+      1.0,
+      0.8800675675675675
+     ]
+    },
+    "off": {
+     "Dragon Claw vs Regidrago": [
+      1.0,
+      1.0
+     ],
+     "Rock Slide vs Froslass-Mega": [
+      0.033333333333333326,
+      0.9052154195011337
+     ],
+     "Stomping Tantrum vs Incineroar": [
+      0.09375,
+      0.6789913366336633
+     ],
+     "Stomping Tantrum vs Gholdengo": [
+      1.0,
+      1.0
+     ],
+     "Dragon Claw vs Garchomp": [
+      1.0,
+      1.0
+     ],
+     "Rock Slide vs Whimsicott": [
+      0.0,
+      0.42481751824817515
+     ],
+     "Stomping Tantrum vs Raichu-Mega-Y": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "Sneasler": [
+   {
+    "nature": "Adamant",
+    "evs": "2 HP / 32 Atk / 32 Spe",
+    "stats": {
+     "max_hp": 157,
+     "atk": 200,
+     "def": 80,
+     "spa": 54,
+     "spd": 100,
+     "spe": 172
+    },
+    "def": {
+     "Garchomp Stomping Tantrum": [
+      0.0,
+      1.0
+     ],
+     "Regidrago Earth Power": [
+      0.90625,
+      0.9496417197452229
+     ],
+     "Primarina Moonblast": [
+      1.0,
+      0.633359872611465
+     ],
+     "Rillaboom Grassy Glide": [
+      1.0,
+      0.35609076433121023
+     ]
+    },
+    "off": {
+     "Close Combat vs Rillaboom": [
+      0.0,
+      0.6530797101449276
+     ],
+     "Close Combat vs Incineroar": [
+      1.0,
+      1.0
+     ],
+     "Dire Claw vs Primarina": [
+      0.375,
+      0.94921875
+     ],
+     "Close Combat vs Gholdengo": [
+      null,
+      null
+     ],
+     "Dire Claw vs Rillaboom": [
+      0.84375,
+      0.9838466183574879
+     ],
+     "Close Combat vs Regidrago": [
+      0.09375,
+      0.7787680505415162
+     ]
+    }
+   },
+   {
+    "nature": "Jolly",
+    "evs": "2 HP / 32 Atk / 32 Spe",
+    "stats": {
+     "max_hp": 157,
+     "atk": 182,
+     "def": 80,
+     "spa": 54,
+     "spd": 100,
+     "spe": 189
+    },
+    "def": {
+     "Garchomp Stomping Tantrum": [
+      0.0,
+      1.0
+     ],
+     "Regidrago Earth Power": [
+      0.90625,
+      0.9496417197452229
+     ],
+     "Primarina Moonblast": [
+      1.0,
+      0.633359872611465
+     ],
+     "Rillaboom Grassy Glide": [
+      1.0,
+      0.35609076433121023
+     ]
+    },
+    "off": {
+     "Close Combat vs Rillaboom": [
+      0.0,
+      0.5896739130434783
+     ],
+     "Close Combat vs Incineroar": [
+      0.875,
+      0.9987623762376238
+     ],
+     "Dire Claw vs Primarina": [
+      0.09375,
+      0.8813920454545454
+     ],
+     "Close Combat vs Gholdengo": [
+      null,
+      null
+     ],
+     "Dire Claw vs Rillaboom": [
+      0.78125,
+      0.9545591787439613
+     ],
+     "Close Combat vs Regidrago": [
+      0.0625,
+      0.7193140794223827
+     ]
+    }
+   }
+  ],
+  "Gengar": [
+   {
+    "nature": "Timid",
+    "evs": "2 HP / 32 SpA / 32 Spe",
+    "stats": {
+     "max_hp": 137,
+     "atk": 76,
+     "def": 100,
+     "spa": 222,
+     "spd": 115,
+     "spe": 200
+    },
+    "def": {
+     "Froslass-Mega Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Gholdengo Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Regidrago Dragon Energy": [
+      0.0,
+      1.0
+     ],
+     "Basculegion Wave Crash": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Wood Hammer": [
+      1.0,
+      0.8531021897810219
+     ],
+     "Sneasler Dire Claw": [
+      1.0,
+      0.2260492700729927
+     ]
+    },
+    "off": {
+     "Shadow Ball vs Regidrago": [
+      0.0,
+      0.5811146209386281
+     ],
+     "Sludge Bomb vs Primarina": [
+      0.84375,
+      0.9964488636363635
+     ],
+     "Shadow Ball vs Gholdengo": [
+      1.0,
+      1.0
+     ],
+     "Sludge Bomb vs Rillaboom": [
+      1.0,
+      1.0
+     ],
+     "Shadow Ball vs Heatran": [
+      0.0,
+      0.459280303030303
+     ]
+    }
+   },
+   {
+    "nature": "Timid",
+    "evs": "32 HP / 2 SpA / 32 Spe",
+    "stats": {
+     "max_hp": 167,
+     "atk": 76,
+     "def": 100,
+     "spa": 192,
+     "spd": 115,
+     "spe": 200
+    },
+    "def": {
+     "Froslass-Mega Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Gholdengo Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Regidrago Dragon Energy": [
+      0.0,
+      1.0
+     ],
+     "Basculegion Wave Crash": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Wood Hammer": [
+      1.0,
+      0.6998502994011976
+     ],
+     "Sneasler Dire Claw": [
+      1.0,
+      0.18544161676646706
+     ]
+    },
+    "off": {
+     "Shadow Ball vs Regidrago": [
+      0.0,
+      0.5056407942238267
+     ],
+     "Sludge Bomb vs Primarina": [
+      0.09375,
+      0.8980823863636365
+     ],
+     "Shadow Ball vs Gholdengo": [
+      0.90625,
+      0.9973323170731707
+     ],
+     "Sludge Bomb vs Rillaboom": [
+      0.84375,
+      0.9554649758454106
+     ],
+     "Shadow Ball vs Heatran": [
+      0.0,
+      0.39315025252525254
+     ]
+    }
+   },
+   {
+    "nature": "Modest",
+    "evs": "2 HP / 32 SpA / 32 Spe",
+    "stats": {
+     "max_hp": 137,
+     "atk": 76,
+     "def": 100,
+     "spa": 244,
+     "spd": 115,
+     "spe": 182
+    },
+    "def": {
+     "Froslass-Mega Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Gholdengo Shadow Ball": [
+      0.0,
+      1.0
+     ],
+     "Regidrago Dragon Energy": [
+      0.0,
+      1.0
+     ],
+     "Basculegion Wave Crash": [
+      0.0,
+      1.0
+     ],
+     "Rillaboom Wood Hammer": [
+      1.0,
+      0.8531021897810219
+     ],
+     "Sneasler Dire Claw": [
+      1.0,
+      0.2344890510948905
+     ]
+    },
+    "off": {
+     "Shadow Ball vs Regidrago": [
+      0.0,
+      0.6387635379061372
+     ],
+     "Sludge Bomb vs Primarina": [
+      1.0,
+      1.0
+     ],
+     "Shadow Ball vs Gholdengo": [
+      1.0,
+      1.0
+     ],
+     "Sludge Bomb vs Rillaboom": [
+      1.0,
+      1.0
+     ],
+     "Shadow Ball vs Heatran": [
+      0.0,
+      0.502209595959596
+     ]
+    }
+   }
+  ]
+ }
+}
