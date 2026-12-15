@@ -3,6 +3,9 @@
 #
 #   scripts/orchestrate_colab.sh --smoke              # ~15 min: bootstrap, 10-min chunk, stop
 #   scripts/orchestrate_colab.sh --hours 4            # one 4-hour chunk (resumes runs/l4/latest.pt)
+#   scripts/orchestrate_colab.sh --run runs/regmd_ft --hours 3 --init play.pt \
+#     --overrides runs/regmd_ft_results/overrides.json --teams data/teams/regmd_train_pool.json \
+#     --eval-teams benchmarks/team_pools/regmd_eval_tournament.json   # fine-tune from saved weights
 #
 # Needs google-colab-cli (`uv tool install "google-colab-cli>=0.7.4"`) and
 # Application Default Credentials from
@@ -25,7 +28,10 @@ ATTACH=0
 AUTH_FLAG="${COLAB_AUTH_FLAG---auth=adc}"
 EXTRA=()
 TEAMS="data/teams/regmc_train_pool.json"
+EVAL_TEAMS=""
 EVAL_TEAMS2=""
+INIT=""
+OVERRIDES=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -39,7 +45,10 @@ while [ $# -gt 0 ]; do
     --poll) POLL="$2"; shift 2 ;;
     --set) EXTRA+=("--set" "$2"); shift 2 ;;
     --teams) TEAMS="$2"; shift 2 ;;  # training pool, a path inside the repo
+    --eval-teams) EVAL_TEAMS="$2"; shift 2 ;;  # held-out pool, a path inside the repo
     --eval-teams2) EVAL_TEAMS2="$2"; shift 2 ;;  # second held-out pool, a path inside the repo
+    --init) INIT="$2"; shift 2 ;;  # local model weights to start a new run from (ignored once the run has latest.pt)
+    --overrides) OVERRIDES="$2"; shift 2 ;;  # PPOConfig overrides JSON, a path inside the repo
     -h|--help) sed -n 2,16p "$0"; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
@@ -141,29 +150,35 @@ done
 # 2. Code (tracked files only, so nothing ignored or secret goes up) and checkpoint.
 git ls-files -z | tar --null -T - -czf "$TMP/vgc_src.tar.gz"
 vm_upload "$TMP/vgc_src.tar.gz" /content/vgc_src.tar.gz
-if [ -f "$RUN/latest.pt" ]; then
-  # Large single uploads time out, so send the checkpoint in 32 MB parts
+upload_parts() {  # local file, remote path
+  # Large single uploads time out, so send the file in 32 MB parts
   # (each retried), then join them on the VM and check the checksum.
+  local src="$1" dst="$2"
   rm -rf "$TMP/ckpt_parts"; mkdir -p "$TMP/ckpt_parts"
-  split -b 32M -d -a 3 "$RUN/latest.pt" "$TMP/ckpt_parts/part."
+  split -b 32M -d -a 3 "$src" "$TMP/ckpt_parts/part."
   for f in "$TMP"/ckpt_parts/part.*; do
     vm_upload "$f" "/content/ckpt_$(basename "$f")" || { log "upload of $(basename "$f") failed"; exit 1; }
   done
-  SUM="$(sha256sum "$RUN/latest.pt" | cut -d' ' -f1)"
+  SUM="$(sha256sum "$src" | cut -d' ' -f1)"
   printf '%s\n' \
     'import glob, hashlib, os, sys' \
-    "want = \"$SUM\"" \
-    'if os.path.exists("/content/latest.pt") and hashlib.sha256(open("/content/latest.pt", "rb").read()).hexdigest() == want:' \
-    '    print("[join] checkpoint ok (already joined)", flush=True); sys.exit(0)' \
+    "want, dst = \"$SUM\", \"$dst\"" \
+    'if os.path.exists(dst) and hashlib.sha256(open(dst, "rb").read()).hexdigest() == want:' \
+    '    print("[join] ok (already joined)", dst, flush=True); sys.exit(0)' \
     'parts = sorted(glob.glob("/content/ckpt_part.*"))' \
-    'with open("/content/latest.pt", "wb") as out:' \
+    'with open(dst, "wb") as out:' \
     '    for p in parts:' \
     '        out.write(open(p, "rb").read())' \
-    'got = hashlib.sha256(open("/content/latest.pt", "rb").read()).hexdigest()' \
-    "assert got == want, 'checkpoint checksum mismatch ' + got" \
-    '[__import__("os").remove(p) for p in parts]' \
-    'print("[join] checkpoint ok,", len(parts), "parts", flush=True)' > "$TMP/join.py"
+    'got = hashlib.sha256(open(dst, "rb").read()).hexdigest()' \
+    "assert got == want, 'checksum mismatch ' + got" \
+    '[os.remove(p) for p in parts]' \
+    'print("[join] ok,", dst, len(parts), "parts", flush=True)' > "$TMP/join.py"
   vm_exec "$TMP/join.py"
+}
+if [ -f "$RUN/latest.pt" ]; then
+  upload_parts "$RUN/latest.pt" /content/latest.pt
+elif [ -n "$INIT" ]; then
+  upload_parts "$INIT" /content/init.pt
 fi
 
 # 3. Rust, maturin, engine wheel, env benchmark.
@@ -209,9 +224,12 @@ fi
 
 # 4. Start the chunk detached on the VM (survives a dropped `exec` stream).
 ARGS=(--run /content/work --preset "$PRESET" --minutes "$MINUTES" --teams "/content/vgc/$TEAMS" "${EXTRA[@]}")
+[ -n "$EVAL_TEAMS" ] && ARGS+=(--eval-teams "/content/vgc/$EVAL_TEAMS")
 [ -n "$EVAL_TEAMS2" ] && ARGS+=(--eval-teams2 "/content/vgc/$EVAL_TEAMS2")
+[ -n "$INIT" ] && ARGS+=(--init-mode checkpoint --bc-checkpoint /content/init.pt)
+[ -n "$OVERRIDES" ] && ARGS+=(--overrides "/content/vgc/$OVERRIDES")
 if [ "$SMOKE" = 1 ]; then ARGS+=(--eval-every 20 --eval-battles 256); else ARGS+=(--eval-every 25 --eval-battles 256); fi
-if [ "$BENCH_UPDATE" = 1 ]; then ARGS+=(--overrides /content/work/update_best.json); fi
+if [ "$BENCH_UPDATE" = 1 ] && [ -z "$OVERRIDES" ]; then ARGS+=(--overrides /content/work/update_best.json); fi
 python3 - "$TMP/launch.py" "$BENCH_UPDATE" "$PRESET" "${ARGS[@]}" <<'EOF'
 import json, shlex, sys
 out, bench, preset, args = sys.argv[1], sys.argv[2] == "1", sys.argv[3], sys.argv[4:]
