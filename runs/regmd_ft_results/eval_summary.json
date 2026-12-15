@@ -1,0 +1,9 @@
+{"model": "regmd_ft at 73.4M steps from the 192.3M l4_v2_unstick model",
+ "colab_units": 8.06,
+ "vs_192M_unseen_tournament_teams": {"score": 0.7318, "games": 3840, "ci95": 0.016},
+ "vs_54M_of_this_run": {"score": 0.5297, "games": 1920, "ci95": 0.022},
+ "vs_heuristic_256_games": {"new": {"random_sets": 0.769, "random_sets_greedy": 0.792, "unseen_tournament_greedy": 0.884},
+                            "192M": {"random_sets": 0.775, "random_sets_greedy": 0.797, "unseen_tournament_greedy": 0.773}},
+ "popular_teams_weighted": {"note": "the model plays both sides; the top 30 Pikalytics teams and these versions are in the training pool",
+   "73M": {"original": 0.363, "sneasler_for_garchomp": 0.448, "roster_best": 0.316, "roster_best_tuned": 0.304, "keep_farigiraf": 0.458},
+   "192M": {"original": 0.591, "sneasler_for_garchomp": 0.359, "roster_best": 0.524, "roster_best_tuned": 0.628, "keep_farigiraf": 0.488}}}

@@ -109,7 +109,7 @@ The option B v3 head and its 30-minute gate are on branch `option-ab-v3`.
 
 ## regmd_ft: fine-tune the 192M model on real Reg M-D teams (`regmd_ft_results/`)
 
-Planned, not run yet. Starts a new run from the 192.3M weights (`--init-mode checkpoint`; the saved model has
+Run on 2026-12-15 (73.4M steps in 2.8 hours on an L4, 8.06 units). Started a new run from the 192.3M weights (`--init-mode checkpoint`; the saved model has
 no optimizer state, so Muon starts fresh) in `gen9championsvgc2026regmd`, with `regmd_ft_results/overrides.json`:
 the same model and trainer settings, cosine LR 1e-4 to 2e-5 over 80M steps, entropy 0.01 to 0.005, no HP
 shaping, `snapshot_every` 5M. The model already has an embedding for every species in the engine; the 8 species
@@ -131,3 +131,19 @@ python scripts/colab_train_chunk.py --run runs/regmd_ft --minutes 30 \
 
 A CPU smoke test (64 envs, 23 updates) trained, saved and resumed: 84% vs the heuristic on random Reg M-D sets
 and 95% greedy on the held-out tournament teams at the start.
+
+### Results
+
+![regmd_ft training](../docs/charts/regmd_ft_0_73M.png)
+
+* Against the 192M model on the 16 held-out tournament teams (mirrored, sampled play, `scripts/h2h_models.py`):
+  64% at 4.5M steps, 68% at 10M, 70% at 20M, 72% at 46M, **73.2% ±1.6 at 73.4M** (3,840 games). The final model
+  beats the 54M one 53% ±2.2, so gains had mostly flattened.
+* Against the heuristic: 88% greedy on the held-out tournament teams (192M: 77%), level on random sets (~77–79%).
+* Popular-teams test (the model plays both sides, `popular_teams_73M.json` vs `popular_teams_192M.json`): the user's
+  team versions fall from 49–63% to 30–46% weighted against the Pikalytics top 30, and the order changes
+  (keep-Farigiraf 46%, Sneasler-for-Garchomp 45%, original 36%, roster-best 32%, tuned 30%). Both the popular teams
+  and these versions are in the training pool, so this measures the teams with a pilot that now knows the Reg M-D
+  meta, not held-out generalisation.
+* Files: `metrics.jsonl`, `config.json`, `h2h_vs_192M.json`, `eval_summary.json`. The weights are not in git; a
+  copy is kept outside the repo.

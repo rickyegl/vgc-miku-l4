@@ -1,0 +1,779 @@
+{
+ "data": "Pikalytics team usage, Reg M-D tournaments, updated Dec 9 2026, 3,333 teams; top 30",
+ "games_per_pair": 200,
+ "opponents": [
+  {
+   "rank": 1,
+   "count": 140,
+   "mons": [
+    "Regidrago",
+    "Whimsicott",
+    "Gholdengo",
+    "Rillaboom",
+    "Sneasler",
+    "Charizard-Mega-Y"
+   ],
+   "new_in_md": [
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 2,
+   "count": 84,
+   "mons": [
+    "Regieleki",
+    "Froslass-Mega",
+    "Primarina",
+    "Rillaboom",
+    "Heatran",
+    "Garchomp"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 3,
+   "count": 64,
+   "mons": [
+    "Salamence-Mega",
+    "Raichu-Mega-Y",
+    "Rillaboom",
+    "Sneasler",
+    "Primarina",
+    "Heatran"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 4,
+   "count": 50,
+   "mons": [
+    "Heatran",
+    "Froslass-Mega",
+    "Regieleki",
+    "Primarina",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 5,
+   "count": 39,
+   "mons": [
+    "Heatran",
+    "Garchomp",
+    "Regieleki",
+    "Froslass-Mega",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 6,
+   "count": 30,
+   "mons": [
+    "Farigiraf",
+    "Camerupt-Mega",
+    "Primarina",
+    "Raichu-Mega-Y",
+    "Incineroar",
+    "Rillaboom"
+   ],
+   "new_in_md": []
+  },
+  {
+   "rank": 7,
+   "count": 24,
+   "mons": [
+    "Sinistcha",
+    "Milotic",
+    "Gholdengo",
+    "Excadrill",
+    "Tyranitar-Mega",
+    "Staraptor-Mega"
+   ],
+   "new_in_md": []
+  },
+  {
+   "rank": 8,
+   "count": 23,
+   "mons": [
+    "Latios",
+    "Annihilape",
+    "Ninetales-Alola",
+    "Raichu-Mega-Y",
+    "Heatran-Mega",
+    "Rillaboom"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Latios"
+   ]
+  },
+  {
+   "rank": 9,
+   "count": 23,
+   "mons": [
+    "Regirock",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Incineroar",
+    "Basculegion",
+    "Raichu-Mega-Y"
+   ],
+   "new_in_md": []
+  },
+  {
+   "rank": 10,
+   "count": 22,
+   "mons": [
+    "Basculegion",
+    "Regieleki",
+    "Rillaboom",
+    "Sneasler",
+    "Froslass-Mega",
+    "Heatran"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 11,
+   "count": 22,
+   "mons": [
+    "Heatran-Mega",
+    "Rillaboom",
+    "Ninetales-Alola",
+    "Basculegion",
+    "Garchomp-Mega-Z",
+    "Regieleki"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 12,
+   "count": 21,
+   "mons": [
+    "Heatran",
+    "Raichu-Mega-Y",
+    "Incineroar",
+    "Rillaboom",
+    "Floette-Eternal",
+    "Basculegion"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 13,
+   "count": 20,
+   "mons": [
+    "Heatran",
+    "Froslass-Mega",
+    "Sneasler",
+    "Rillaboom",
+    "Regieleki",
+    "Latias-Mega"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 14,
+   "count": 20,
+   "mons": [
+    "Raichu-Mega-Y",
+    "Froslass-Mega",
+    "Heatran",
+    "Primarina",
+    "Regidrago",
+    "Rillaboom"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 15,
+   "count": 19,
+   "mons": [
+    "Heatran",
+    "Rillaboom",
+    "Froslass-Mega",
+    "Sneasler",
+    "Salamence-Mega",
+    "Basculegion"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 16,
+   "count": 19,
+   "mons": [
+    "Regidrago",
+    "Gholdengo",
+    "Whimsicott",
+    "Raichu-Mega-Y",
+    "Incineroar",
+    "Staraptor-Mega"
+   ],
+   "new_in_md": [
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 17,
+   "count": 17,
+   "mons": [
+    "Basculegion",
+    "Whimsicott",
+    "Garchomp",
+    "Kingambit",
+    "Charizard-Mega-Y",
+    "Floette-Eternal"
+   ],
+   "new_in_md": []
+  },
+  {
+   "rank": 18,
+   "count": 16,
+   "mons": [
+    "Heatran",
+    "Rillaboom",
+    "Staraptor-Mega",
+    "Raichu-Mega-Y",
+    "Primarina",
+    "Gholdengo"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 19,
+   "count": 13,
+   "mons": [
+    "Staraptor-Mega",
+    "Regidrago",
+    "Farigiraf",
+    "Heatran-Mega",
+    "Rillaboom",
+    "Primarina"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 20,
+   "count": 13,
+   "mons": [
+    "Regidrago",
+    "Staraptor-Mega",
+    "Farigiraf",
+    "Ninetales-Alola",
+    "Basculegion",
+    "Heatran"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 21,
+   "count": 12,
+   "mons": [
+    "Froslass-Mega",
+    "Sneasler",
+    "Rillaboom",
+    "Primarina",
+    "Garchomp-Mega-Z",
+    "Heatran"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 22,
+   "count": 12,
+   "mons": [
+    "Regieleki",
+    "Froslass-Mega",
+    "Rillaboom",
+    "Sneasler",
+    "Heatran",
+    "Salamence-Mega"
+   ],
+   "new_in_md": [
+    "Heatran",
+    "Regieleki"
+   ]
+  },
+  {
+   "rank": 23,
+   "count": 11,
+   "mons": [
+    "Froslass-Mega",
+    "Sneasler",
+    "Rillaboom",
+    "Heatran",
+    "Primarina",
+    "Raichu-Mega-Y"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 24,
+   "count": 10,
+   "mons": [
+    "Salamence-Mega",
+    "Raichu-Mega-Y",
+    "Rillaboom",
+    "Heatran",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 25,
+   "count": 10,
+   "mons": [
+    "Pelipper",
+    "Venusaur",
+    "Archaludon",
+    "Charizard-Mega-Y",
+    "Swampert-Mega",
+    "Grimmsnarl"
+   ],
+   "new_in_md": []
+  },
+  {
+   "rank": 26,
+   "count": 10,
+   "mons": [
+    "Basculegion",
+    "Raichu-Mega-Y",
+    "Gholdengo",
+    "Incineroar",
+    "Regidrago",
+    "Whimsicott"
+   ],
+   "new_in_md": [
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 27,
+   "count": 10,
+   "mons": [
+    "Cobalion",
+    "Rillaboom",
+    "Heatran",
+    "Ninetales-Alola",
+    "Gengar-Mega",
+    "Latias"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  },
+  {
+   "rank": 28,
+   "count": 9,
+   "mons": [
+    "Floette-Eternal",
+    "Whimsicott",
+    "Regidrago",
+    "Kingambit",
+    "Charizard-Mega-Y",
+    "Basculegion"
+   ],
+   "new_in_md": [
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 29,
+   "count": 9,
+   "mons": [
+    "Typhlosion-Hisui",
+    "Regidrago",
+    "Whimsicott",
+    "Tsareena",
+    "Primarina",
+    "Glimmora-Mega"
+   ],
+   "new_in_md": [
+    "Regidrago"
+   ]
+  },
+  {
+   "rank": 30,
+   "count": 9,
+   "mons": [
+    "Froslass-Mega",
+    "Heatran",
+    "Rillaboom",
+    "Basculegion",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "new_in_md": [
+    "Heatran"
+   ]
+  }
+ ],
+ "versions": {
+  "original": {
+   "team": [
+    [
+     "Charizard",
+     "Charizardite Y"
+    ],
+    [
+     "Venusaur",
+     "Focus Sash"
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry"
+    ],
+    [
+     "Garchomp*",
+     "Life Orb"
+    ],
+    [
+     "Incineroar",
+     "Chople Berry"
+    ],
+    [
+     "Sylveon*",
+     "Fairy Feather"
+    ]
+   ],
+   "weighted": 0.36319462227912935,
+   "se": 0.007799872982122898,
+   "unweighted": 0.3471666666666666,
+   "weighted_no_newmd": 0.4696634615384615,
+   "per_team": [
+    0.72,
+    0.22,
+    0.05,
+    0.32,
+    0.17,
+    0.595,
+    0.24,
+    0.215,
+    0.71,
+    0.105,
+    0.08,
+    0.2,
+    0.235,
+    0.385,
+    0.065,
+    0.68,
+    0.215,
+    0.195,
+    0.545,
+    0.29,
+    0.235,
+    0.16,
+    0.3,
+    0.51,
+    0.525,
+    0.61,
+    0.155,
+    0.505,
+    0.895,
+    0.285
+   ]
+  },
+  "sneasler_for_garchomp": {
+   "team": [
+    [
+     "Charizard",
+     "Charizardite Y"
+    ],
+    [
+     "Venusaur",
+     "Focus Sash"
+    ],
+    [
+     "Farigiraf",
+     "Sitrus Berry"
+    ],
+    [
+     "Sneasler",
+     "White Herb"
+    ],
+    [
+     "Incineroar",
+     "Chople Berry"
+    ],
+    [
+     "Sylveon*",
+     "Fairy Feather"
+    ]
+   ],
+   "weighted": 0.4475352112676056,
+   "se": 0.008466096555572108,
+   "unweighted": 0.36400000000000005,
+   "weighted_no_newmd": 0.31682692307692306,
+   "per_team": [
+    0.64,
+    0.81,
+    0.435,
+    0.08,
+    0.5,
+    0.45,
+    0.225,
+    0.365,
+    0.465,
+    0.365,
+    0.225,
+    0.41,
+    0.5,
+    0.345,
+    0.355,
+    0.255,
+    0.115,
+    0.44,
+    0.31,
+    0.535,
+    0.1,
+    0.755,
+    0.465,
+    0.45,
+    0.14,
+    0.15,
+    0.405,
+    0.39,
+    0.22,
+    0.02
+   ]
+  },
+  "roster_best": {
+   "team": [
+    [
+     "Charizard",
+     "Charizardite Y"
+    ],
+    [
+     "Grimmsnarl",
+     null
+    ],
+    [
+     "Rillaboom",
+     null
+    ],
+    [
+     "Sneasler",
+     null
+    ],
+    [
+     "Incineroar",
+     null
+    ],
+    [
+     "Sylveon*",
+     null
+    ]
+   ],
+   "weighted": 0.31625480153649166,
+   "se": 0.00841749402362351,
+   "unweighted": 0.3045,
+   "weighted_no_newmd": 0.33966346153846155,
+   "per_team": [
+    0.46,
+    0.26,
+    0.145,
+    0.24,
+    0.055,
+    0.34,
+    0.455,
+    0.75,
+    0.245,
+    0.515,
+    0.45,
+    0.755,
+    0.025,
+    0.255,
+    0.025,
+    0.245,
+    0.46,
+    0.295,
+    0.47,
+    0.11,
+    0.15,
+    0.025,
+    0.4,
+    0.045,
+    0.075,
+    0.345,
+    0.42,
+    0.315,
+    0.39,
+    0.415
+   ]
+  },
+  "roster_best_tuned": {
+   "team": [
+    [
+     "Charizard+",
+     "Charizardite Y"
+    ],
+    [
+     "Grimmsnarl",
+     null
+    ],
+    [
+     "Rillaboom",
+     null
+    ],
+    [
+     "Sneasler",
+     null
+    ],
+    [
+     "Incineroar",
+     null
+    ],
+    [
+     "Sylveon+",
+     null
+    ]
+   ],
+   "weighted": 0.30400128040973107,
+   "se": 0.00849004477565974,
+   "unweighted": 0.3058333333333333,
+   "weighted_no_newmd": 0.2925961538461538,
+   "per_team": [
+    0.415,
+    0.265,
+    0.185,
+    0.25,
+    0.085,
+    0.24,
+    0.44,
+    0.645,
+    0.195,
+    0.47,
+    0.42,
+    0.325,
+    0.115,
+    0.245,
+    0.25,
+    0.17,
+    0.455,
+    0.25,
+    0.295,
+    0.35,
+    0.145,
+    0.055,
+    0.455,
+    0.21,
+    0.045,
+    0.45,
+    0.42,
+    0.47,
+    0.34,
+    0.52
+   ]
+  },
+  "keep_farigiraf": {
+   "team": [
+    [
+     "Charizard",
+     "Charizardite Y"
+    ],
+    [
+     "Farigiraf",
+     null
+    ],
+    [
+     "Rillaboom",
+     null
+    ],
+    [
+     "Sneasler",
+     null
+    ],
+    [
+     "Incineroar",
+     null
+    ],
+    [
+     "Sylveon*",
+     null
+    ]
+   ],
+   "weighted": 0.45798975672215103,
+   "se": 0.00884138750471349,
+   "unweighted": 0.37100000000000005,
+   "weighted_no_newmd": 0.33206730769230763,
+   "per_team": [
+    0.66,
+    0.62,
+    0.52,
+    0.46,
+    0.285,
+    0.37,
+    0.3,
+    0.695,
+    0.365,
+    0.19,
+    0.505,
+    0.65,
+    0.285,
+    0.22,
+    0.255,
+    0.185,
+    0.42,
+    0.68,
+    0.43,
+    0.315,
+    0.09,
+    0.465,
+    0.44,
+    0.17,
+    0.07,
+    0.375,
+    0.39,
+    0.385,
+    0.025,
+    0.31
+   ]
+  }
+ }
+}
