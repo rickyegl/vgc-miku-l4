@@ -1,0 +1,1504 @@
+{
+ "model": "regmd_ft 73M (both sides)",
+ "opponents": "Pikalytics Reg M-D top 30 teams, games per opponent ~ usage count, weighted by count",
+ "roster": "/mnt/project-files/pokemon/roster.json (Annihilape not owned)",
+ "final_weighted": {
+  "tuned": {
+   "weighted": 0.7110355313700384,
+   "ci95": 0.014426130049447762
+  },
+  "climbed": {
+   "weighted": 0.7273225209844928,
+   "ci95": 0.014254256968958786
+  },
+  "tuned-minus-Garchomp:item Life Orb->Lum Berry": {
+   "weighted": 0.7294387537345283,
+   "ci95": 0.014245650978547542
+  },
+  "tuned-minus-Sneasler:Dire Claw->Coaching": {
+   "weighted": 0.724812384407455,
+   "ci95": 0.014127857253237772
+  },
+  "tuned-minus-Incineroar:Parting Shot->Protect": {
+   "weighted": 0.7206697254232464,
+   "ci95": 0.014449477786706388
+  },
+  "keep_farigiraf": {
+   "weighted": 0.4466780480864987,
+   "ci95": 0.016486974777122097
+  },
+  "sneasler_for_garchomp": {
+   "weighted": 0.4424011239152084,
+   "ci95": 0.015738181627994147
+  },
+  "original": {
+   "weighted": 0.3674909304310712,
+   "ci95": 0.014096691861411869
+  }
+ },
+ "best_team_text": "Gengar @ Gengarite\nAbility: Cursed Body\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Shadow Ball\n- Protect\n- Sludge Bomb\n- Perish Song\n\nGarchomp @ Life Orb\nAbility: Rough Skin\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Protect\n- Dragon Claw\n- Rock Slide\n- Stomping Tantrum\n\nAzumarill @ Sitrus Berry\nAbility: Huge Power\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Aqua Jet\n- Play Rough\n- Protect\n- Liquidation\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nAdamant Nature\n- Close Combat\n- Protect\n- Dire Claw\n- Fake Out\n\nIncineroar @ Chople Berry\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 14 Def / 20 SpD\nCareful Nature\n- Fake Out\n- Flare Blitz\n- Parting Shot\n- Darkest Lariat\n\nSylveon @ Fairy Feather\nAbility: Pixilate\nLevel: 50\nEVs: 32 HP / 2 Def / 32 SpA\nModest Nature\n- Hyper Voice\n- Moonblast\n- Yawn\n- Detect",
+ "best_per_opponent": [
+  {
+   "count": 140,
+   "team": "Regidrago, Whimsicott, Gholdengo, Rillaboom, Sneasler, Charizard-Mega-Y",
+   "score": 0.7413194444444445
+  },
+  {
+   "count": 84,
+   "team": "Regieleki, Froslass-Mega, Primarina, Rillaboom, Heatran, Garchomp",
+   "score": 0.9285714285714287
+  },
+  {
+   "count": 64,
+   "team": "Salamence-Mega, Raichu-Mega-Y, Rillaboom, Sneasler, Primarina, Heatran",
+   "score": 0.8083333333333333
+  },
+  {
+   "count": 50,
+   "team": "Heatran, Froslass-Mega, Regieleki, Primarina, Rillaboom, Sneasler",
+   "score": 0.7708333333333334
+  },
+  {
+   "count": 39,
+   "team": "Heatran, Garchomp, Regieleki, Froslass-Mega, Rillaboom, Sneasler",
+   "score": 0.6111111111111112
+  },
+  {
+   "count": 30,
+   "team": "Farigiraf, Camerupt-Mega, Primarina, Raichu-Mega-Y, Incineroar, Rillaboom",
+   "score": 0.4166666666666667
+  },
+  {
+   "count": 24,
+   "team": "Sinistcha, Milotic, Gholdengo, Excadrill, Tyranitar-Mega, Staraptor-Mega",
+   "score": 0.75
+  },
+  {
+   "count": 23,
+   "team": "Latios, Annihilape, Ninetales-Alola, Raichu-Mega-Y, Heatran-Mega, Rillaboom",
+   "score": 0.42708333333333337
+  },
+  {
+   "count": 23,
+   "team": "Regirock, Rillaboom, Floette-Eternal, Incineroar, Basculegion, Raichu-Mega-Y",
+   "score": 0.84375
+  },
+  {
+   "count": 22,
+   "team": "Basculegion, Regieleki, Rillaboom, Sneasler, Froslass-Mega, Heatran",
+   "score": 1.0
+  },
+  {
+   "count": 22,
+   "team": "Heatran-Mega, Rillaboom, Ninetales-Alola, Basculegion, Garchomp-Mega-Z, Regieleki",
+   "score": 0.6770833333333333
+  },
+  {
+   "count": 21,
+   "team": "Heatran, Raichu-Mega-Y, Incineroar, Rillaboom, Floette-Eternal, Basculegion",
+   "score": 0.90625
+  },
+  {
+   "count": 20,
+   "team": "Heatran, Froslass-Mega, Sneasler, Rillaboom, Regieleki, Latias-Mega",
+   "score": 0.5208333333333334
+  },
+  {
+   "count": 20,
+   "team": "Raichu-Mega-Y, Froslass-Mega, Heatran, Primarina, Regidrago, Rillaboom",
+   "score": 0.5625
+  },
+  {
+   "count": 19,
+   "team": "Heatran, Rillaboom, Froslass-Mega, Sneasler, Salamence-Mega, Basculegion",
+   "score": 1.0
+  },
+  {
+   "count": 19,
+   "team": "Regidrago, Gholdengo, Whimsicott, Raichu-Mega-Y, Incineroar, Staraptor-Mega",
+   "score": 0.53125
+  },
+  {
+   "count": 17,
+   "team": "Basculegion, Whimsicott, Garchomp, Kingambit, Charizard-Mega-Y, Floette-Eternal",
+   "score": 0.6041666666666666
+  },
+  {
+   "count": 16,
+   "team": "Heatran, Rillaboom, Staraptor-Mega, Raichu-Mega-Y, Primarina, Gholdengo",
+   "score": 0.8541666666666666
+  },
+  {
+   "count": 13,
+   "team": "Staraptor-Mega, Regidrago, Farigiraf, Heatran-Mega, Rillaboom, Primarina",
+   "score": 0.5416666666666666
+  },
+  {
+   "count": 13,
+   "team": "Regidrago, Staraptor-Mega, Farigiraf, Ninetales-Alola, Basculegion, Heatran",
+   "score": 0.7291666666666666
+  },
+  {
+   "count": 12,
+   "team": "Froslass-Mega, Sneasler, Rillaboom, Primarina, Garchomp-Mega-Z, Heatran",
+   "score": 0.5833333333333334
+  },
+  {
+   "count": 12,
+   "team": "Regieleki, Froslass-Mega, Rillaboom, Sneasler, Heatran, Salamence-Mega",
+   "score": 0.9791666666666666
+  },
+  {
+   "count": 11,
+   "team": "Froslass-Mega, Sneasler, Rillaboom, Heatran, Primarina, Raichu-Mega-Y",
+   "score": 0.9583333333333334
+  },
+  {
+   "count": 10,
+   "team": "Salamence-Mega, Raichu-Mega-Y, Rillaboom, Heatran, Basculegion, Sneasler",
+   "score": 0.875
+  },
+  {
+   "count": 10,
+   "team": "Pelipper, Venusaur, Archaludon, Charizard-Mega-Y, Swampert-Mega, Grimmsnarl",
+   "score": 0.16666666666666666
+  },
+  {
+   "count": 10,
+   "team": "Basculegion, Raichu-Mega-Y, Gholdengo, Incineroar, Regidrago, Whimsicott",
+   "score": 0.3541666666666667
+  },
+  {
+   "count": 10,
+   "team": "Cobalion, Rillaboom, Heatran, Ninetales-Alola, Gengar-Mega, Latias",
+   "score": 0.4583333333333333
+  },
+  {
+   "count": 9,
+   "team": "Floette-Eternal, Whimsicott, Regidrago, Kingambit, Charizard-Mega-Y, Basculegion",
+   "score": 0.4791666666666667
+  },
+  {
+   "count": 9,
+   "team": "Typhlosion-Hisui, Regidrago, Whimsicott, Tsareena, Primarina, Glimmora-Mega",
+   "score": 0.4583333333333333
+  },
+  {
+   "count": 9,
+   "team": "Froslass-Mega, Heatran, Rillaboom, Basculegion, Sneasler, Sylveon",
+   "score": 1.0
+  }
+ ],
+ "climb": {
+  "climb_keep_farigiraf": [
+   {
+    "screen": {
+     "base": 0.4896180110968843,
+     "0:Charizard->Inteleon": 0.4648740930431071,
+     "0:Charizard->Grimmsnarl": 0.27376227059325653,
+     "0:Charizard->Toxapex": 0.2460734101579172,
+     "0:Charizard->Hydreigon": 0.4937046521553564,
+     "0:Charizard->Metagross": 0.38912718736662394,
+     "0:Charizard->Venusaur": 0.22309005548442165,
+     "0:Charizard->Staraptor": 0.4270593256508749,
+     "0:Charizard->Avalugg": 0.3372279129321383,
+     "0:Charizard->Sableye": 0.27706999573196756,
+     "0:Charizard->Corviknight": 0.30250746905676484,
+     "0:Charizard->Ninetales": 0.32136150234741784,
+     "0:Charizard->Sinistcha": 0.2454865556978233,
+     "0:Charizard->Pyroar": 0.6246905676483141,
+     "0:Charizard->Dragalge": 0.265183525394793,
+     "0:Charizard->Basculegion-F": 0.4945262483994879,
+     "0:Charizard->Drampa": 0.31037131882202307,
+     "0:Charizard->Starmie": 0.3307618437900128,
+     "0:Charizard->Whimsicott": 0.17984421681604779,
+     "0:Charizard->Garchomp": 0.3358834827144686,
+     "0:Charizard->Pelipper": 0.373943661971831,
+     "0:Charizard->Ninetales-Alola": 0.3702198036705079,
+     "0:Charizard->Raichu": 0.5194302176696544,
+     "0:Charizard->Chesnaught": 0.28740930431071277,
+     "0:Charizard->Dragonite": 0.3804417413572343,
+     "0:Charizard->Kingambit": 0.4739543320529236,
+     "0:Charizard->Azumarill": 0.435872812633376,
+     "0:Charizard->Gyarados": 0.5664959453691847,
+     "0:Charizard->Gengar": 0.5222897994024754,
+     "1:Farigiraf->Inteleon": 0.34202944942381563,
+     "1:Farigiraf->Grimmsnarl": 0.27004908237302605,
+     "1:Farigiraf->Toxapex": 0.2899274434485702,
+     "1:Farigiraf->Hydreigon": 0.539543320529236,
+     "1:Farigiraf->Metagross": 0.42071062740076826,
+     "1:Farigiraf->Venusaur": 0.34387537345283825,
+     "1:Farigiraf->Staraptor": 0.42328211694408874,
+     "1:Farigiraf->Avalugg": 0.3644686299615877,
+     "1:Farigiraf->Sableye": 0.3399167733674776,
+     "1:Farigiraf->Corviknight": 0.31615450277422114,
+     "1:Farigiraf->Ninetales": 0.38881775501493815,
+     "1:Farigiraf->Sinistcha": 0.3347204438753734,
+     "1:Farigiraf->Pyroar": 0.3842723004694836,
+     "1:Farigiraf->Dragalge": 0.2992530943235169,
+     "1:Farigiraf->Basculegion-F": 0.34574263764404606,
+     "1:Farigiraf->Drampa": 0.2918053777208707,
+     "1:Farigiraf->Starmie": 0.3061032863849765,
+     "1:Farigiraf->Whimsicott": 0.3547481860862143,
+     "1:Farigiraf->Garchomp": 0.4270379854886897,
+     "1:Farigiraf->Pelipper": 0.3631562099871959,
+     "1:Farigiraf->Ninetales-Alola": 0.41627187366623986,
+     "1:Farigiraf->Raichu": 0.4876760563380282,
+     "1:Farigiraf->Chesnaught": 0.2751920614596671,
+     "1:Farigiraf->Dragonite": 0.48693982074263764,
+     "1:Farigiraf->Kingambit": 0.397663252240717,
+     "1:Farigiraf->Azumarill": 0.36506615450277424,
+     "1:Farigiraf->Gyarados": 0.3892445582586428,
+     "1:Farigiraf->Gengar": 0.3817648314127187,
+     "2:Rillaboom->Inteleon": 0.4202198036705079,
+     "2:Rillaboom->Grimmsnarl": 0.40313700384122925,
+     "2:Rillaboom->Toxapex": 0.40211267605633805,
+     "2:Rillaboom->Hydreigon": 0.49825010670081094,
+     "2:Rillaboom->Metagross": 0.35001067008109266,
+     "2:Rillaboom->Venusaur": 0.42335680751173704,
+     "2:Rillaboom->Staraptor": 0.40864276568501917,
+     "2:Rillaboom->Avalugg": 0.3994771660264618,
+     "2:Rillaboom->Sableye": 0.394355527102006,
+     "2:Rillaboom->Corviknight": 0.4891912078531796,
+     "2:Rillaboom->Ninetales": 0.449669227486129,
+     "2:Rillaboom->Sinistcha": 0.3924882629107981,
+     "2:Rillaboom->Pyroar": 0.4811779769526249,
+     "2:Rillaboom->Dragalge": 0.4110755441741357,
+     "2:Rillaboom->Basculegion-F": 0.34972257789159195,
+     "2:Rillaboom->Drampa": 0.4498292787025182,
+     "2:Rillaboom->Starmie": 0.4123239436619718,
+     "2:Rillaboom->Whimsicott": 0.4518459240290226,
+     "2:Rillaboom->Garchomp": 0.45500426803243704,
+     "2:Rillaboom->Pelipper": 0.5072769953051642,
+     "2:Rillaboom->Ninetales-Alola": 0.32508536064874094,
+     "2:Rillaboom->Raichu": 0.4578318395219804,
+     "2:Rillaboom->Chesnaught": 0.438764404609475,
+     "2:Rillaboom->Dragonite": 0.46493811352966286,
+     "2:Rillaboom->Kingambit": 0.48267178830559115,
+     "2:Rillaboom->Azumarill": 0.47429577464788736,
+     "2:Rillaboom->Gyarados": 0.5519419547588562,
+     "2:Rillaboom->Gengar": 0.482842509603073,
+     "3:Sneasler->Inteleon": 0.2996052069995732,
+     "3:Sneasler->Grimmsnarl": 0.2133376013657704,
+     "3:Sneasler->Toxapex": 0.2605420401195049,
+     "3:Sneasler->Hydreigon": 0.38240503627827577,
+     "3:Sneasler->Metagross": 0.32169227486128893,
+     "3:Sneasler->Venusaur": 0.23441101152368757,
+     "3:Sneasler->Staraptor": 0.4203478446436193,
+     "3:Sneasler->Avalugg": 0.3426269739650022,
+     "3:Sneasler->Sableye": 0.28406956892872387,
+     "3:Sneasler->Corviknight": 0.3260029876227059,
+     "3:Sneasler->Ninetales": 0.3240076824583867,
+     "3:Sneasler->Sinistcha": 0.25991250533504057,
+     "3:Sneasler->Pyroar": 0.4386043533930858,
+     "3:Sneasler->Dragalge": 0.3239970123772941,
+     "3:Sneasler->Basculegion-F": 0.36804310712761423,
+     "3:Sneasler->Drampa": 0.4212014511310286,
+     "3:Sneasler->Starmie": 0.31693341869398206,
+     "3:Sneasler->Whimsicott": 0.25444942381562097,
+     "3:Sneasler->Garchomp": 0.35690354246692274,
+     "3:Sneasler->Pelipper": 0.4099765258215963,
+     "3:Sneasler->Ninetales-Alola": 0.26684805804524114,
+     "3:Sneasler->Raichu": 0.4055697823303457,
+     "3:Sneasler->Chesnaught": 0.3039265898420828,
+     "3:Sneasler->Dragonite": 0.32017712334613746,
+     "3:Sneasler->Kingambit": 0.38010029876227064,
+     "3:Sneasler->Azumarill": 0.33891378574477166,
+     "3:Sneasler->Gyarados": 0.4013124199743918,
+     "3:Sneasler->Gengar": 0.43982074263764404,
+     "4:Incineroar->Inteleon": 0.45202731540759705,
+     "4:Incineroar->Grimmsnarl": 0.3397460520699957,
+     "4:Incineroar->Toxapex": 0.35788518992744345,
+     "4:Incineroar->Hydreigon": 0.5095497225778916,
+     "4:Incineroar->Metagross": 0.37577891591976104,
+     "4:Incineroar->Venusaur": 0.321052069995732,
+     "4:Incineroar->Staraptor": 0.5162078531796842,
+     "4:Incineroar->Avalugg": 0.38748399487836105,
+     "4:Incineroar->Sableye": 0.3699637217242851,
+     "4:Incineroar->Corviknight": 0.33034571062740076,
+     "4:Incineroar->Ninetales": 0.3635830132309006,
+     "4:Incineroar->Sinistcha": 0.36038198890311574,
+     "4:Incineroar->Pyroar": 0.4746158770806658,
+     "4:Incineroar->Dragalge": 0.3581092616303883,
+     "4:Incineroar->Basculegion-F": 0.33218096457533075,
+     "4:Incineroar->Drampa": 0.39200810926163043,
+     "4:Incineroar->Starmie": 0.47176696542893726,
+     "4:Incineroar->Whimsicott": 0.3628574477166026,
+     "4:Incineroar->Garchomp": 0.44037558685446004,
+     "4:Incineroar->Pelipper": 0.4213188220230474,
+     "4:Incineroar->Ninetales-Alola": 0.3583119931711481,
+     "4:Incineroar->Raichu": 0.36265471617584294,
+     "4:Incineroar->Chesnaught": 0.3219056764831413,
+     "4:Incineroar->Dragonite": 0.33037772087067857,
+     "4:Incineroar->Kingambit": 0.6304417413572343,
+     "4:Incineroar->Azumarill": 0.35041613316261205,
+     "4:Incineroar->Gyarados": 0.4849338454972258,
+     "4:Incineroar->Gengar": 0.4129428083653436,
+     "5:Sylveon*->Inteleon": 0.4342189500640205,
+     "5:Sylveon*->Grimmsnarl": 0.36869398207426374,
+     "5:Sylveon*->Toxapex": 0.37509603072983355,
+     "5:Sylveon*->Hydreigon": 0.39561459667093474,
+     "5:Sylveon*->Metagross": 0.27083866837387965,
+     "5:Sylveon*->Sylveon": 0.39625480153649173,
+     "5:Sylveon*->Venusaur": 0.4042360221937687,
+     "5:Sylveon*->Staraptor": 0.4556338028169014,
+     "5:Sylveon*->Avalugg": 0.3843469910371319,
+     "5:Sylveon*->Sableye": 0.36202518139137857,
+     "5:Sylveon*->Corviknight": 0.34537985488689715,
+     "5:Sylveon*->Ninetales": 0.4004374733247973,
+     "5:Sylveon*->Sinistcha": 0.3493064447289799,
+     "5:Sylveon*->Pyroar": 0.46097951344430216,
+     "5:Sylveon*->Dragalge": 0.3209346991037132,
+     "5:Sylveon*->Basculegion-F": 0.3610968843363209,
+     "5:Sylveon*->Drampa": 0.4845070422535211,
+     "5:Sylveon*->Starmie": 0.3947183098591549,
+     "5:Sylveon*->Whimsicott": 0.39211481007255655,
+     "5:Sylveon*->Garchomp": 0.37414639351259077,
+     "5:Sylveon*->Pelipper": 0.42123346137430645,
+     "5:Sylveon*->Ninetales-Alola": 0.3981327358087922,
+     "5:Sylveon*->Raichu": 0.4387857447716603,
+     "5:Sylveon*->Chesnaught": 0.3873666239863423,
+     "5:Sylveon*->Dragonite": 0.4360435339308579,
+     "5:Sylveon*->Kingambit": 0.4493384549722577,
+     "5:Sylveon*->Azumarill": 0.4670401195049082,
+     "5:Sylveon*->Gyarados": 0.433984208279983,
+     "5:Sylveon*->Gengar": 0.46593043107127613
+    },
+    "recheck": {
+     "base": [
+      0.448303457106274,
+      0.011581719028913588
+     ],
+     "4:Incineroar->Kingambit": [
+      0.5773758713899558,
+      0.01154758345274334
+     ],
+     "0:Charizard->Pyroar": [
+      0.606631455399061,
+      0.010861659650228027
+     ],
+     "0:Charizard->Gyarados": [
+      0.5081964006259782,
+      0.011930409295506667
+     ],
+     "2:Rillaboom->Gyarados": [
+      0.5265578318395219,
+      0.011731551892442417
+     ],
+     "1:Farigiraf->Hydreigon": [
+      0.5283023900981647,
+      0.011448620828728733
+     ],
+     "0:Charizard->Gengar": [
+      0.5834169156352255,
+      0.011184664220398127
+     ],
+     "0:Charizard->Raichu": [
+      0.4726347986911367,
+      0.011291390975759328
+     ],
+     "4:Incineroar->Staraptor": [
+      0.4426269739650021,
+      0.01152242794145194
+     ],
+     "4:Incineroar->Hydreigon": [
+      0.5269864134300755,
+      0.011684772844273963
+     ],
+     "2:Rillaboom->Pelipper": [
+      0.4638746621140987,
+      0.01175775778368875
+     ],
+     "2:Rillaboom->Hydreigon": [
+      0.5038910229051075,
+      0.012000734320253054
+     ],
+     "0:Charizard->Basculegion-F": [
+      0.42974818608621435,
+      0.011885218835903046
+     ],
+     "0:Charizard->Hydreigon": [
+      0.5017392232180964,
+      0.011909327493825981
+     ],
+     "2:Rillaboom->Corviknight": [
+      0.398372812633376,
+      0.011436748681148383
+     ]
+    },
+    "pick": "0:Charizard->Pyroar"
+   },
+   {
+    "screen": {
+     "base": 0.6387537345283825,
+     "0:Pyroar->Inteleon": 0.39567861715749036,
+     "0:Pyroar->Grimmsnarl": 0.24898634229620142,
+     "0:Pyroar->Toxapex": 0.24379001280409732,
+     "0:Pyroar->Hydreigon": 0.4566154502774221,
+     "0:Pyroar->Metagross": 0.3896927016645327,
+     "0:Pyroar->Venusaur": 0.268715322236449,
+     "0:Pyroar->Staraptor": 0.42408237302603496,
+     "0:Pyroar->Avalugg": 0.34878361075544173,
+     "0:Pyroar->Sableye": 0.27221510883482714,
+     "0:Pyroar->Corviknight": 0.3703265044814341,
+     "0:Pyroar->Ninetales": 0.3203691848058045,
+     "0:Pyroar->Sinistcha": 0.2331092616303884,
+     "0:Pyroar->Dragalge": 0.3027848911651728,
+     "0:Pyroar->Charizard": 0.4684805804524114,
+     "0:Pyroar->Basculegion-F": 0.43975672215108835,
+     "0:Pyroar->Drampa": 0.409539052496799,
+     "0:Pyroar->Starmie": 0.3437793427230047,
+     "0:Pyroar->Whimsicott": 0.19062099871959026,
+     "0:Pyroar->Garchomp": 0.36189714041826715,
+     "0:Pyroar->Pelipper": 0.3883802816901408,
+     "0:Pyroar->Ninetales-Alola": 0.2809325650874947,
+     "0:Pyroar->Raichu": 0.5433311993171148,
+     "0:Pyroar->Chesnaught": 0.3161651728553137,
+     "0:Pyroar->Dragonite": 0.4026995305164319,
+     "0:Pyroar->Kingambit": 0.46454332052923597,
+     "0:Pyroar->Azumarill": 0.4109688433632096,
+     "0:Pyroar->Gyarados": 0.5459240290226206,
+     "0:Pyroar->Gengar": 0.5603606487409304,
+     "1:Farigiraf->Inteleon": 0.555089628681178,
+     "1:Farigiraf->Grimmsnarl": 0.49149594536918484,
+     "1:Farigiraf->Toxapex": 0.49800469483568083,
+     "1:Farigiraf->Hydreigon": 0.5651728553137003,
+     "1:Farigiraf->Metagross": 0.41183311993171146,
+     "1:Farigiraf->Venusaur": 0.4873452838241571,
+     "1:Farigiraf->Staraptor": 0.5521766965428937,
+     "1:Farigiraf->Avalugg": 0.49296841655996587,
+     "1:Farigiraf->Sableye": 0.499274434485702,
+     "1:Farigiraf->Corviknight": 0.4962654716175843,
+     "1:Farigiraf->Ninetales": 0.4795561246265471,
+     "1:Farigiraf->Sinistcha": 0.48860435339308583,
+     "1:Farigiraf->Dragalge": 0.45651941954758857,
+     "1:Farigiraf->Charizard": 0.3914212548015365,
+     "1:Farigiraf->Basculegion-F": 0.4971297481860862,
+     "1:Farigiraf->Drampa": 0.5354993597951345,
+     "1:Farigiraf->Starmie": 0.5023154075970977,
+     "1:Farigiraf->Whimsicott": 0.5623346137430644,
+     "1:Farigiraf->Garchomp": 0.4706039265898421,
+     "1:Farigiraf->Pelipper": 0.5382522407170295,
+     "1:Farigiraf->Ninetales-Alola": 0.5961160904822878,
+     "1:Farigiraf->Raichu": 0.588764404609475,
+     "1:Farigiraf->Chesnaught": 0.48211694408877503,
+     "1:Farigiraf->Dragonite": 0.44449423815621,
+     "1:Farigiraf->Kingambit": 0.5179150661545028,
+     "1:Farigiraf->Azumarill": 0.572609901835254,
+     "1:Farigiraf->Gyarados": 0.44279769526248397,
+     "1:Farigiraf->Gengar": 0.4542573623559539,
+     "2:Rillaboom->Inteleon": 0.5392872385830132,
+     "2:Rillaboom->Grimmsnarl": 0.5144686299615877,
+     "2:Rillaboom->Toxapex": 0.4915066154502774,
+     "2:Rillaboom->Hydreigon": 0.6279982927870252,
+     "2:Rillaboom->Metagross": 0.3776461801109689,
+     "2:Rillaboom->Venusaur": 0.531060606060606,
+     "2:Rillaboom->Staraptor": 0.528393085787452,
+     "2:Rillaboom->Avalugg": 0.49446222791293215,
+     "2:Rillaboom->Sableye": 0.45801323090055485,
+     "2:Rillaboom->Corviknight": 0.4891378574477166,
+     "2:Rillaboom->Ninetales": 0.4786384976525822,
+     "2:Rillaboom->Sinistcha": 0.5154182671788305,
+     "2:Rillaboom->Dragalge": 0.3994024754588134,
+     "2:Rillaboom->Charizard": 0.4957639778062314,
+     "2:Rillaboom->Basculegion-F": 0.5022193768672643,
+     "2:Rillaboom->Drampa": 0.5011630388390952,
+     "2:Rillaboom->Starmie": 0.5162718736662398,
+     "2:Rillaboom->Whimsicott": 0.4922215108834827,
+     "2:Rillaboom->Garchomp": 0.5456999573196757,
+     "2:Rillaboom->Pelipper": 0.5162505335040547,
+     "2:Rillaboom->Ninetales-Alola": 0.5086641058472045,
+     "2:Rillaboom->Raichu": 0.4844536918480581,
+     "2:Rillaboom->Chesnaught": 0.5006295347844644,
+     "2:Rillaboom->Dragonite": 0.4586534357661118,
+     "2:Rillaboom->Kingambit": 0.4922748612889458,
+     "2:Rillaboom->Azumarill": 0.5376333760136577,
+     "2:Rillaboom->Gyarados": 0.48610755441741355,
+     "2:Rillaboom->Gengar": 0.6380495091762698,
+     "3:Sneasler->Inteleon": 0.4856060606060606,
+     "3:Sneasler->Grimmsnarl": 0.4195369184805805,
+     "3:Sneasler->Toxapex": 0.4205825864276569,
+     "3:Sneasler->Hydreigon": 0.45677550149381135,
+     "3:Sneasler->Metagross": 0.467018779342723,
+     "3:Sneasler->Venusaur": 0.47687793427230046,
+     "3:Sneasler->Staraptor": 0.4493064447289799,
+     "3:Sneasler->Avalugg": 0.4917200170721297,
+     "3:Sneasler->Sableye": 0.3941207853179684,
+     "3:Sneasler->Corviknight": 0.4223431498079386,
+     "3:Sneasler->Ninetales": 0.3696649594536918,
+     "3:Sneasler->Sinistcha": 0.3645113102859582,
+     "3:Sneasler->Dragalge": 0.36481007255655146,
+     "3:Sneasler->Charizard": 0.4448463508322663,
+     "3:Sneasler->Basculegion-F": 0.39782330345710626,
+     "3:Sneasler->Drampa": 0.4535958173282117,
+     "3:Sneasler->Starmie": 0.43273580879214685,
+     "3:Sneasler->Whimsicott": 0.4543213828425096,
+     "3:Sneasler->Garchomp": 0.5099871959026889,
+     "3:Sneasler->Pelipper": 0.44990396927016646,
+     "3:Sneasler->Ninetales-Alola": 0.4106167306871532,
+     "3:Sneasler->Raichu": 0.47049722577891595,
+     "3:Sneasler->Chesnaught": 0.41006188647033714,
+     "3:Sneasler->Dragonite": 0.3793000426803244,
+     "3:Sneasler->Kingambit": 0.39013017498933,
+     "3:Sneasler->Azumarill": 0.41445795988049516,
+     "3:Sneasler->Gyarados": 0.43158344003414434,
+     "3:Sneasler->Gengar": 0.3928190354246692,
+     "4:Incineroar->Inteleon": 0.47437046521553566,
+     "4:Incineroar->Grimmsnarl": 0.5096350832266325,
+     "4:Incineroar->Toxapex": 0.5607767819035425,
+     "4:Incineroar->Hydreigon": 0.6091442594963722,
+     "4:Incineroar->Metagross": 0.46221724285104565,
+     "4:Incineroar->Venusaur": 0.5423388817755016,
+     "4:Incineroar->Staraptor": 0.49384336320956046,
+     "4:Incineroar->Avalugg": 0.49240290226205724,
+     "4:Incineroar->Sableye": 0.5276355100298762,
+     "4:Incineroar->Corviknight": 0.5398740930431071,
+     "4:Incineroar->Ninetales": 0.4940674349125053,
+     "4:Incineroar->Sinistcha": 0.4771660264618011,
+     "4:Incineroar->Dragalge": 0.5023794280836534,
+     "4:Incineroar->Charizard": 0.4946649594536918,
+     "4:Incineroar->Basculegion-F": 0.5682031583440034,
+     "4:Incineroar->Drampa": 0.5661118224498506,
+     "4:Incineroar->Starmie": 0.5642232180964575,
+     "4:Incineroar->Whimsicott": 0.5323943661971832,
+     "4:Incineroar->Garchomp": 0.5264404609475032,
+     "4:Incineroar->Pelipper": 0.5089308578745199,
+     "4:Incineroar->Ninetales-Alola": 0.6191848058045241,
+     "4:Incineroar->Raichu": 0.5115770379854887,
+     "4:Incineroar->Chesnaught": 0.5334400341442596,
+     "4:Incineroar->Dragonite": 0.4595497225778916,
+     "4:Incineroar->Kingambit": 0.5260670081092617,
+     "4:Incineroar->Azumarill": 0.5326077678190355,
+     "4:Incineroar->Gyarados": 0.4910904822876654,
+     "4:Incineroar->Gengar": 0.4806978233034571,
+     "5:Sylveon*->Inteleon": 0.5625373452838242,
+     "5:Sylveon*->Grimmsnarl": 0.5612249253094325,
+     "5:Sylveon*->Toxapex": 0.5032863849765259,
+     "5:Sylveon*->Hydreigon": 0.5530943235168587,
+     "5:Sylveon*->Metagross": 0.36555697823303457,
+     "5:Sylveon*->Sylveon": 0.5338775074690567,
+     "5:Sylveon*->Venusaur": 0.5563273580879214,
+     "5:Sylveon*->Staraptor": 0.6296948356807512,
+     "5:Sylveon*->Avalugg": 0.6232180964575331,
+     "5:Sylveon*->Sableye": 0.5252027315407597,
+     "5:Sylveon*->Corviknight": 0.5860648740930432,
+     "5:Sylveon*->Ninetales": 0.5921895006402048,
+     "5:Sylveon*->Sinistcha": 0.5591976099018353,
+     "5:Sylveon*->Dragalge": 0.4726419120785318,
+     "5:Sylveon*->Charizard": 0.45297695262483995,
+     "5:Sylveon*->Basculegion-F": 0.5030196329492104,
+     "5:Sylveon*->Drampa": 0.5385189927443448,
+     "5:Sylveon*->Starmie": 0.5311779769526249,
+     "5:Sylveon*->Whimsicott": 0.5612889457959881,
+     "5:Sylveon*->Garchomp": 0.5092723004694836,
+     "5:Sylveon*->Pelipper": 0.5877294067434913,
+     "5:Sylveon*->Ninetales-Alola": 0.5654502774221084,
+     "5:Sylveon*->Raichu": 0.6269846350832267,
+     "5:Sylveon*->Chesnaught": 0.5378147673922321,
+     "5:Sylveon*->Dragonite": 0.40793854033290655,
+     "5:Sylveon*->Kingambit": 0.5938220230473751,
+     "5:Sylveon*->Azumarill": 0.5786491677336748,
+     "5:Sylveon*->Gyarados": 0.6006295347844643,
+     "5:Sylveon*->Gengar": 0.5899381135296629
+    },
+    "recheck": {
+     "base": [
+      0.6090677905818751,
+      0.010915341479933022
+     ],
+     "2:Rillaboom->Gengar": [
+      0.5862693839806515,
+      0.011109453810912438
+     ],
+     "5:Sylveon*->Staraptor": [
+      0.570550576184379,
+      0.010728221190041718
+     ],
+     "2:Rillaboom->Hydreigon": [
+      0.5722382273438611,
+      0.011425476262482935
+     ],
+     "5:Sylveon*->Raichu": [
+      0.6189945226917057,
+      0.010507022223498287
+     ],
+     "5:Sylveon*->Avalugg": [
+      0.5276444017641201,
+      0.011019088107880248
+     ],
+     "4:Incineroar->Ninetales-Alola": [
+      0.5414710485133021,
+      0.011507305382101304
+     ],
+     "4:Incineroar->Hydreigon": [
+      0.5938718167591407,
+      0.011206374067607775
+     ],
+     "5:Sylveon*->Gyarados": [
+      0.6043231611893584,
+      0.010324187075102171
+     ],
+     "1:Farigiraf->Ninetales-Alola": [
+      0.5824779484990753,
+      0.011194174576506986
+     ],
+     "5:Sylveon*->Kingambit": [
+      0.5430911224925309,
+      0.010675937764568889
+     ],
+     "5:Sylveon*->Ninetales": [
+      0.5545045525679329,
+      0.0104934990428332
+     ],
+     "5:Sylveon*->Gengar": [
+      0.5754179115094609,
+      0.011292073967783157
+     ],
+     "1:Farigiraf->Raichu": [
+      0.5518832693128468,
+      0.011819112614145389
+     ],
+     "5:Sylveon*->Pelipper": [
+      0.5681124626547162,
+      0.011045024711173143
+     ]
+    },
+    "pick": "5:Sylveon*->Raichu"
+   }
+  ],
+  "climb_sneasler_for_garchomp": [
+   {
+    "screen": {
+     "base": 0.45316901408450705,
+     "0:Charizard->Rillaboom": 0.31776568501920616,
+     "0:Charizard->Inteleon": 0.46534357661118225,
+     "0:Charizard->Grimmsnarl": 0.25114169867690994,
+     "0:Charizard->Toxapex": 0.28451771233461376,
+     "0:Charizard->Hydreigon": 0.43950064020486557,
+     "0:Charizard->Metagross": 0.3484101579172002,
+     "0:Charizard->Staraptor": 0.374583866837388,
+     "0:Charizard->Avalugg": 0.312430644472898,
+     "0:Charizard->Sableye": 0.2441741357234315,
+     "0:Charizard->Corviknight": 0.25727699530516435,
+     "0:Charizard->Ninetales": 0.2733568075117371,
+     "0:Charizard->Sinistcha": 0.2624413145539906,
+     "0:Charizard->Pyroar": 0.5343790012804097,
+     "0:Charizard->Dragalge": 0.2528809218950064,
+     "0:Charizard->Basculegion-F": 0.31813913785744774,
+     "0:Charizard->Drampa": 0.340460947503201,
+     "0:Charizard->Starmie": 0.3207426376440461,
+     "0:Charizard->Whimsicott": 0.21583440034144258,
+     "0:Charizard->Garchomp": 0.28935125906956893,
+     "0:Charizard->Pelipper": 0.3325864276568502,
+     "0:Charizard->Ninetales-Alola": 0.3161545027742211,
+     "0:Charizard->Raichu": 0.3891378574477166,
+     "0:Charizard->Chesnaught": 0.2984314980793854,
+     "0:Charizard->Dragonite": 0.3224711907810499,
+     "0:Charizard->Kingambit": 0.4159090909090909,
+     "0:Charizard->Azumarill": 0.44133589415279556,
+     "0:Charizard->Gyarados": 0.5097417840375587,
+     "0:Charizard->Gengar": 0.5249893299189073,
+     "1:Venusaur->Rillaboom": 0.4592936406316688,
+     "1:Venusaur->Inteleon": 0.3619825010670081,
+     "1:Venusaur->Grimmsnarl": 0.39114383269312847,
+     "1:Venusaur->Toxapex": 0.4141698676909945,
+     "1:Venusaur->Hydreigon": 0.4954972257789159,
+     "1:Venusaur->Metagross": 0.39604139991463927,
+     "1:Venusaur->Staraptor": 0.4155676483141271,
+     "1:Venusaur->Avalugg": 0.4400341442594964,
+     "1:Venusaur->Sableye": 0.4134336320956039,
+     "1:Venusaur->Corviknight": 0.4018992744344857,
+     "1:Venusaur->Ninetales": 0.4939393939393939,
+     "1:Venusaur->Sinistcha": 0.36901408450704226,
+     "1:Venusaur->Pyroar": 0.5038625693555271,
+     "1:Venusaur->Dragalge": 0.383760136577038,
+     "1:Venusaur->Basculegion-F": 0.305004268032437,
+     "1:Venusaur->Drampa": 0.4086854460093896,
+     "1:Venusaur->Starmie": 0.3833866837387964,
+     "1:Venusaur->Whimsicott": 0.4938860435339309,
+     "1:Venusaur->Garchomp": 0.37424242424242427,
+     "1:Venusaur->Pelipper": 0.44407810499359796,
+     "1:Venusaur->Ninetales-Alola": 0.36733888177550145,
+     "1:Venusaur->Raichu": 0.4239329918907384,
+     "1:Venusaur->Chesnaught": 0.4595924029022621,
+     "1:Venusaur->Dragonite": 0.45565514297908666,
+     "1:Venusaur->Kingambit": 0.48246905676483137,
+     "1:Venusaur->Azumarill": 0.4727059325650874,
+     "1:Venusaur->Gyarados": 0.514820742637644,
+     "1:Venusaur->Gengar": 0.4421148100725566,
+     "2:Farigiraf->Rillaboom": 0.32509603072983356,
+     "2:Farigiraf->Inteleon": 0.36148100725565513,
+     "2:Farigiraf->Grimmsnarl": 0.3238689714041827,
+     "2:Farigiraf->Toxapex": 0.337985488689714,
+     "2:Farigiraf->Hydreigon": 0.5194195475885617,
+     "2:Farigiraf->Metagross": 0.3377294067434912,
+     "2:Farigiraf->Staraptor": 0.31797908664105845,
+     "2:Farigiraf->Avalugg": 0.31469270166453267,
+     "2:Farigiraf->Sableye": 0.29491037131882203,
+     "2:Farigiraf->Corviknight": 0.3322129748186087,
+     "2:Farigiraf->Ninetales": 0.38131668800682883,
+     "2:Farigiraf->Sinistcha": 0.3294387537345284,
+     "2:Farigiraf->Pyroar": 0.42662185232607774,
+     "2:Farigiraf->Dragalge": 0.3235702091335894,
+     "2:Farigiraf->Basculegion-F": 0.31546094750320103,
+     "2:Farigiraf->Drampa": 0.3129748186086214,
+     "2:Farigiraf->Starmie": 0.28831626120358517,
+     "2:Farigiraf->Whimsicott": 0.35006402048655566,
+     "2:Farigiraf->Garchomp": 0.45064020486555695,
+     "2:Farigiraf->Pelipper": 0.3409944515578318,
+     "2:Farigiraf->Ninetales-Alola": 0.3104886897140418,
+     "2:Farigiraf->Raichu": 0.44809005548442166,
+     "2:Farigiraf->Chesnaught": 0.3189714041826718,
+     "2:Farigiraf->Dragonite": 0.4208706786171575,
+     "2:Farigiraf->Kingambit": 0.40778915919760994,
+     "2:Farigiraf->Azumarill": 0.38272513871105424,
+     "2:Farigiraf->Gyarados": 0.4074050362782756,
+     "2:Farigiraf->Gengar": 0.495550576184379,
+     "3:Sneasler->Rillaboom": 0.2828531796841656,
+     "3:Sneasler->Inteleon": 0.2652582159624413,
+     "3:Sneasler->Grimmsnarl": 0.20251813913785746,
+     "3:Sneasler->Toxapex": 0.20144046094750317,
+     "3:Sneasler->Hydreigon": 0.3564127187366624,
+     "3:Sneasler->Metagross": 0.2606700810926163,
+     "3:Sneasler->Staraptor": 0.3530729833546735,
+     "3:Sneasler->Avalugg": 0.20897353819889028,
+     "3:Sneasler->Sableye": 0.20603926589842086,
+     "3:Sneasler->Corviknight": 0.23228766538625695,
+     "3:Sneasler->Ninetales": 0.2796521553563807,
+     "3:Sneasler->Sinistcha": 0.23148740930431075,
+     "3:Sneasler->Pyroar": 0.30735168587281264,
+     "3:Sneasler->Dragalge": 0.22079598804950917,
+     "3:Sneasler->Basculegion-F": 0.32931071276141705,
+     "3:Sneasler->Drampa": 0.33308792146820315,
+     "3:Sneasler->Starmie": 0.22934272300469485,
+     "3:Sneasler->Whimsicott": 0.22540546308151943,
+     "3:Sneasler->Garchomp": 0.36250533504054633,
+     "3:Sneasler->Pelipper": 0.34424882629107983,
+     "3:Sneasler->Ninetales-Alola": 0.21125693555271022,
+     "3:Sneasler->Raichu": 0.3165813060179257,
+     "3:Sneasler->Chesnaught": 0.28867904396073407,
+     "3:Sneasler->Dragonite": 0.2079918907383696,
+     "3:Sneasler->Kingambit": 0.3610008536064874,
+     "3:Sneasler->Azumarill": 0.43601152368758,
+     "3:Sneasler->Gyarados": 0.3581839521980367,
+     "3:Sneasler->Gengar": 0.273303457106274,
+     "4:Incineroar->Rillaboom": 0.3156423388817755,
+     "4:Incineroar->Inteleon": 0.4032757148954332,
+     "4:Incineroar->Grimmsnarl": 0.24676696542893725,
+     "4:Incineroar->Toxapex": 0.29420614596670935,
+     "4:Incineroar->Hydreigon": 0.45704225352112676,
+     "4:Incineroar->Metagross": 0.3673282116944089,
+     "4:Incineroar->Staraptor": 0.38207426376440456,
+     "4:Incineroar->Avalugg": 0.34439820742637645,
+     "4:Incineroar->Sableye": 0.2744771660264618,
+     "4:Incineroar->Corviknight": 0.3015898420827998,
+     "4:Incineroar->Ninetales": 0.31271873666239863,
+     "4:Incineroar->Sinistcha": 0.26827784891165174,
+     "4:Incineroar->Pyroar": 0.43903115663679043,
+     "4:Incineroar->Dragalge": 0.26031796841655996,
+     "4:Incineroar->Basculegion-F": 0.37194835680751176,
+     "4:Incineroar->Drampa": 0.37162825437473324,
+     "4:Incineroar->Starmie": 0.38313060179257363,
+     "4:Incineroar->Whimsicott": 0.32481860862142553,
+     "4:Incineroar->Garchomp": 0.3305164319248826,
+     "4:Incineroar->Pelipper": 0.30523900981647456,
+     "4:Incineroar->Ninetales-Alola": 0.2532650448143406,
+     "4:Incineroar->Raichu": 0.33314127187366627,
+     "4:Incineroar->Chesnaught": 0.31221724285104563,
+     "4:Incineroar->Dragonite": 0.29467562953478443,
+     "4:Incineroar->Kingambit": 0.4903329065300896,
+     "4:Incineroar->Azumarill": 0.4771233461374306,
+     "4:Incineroar->Gyarados": 0.3836320956039266,
+     "4:Incineroar->Gengar": 0.3228446436192915,
+     "5:Sylveon*->Rillaboom": 0.36440460947503206,
+     "5:Sylveon*->Inteleon": 0.43836961160904825,
+     "5:Sylveon*->Grimmsnarl": 0.32766752027315404,
+     "5:Sylveon*->Toxapex": 0.3060179257362356,
+     "5:Sylveon*->Hydreigon": 0.5392125480153649,
+     "5:Sylveon*->Metagross": 0.3745518565941101,
+     "5:Sylveon*->Sylveon": 0.43187153222364494,
+     "5:Sylveon*->Staraptor": 0.3198463508322663,
+     "5:Sylveon*->Avalugg": 0.33545667947076396,
+     "5:Sylveon*->Sableye": 0.32019846350832265,
+     "5:Sylveon*->Corviknight": 0.31232394366197186,
+     "5:Sylveon*->Ninetales": 0.2999893299189074,
+     "5:Sylveon*->Sinistcha": 0.32350618864703373,
+     "5:Sylveon*->Pyroar": 0.3479513444302177,
+     "5:Sylveon*->Dragalge": 0.30250746905676484,
+     "5:Sylveon*->Basculegion-F": 0.338209560392659,
+     "5:Sylveon*->Drampa": 0.366239863422962,
+     "5:Sylveon*->Starmie": 0.34498506188647027,
+     "5:Sylveon*->Whimsicott": 0.41123559539052496,
+     "5:Sylveon*->Garchomp": 0.3724605206999573,
+     "5:Sylveon*->Pelipper": 0.37629107981220655,
+     "5:Sylveon*->Ninetales-Alola": 0.3768245838668374,
+     "5:Sylveon*->Raichu": 0.3550682885189927,
+     "5:Sylveon*->Chesnaught": 0.39695902688860435,
+     "5:Sylveon*->Dragonite": 0.37063593683311996,
+     "5:Sylveon*->Kingambit": 0.5058151941954759,
+     "5:Sylveon*->Azumarill": 0.4680110968843363,
+     "5:Sylveon*->Gyarados": 0.4011843790012804,
+     "5:Sylveon*->Gengar": 0.3881988903115663
+    },
+    "recheck": {
+     "base": [
+      0.43406423388817755,
+      0.01128032226033873
+     ],
+     "5:Sylveon*->Hydreigon": [
+      0.5109546165884193,
+      0.011578777583974591
+     ],
+     "0:Charizard->Pyroar": [
+      0.5240059041115379,
+      0.010940907801707898
+     ],
+     "0:Charizard->Gengar": [
+      0.5584026888604354,
+      0.011170411361927387
+     ],
+     "2:Farigiraf->Hydreigon": [
+      0.5284731113956466,
+      0.011761584441043398
+     ],
+     "1:Venusaur->Gyarados": [
+      0.5201735666524399,
+      0.011553614180565459
+     ],
+     "0:Charizard->Gyarados": [
+      0.5396713615023474,
+      0.011812560029102201
+     ],
+     "5:Sylveon*->Kingambit": [
+      0.473719590268886,
+      0.011376073190285163
+     ],
+     "1:Venusaur->Pyroar": [
+      0.45730011381419833,
+      0.011409829823902215
+     ],
+     "2:Farigiraf->Gengar": [
+      0.4685214824299332,
+      0.011589207317872708
+     ],
+     "1:Venusaur->Hydreigon": [
+      0.5099800825152938,
+      0.011965996934538078
+     ],
+     "1:Venusaur->Ninetales": [
+      0.4421539337032296,
+      0.011472696485893174
+     ],
+     "1:Venusaur->Whimsicott": [
+      0.4772318252952056,
+      0.011407119832422569
+     ],
+     "4:Incineroar->Kingambit": [
+      0.5185517143263622,
+      0.012020897109490251
+     ],
+     "1:Venusaur->Kingambit": [
+      0.5197218665528524,
+      0.011775872030930949
+     ]
+    },
+    "pick": "0:Charizard->Gengar"
+   },
+   {
+    "screen": {
+     "base": 0.5487089201877935,
+     "0:Gengar->Rillaboom": 0.29832479726845923,
+     "0:Gengar->Inteleon": 0.3811246265471618,
+     "0:Gengar->Grimmsnarl": 0.2969910371318822,
+     "0:Gengar->Toxapex": 0.2925416133162612,
+     "0:Gengar->Hydreigon": 0.44388604353393085,
+     "0:Gengar->Metagross": 0.3505121638924456,
+     "0:Gengar->Staraptor": 0.33981007255655143,
+     "0:Gengar->Avalugg": 0.31527955612462655,
+     "0:Gengar->Sableye": 0.2454225352112676,
+     "0:Gengar->Corviknight": 0.2842936406316688,
+     "0:Gengar->Ninetales": 0.29668160478019634,
+     "0:Gengar->Sinistcha": 0.24882629107981222,
+     "0:Gengar->Pyroar": 0.5049829278702518,
+     "0:Gengar->Dragalge": 0.26031796841655996,
+     "0:Gengar->Charizard": 0.43934058898847633,
+     "0:Gengar->Basculegion-F": 0.257479726845924,
+     "0:Gengar->Drampa": 0.3393299189073837,
+     "0:Gengar->Starmie": 0.3628147673922322,
+     "0:Gengar->Whimsicott": 0.2799082373026035,
+     "0:Gengar->Garchomp": 0.3077464788732394,
+     "0:Gengar->Pelipper": 0.37739009816474606,
+     "0:Gengar->Ninetales-Alola": 0.3502347417840375,
+     "0:Gengar->Raichu": 0.39163465642338885,
+     "0:Gengar->Chesnaught": 0.27594963721724286,
+     "0:Gengar->Dragonite": 0.3715642338881776,
+     "0:Gengar->Kingambit": 0.4097524541186513,
+     "0:Gengar->Azumarill": 0.40295561246265477,
+     "0:Gengar->Gyarados": 0.5229726845924029,
+     "1:Venusaur->Rillaboom": 0.57430644472898,
+     "1:Venusaur->Inteleon": 0.6036171574903969,
+     "1:Venusaur->Grimmsnarl": 0.6356274007682459,
+     "1:Venusaur->Toxapex": 0.548666239863423,
+     "1:Venusaur->Hydreigon": 0.6495625266752028,
+     "1:Venusaur->Metagross": 0.4305591122492531,
+     "1:Venusaur->Staraptor": 0.48356807511737093,
+     "1:Venusaur->Avalugg": 0.5828958600085361,
+     "1:Venusaur->Sableye": 0.5843469910371318,
+     "1:Venusaur->Corviknight": 0.631786171574904,
+     "1:Venusaur->Ninetales": 0.49814340588988476,
+     "1:Venusaur->Sinistcha": 0.5746798975672215,
+     "1:Venusaur->Pyroar": 0.5499573196756296,
+     "1:Venusaur->Dragalge": 0.5485808792146821,
+     "1:Venusaur->Charizard": 0.5351365770379856,
+     "1:Venusaur->Basculegion-F": 0.4733781476739224,
+     "1:Venusaur->Drampa": 0.5809005548442168,
+     "1:Venusaur->Starmie": 0.44043960734101584,
+     "1:Venusaur->Whimsicott": 0.5392018779342723,
+     "1:Venusaur->Garchomp": 0.6625586854460093,
+     "1:Venusaur->Pelipper": 0.4767605633802817,
+     "1:Venusaur->Ninetales-Alola": 0.4904716175842936,
+     "1:Venusaur->Raichu": 0.559677763551003,
+     "1:Venusaur->Chesnaught": 0.5276248399487836,
+     "1:Venusaur->Dragonite": 0.539489970123773,
+     "1:Venusaur->Kingambit": 0.5938433632095604,
+     "1:Venusaur->Azumarill": 0.5814020486555698,
+     "1:Venusaur->Gyarados": 0.5022193768672643,
+     "2:Farigiraf->Rillaboom": 0.49328851899274434,
+     "2:Farigiraf->Inteleon": 0.4952304737516005,
+     "2:Farigiraf->Grimmsnarl": 0.5549189073836961,
+     "2:Farigiraf->Toxapex": 0.4903329065300896,
+     "2:Farigiraf->Hydreigon": 0.5357127614169868,
+     "2:Farigiraf->Metagross": 0.4500960307298335,
+     "2:Farigiraf->Staraptor": 0.45239009816474607,
+     "2:Farigiraf->Avalugg": 0.4909517712334614,
+     "2:Farigiraf->Sableye": 0.4890311566367904,
+     "2:Farigiraf->Corviknight": 0.4770166453265045,
+     "2:Farigiraf->Ninetales": 0.40868544600938966,
+     "2:Farigiraf->Sinistcha": 0.5267072129748186,
+     "2:Farigiraf->Pyroar": 0.4377827571489543,
+     "2:Farigiraf->Dragalge": 0.4975565514297908,
+     "2:Farigiraf->Charizard": 0.5042146820315835,
+     "2:Farigiraf->Basculegion-F": 0.4795134443021767,
+     "2:Farigiraf->Drampa": 0.5274861288945796,
+     "2:Farigiraf->Starmie": 0.5846350832266326,
+     "2:Farigiraf->Whimsicott": 0.46497012377294067,
+     "2:Farigiraf->Garchomp": 0.5737729406743491,
+     "2:Farigiraf->Pelipper": 0.5358621425522834,
+     "2:Farigiraf->Ninetales-Alola": 0.5699530516431924,
+     "2:Farigiraf->Raichu": 0.40022407170294494,
+     "2:Farigiraf->Chesnaught": 0.46070209133589407,
+     "2:Farigiraf->Dragonite": 0.5529876227059326,
+     "2:Farigiraf->Kingambit": 0.49587067861715745,
+     "2:Farigiraf->Azumarill": 0.549082373026035,
+     "2:Farigiraf->Gyarados": 0.4518565941101152,
+     "3:Sneasler->Rillaboom": 0.37118011096884335,
+     "3:Sneasler->Inteleon": 0.3947076397780623,
+     "3:Sneasler->Grimmsnarl": 0.23371745625266754,
+     "3:Sneasler->Toxapex": 0.3074690567648314,
+     "3:Sneasler->Hydreigon": 0.5242317541613316,
+     "3:Sneasler->Metagross": 0.3065407597097738,
+     "3:Sneasler->Staraptor": 0.33818822023047374,
+     "3:Sneasler->Avalugg": 0.27108408023900976,
+     "3:Sneasler->Sableye": 0.25816261203585145,
+     "3:Sneasler->Corviknight": 0.4002880921895006,
+     "3:Sneasler->Ninetales": 0.32568288518992744,
+     "3:Sneasler->Sinistcha": 0.2605633802816901,
+     "3:Sneasler->Pyroar": 0.3064340588988476,
+     "3:Sneasler->Dragalge": 0.2593043107127614,
+     "3:Sneasler->Charizard": 0.24037558685446012,
+     "3:Sneasler->Basculegion-F": 0.4156103286384977,
+     "3:Sneasler->Drampa": 0.32846777635510027,
+     "3:Sneasler->Starmie": 0.23809218950064018,
+     "3:Sneasler->Whimsicott": 0.21868331199317115,
+     "3:Sneasler->Garchomp": 0.4855847204438754,
+     "3:Sneasler->Pelipper": 0.37425309432351683,
+     "3:Sneasler->Ninetales-Alola": 0.2837387964148527,
+     "3:Sneasler->Raichu": 0.25005335040546306,
+     "3:Sneasler->Chesnaught": 0.2747439180537772,
+     "3:Sneasler->Dragonite": 0.2884016218523261,
+     "3:Sneasler->Kingambit": 0.5524861288945796,
+     "3:Sneasler->Azumarill": 0.42351685872812633,
+     "3:Sneasler->Gyarados": 0.3353926589842083,
+     "4:Incineroar->Rillaboom": 0.40142979086641056,
+     "4:Incineroar->Inteleon": 0.40703158344003415,
+     "4:Incineroar->Grimmsnarl": 0.3398634229620145,
+     "4:Incineroar->Toxapex": 0.2883909517712334,
+     "4:Incineroar->Hydreigon": 0.43295988049509176,
+     "4:Incineroar->Metagross": 0.29837814767392234,
+     "4:Incineroar->Staraptor": 0.29362996158770804,
+     "4:Incineroar->Avalugg": 0.3290119504908237,
+     "4:Incineroar->Sableye": 0.3169547588561673,
+     "4:Incineroar->Corviknight": 0.3542680324370465,
+     "4:Incineroar->Ninetales": 0.350640204865557,
+     "4:Incineroar->Sinistcha": 0.3315300896286812,
+     "4:Incineroar->Pyroar": 0.41291079812206577,
+     "4:Incineroar->Dragalge": 0.328030303030303,
+     "4:Incineroar->Charizard": 0.30408664105847205,
+     "4:Incineroar->Basculegion-F": 0.3494878361075544,
+     "4:Incineroar->Drampa": 0.42787025181391375,
+     "4:Incineroar->Starmie": 0.35251813913785746,
+     "4:Incineroar->Whimsicott": 0.2941848058045241,
+     "4:Incineroar->Garchomp": 0.48252240717029454,
+     "4:Incineroar->Pelipper": 0.39173068715322235,
+     "4:Incineroar->Ninetales-Alola": 0.3924349125053351,
+     "4:Incineroar->Raichu": 0.40931498079385403,
+     "4:Incineroar->Chesnaught": 0.30924029022620575,
+     "4:Incineroar->Dragonite": 0.35933632095603923,
+     "4:Incineroar->Kingambit": 0.6295774647887323,
+     "4:Incineroar->Azumarill": 0.39695902688860435,
+     "4:Incineroar->Gyarados": 0.3483568075117371,
+     "5:Sylveon*->Rillaboom": 0.5378147673922321,
+     "5:Sylveon*->Inteleon": 0.4326077678190354,
+     "5:Sylveon*->Grimmsnarl": 0.4979726845924029,
+     "5:Sylveon*->Toxapex": 0.4450384122919334,
+     "5:Sylveon*->Hydreigon": 0.6156103286384976,
+     "5:Sylveon*->Metagross": 0.44948783610755444,
+     "5:Sylveon*->Sylveon": 0.5611609048228766,
+     "5:Sylveon*->Staraptor": 0.4145646606914212,
+     "5:Sylveon*->Avalugg": 0.47228979940247545,
+     "5:Sylveon*->Sableye": 0.5642338881775502,
+     "5:Sylveon*->Corviknight": 0.4490930431071276,
+     "5:Sylveon*->Ninetales": 0.5257148954332053,
+     "5:Sylveon*->Sinistcha": 0.5024861288945797,
+     "5:Sylveon*->Pyroar": 0.4846670934699103,
+     "5:Sylveon*->Dragalge": 0.4695262483994878,
+     "5:Sylveon*->Charizard": 0.37942808365343583,
+     "5:Sylveon*->Basculegion-F": 0.5189180537772087,
+     "5:Sylveon*->Drampa": 0.5086107554417414,
+     "5:Sylveon*->Starmie": 0.5449850618864703,
+     "5:Sylveon*->Whimsicott": 0.5251067008109261,
+     "5:Sylveon*->Garchomp": 0.4626653862569356,
+     "5:Sylveon*->Pelipper": 0.4877507469056765,
+     "5:Sylveon*->Ninetales-Alola": 0.5162932138284251,
+     "5:Sylveon*->Raichu": 0.5766111822449851,
+     "5:Sylveon*->Chesnaught": 0.48905249679897567,
+     "5:Sylveon*->Dragonite": 0.408621425522834,
+     "5:Sylveon*->Kingambit": 0.5370465215535637,
+     "5:Sylveon*->Azumarill": 0.530815194195476,
+     "5:Sylveon*->Gyarados": 0.4662505335040546
+    },
+    "recheck": {
+     "base": [
+      0.5328460662967706,
+      0.011149545987308697
+     ],
+     "1:Venusaur->Garchomp": [
+      0.6711890027030873,
+      0.010785745165619347
+     ],
+     "1:Venusaur->Hydreigon": [
+      0.5983532508180395,
+      0.01137961864121982
+     ],
+     "1:Venusaur->Grimmsnarl": [
+      0.601634300754019,
+      0.0110609359836235
+     ],
+     "1:Venusaur->Corviknight": [
+      0.6079954474320672,
+      0.0112180351502323
+     ],
+     "4:Incineroar->Kingambit": [
+      0.6024612320386968,
+      0.010724673715847111
+     ],
+     "5:Sylveon*->Hydreigon": [
+      0.6002365201308865,
+      0.011031551572182153
+     ],
+     "1:Venusaur->Inteleon": [
+      0.5411456110399773,
+      0.011874679983114015
+     ],
+     "1:Venusaur->Kingambit": [
+      0.5717278417982643,
+      0.011356166014318972
+     ],
+     "2:Farigiraf->Starmie": [
+      0.5603677621283255,
+      0.01095743474042637
+     ],
+     "1:Venusaur->Sableye": [
+      0.5258820600369896,
+      0.01153715171129685
+     ],
+     "1:Venusaur->Avalugg": [
+      0.5974676340873523,
+      0.011236919490673849
+     ],
+     "1:Venusaur->Azumarill": [
+      0.5610435339308579,
+      0.011546552568482719
+     ],
+     "1:Venusaur->Drampa": [
+      0.5946649594536918,
+      0.011352436299020094
+     ],
+     "5:Sylveon*->Raichu": [
+      0.5905196329492104,
+      0.010442885559697126
+     ]
+    },
+    "pick": "1:Venusaur->Garchomp"
+   },
+   {
+    "screen": {
+     "base": 0.6759603072983354,
+     "0:Gengar->Rillaboom": 0.2764938113529663,
+     "0:Gengar->Inteleon": 0.35860008536064875,
+     "0:Gengar->Grimmsnarl": 0.28037772087067864,
+     "0:Gengar->Toxapex": 0.3320209133589415,
+     "0:Gengar->Hydreigon": 0.4484314980793854,
+     "0:Gengar->Metagross": 0.37815834400341447,
+     "0:Gengar->Venusaur": 0.31030729833546733,
+     "0:Gengar->Staraptor": 0.3894686299615877,
+     "0:Gengar->Avalugg": 0.3510776781903543,
+     "0:Gengar->Sableye": 0.3831092616303884,
+     "0:Gengar->Corviknight": 0.34788732394366195,
+     "0:Gengar->Ninetales": 0.3417626973965002,
+     "0:Gengar->Sinistcha": 0.2621745625266752,
+     "0:Gengar->Pyroar": 0.545411865130175,
+     "0:Gengar->Dragalge": 0.32955612462654715,
+     "0:Gengar->Charizard": 0.3881775501493811,
+     "0:Gengar->Basculegion-F": 0.33372812633376014,
+     "0:Gengar->Drampa": 0.32408237302603504,
+     "0:Gengar->Starmie": 0.33172215108834824,
+     "0:Gengar->Whimsicott": 0.31600512163892447,
+     "0:Gengar->Pelipper": 0.3105420401195049,
+     "0:Gengar->Ninetales-Alola": 0.3423602219376867,
+     "0:Gengar->Raichu": 0.4784997865983782,
+     "0:Gengar->Chesnaught": 0.3164852752880922,
+     "0:Gengar->Dragonite": 0.35447076397780625,
+     "0:Gengar->Kingambit": 0.46499146393512586,
+     "0:Gengar->Azumarill": 0.3546414852752881,
+     "0:Gengar->Gyarados": 0.3733888177550149,
+     "1:Garchomp->Rillaboom": 0.5689500640204865,
+     "1:Garchomp->Inteleon": 0.5112249253094323,
+     "1:Garchomp->Grimmsnarl": 0.6116303883909517,
+     "1:Garchomp->Toxapex": 0.5597844643619292,
+     "1:Garchomp->Hydreigon": 0.5694942381562099,
+     "1:Garchomp->Metagross": 0.4280836534357661,
+     "1:Garchomp->Venusaur": 0.5240290226205719,
+     "1:Garchomp->Staraptor": 0.5181711481007256,
+     "1:Garchomp->Avalugg": 0.558706786171575,
+     "1:Garchomp->Sableye": 0.5241250533504055,
+     "1:Garchomp->Corviknight": 0.6435659411011524,
+     "1:Garchomp->Ninetales": 0.5251280409731114,
+     "1:Garchomp->Sinistcha": 0.6223644899701238,
+     "1:Garchomp->Pyroar": 0.5692061459667094,
+     "1:Garchomp->Dragalge": 0.5411118224498507,
+     "1:Garchomp->Charizard": 0.45428937259923174,
+     "1:Garchomp->Basculegion-F": 0.4984955185659411,
+     "1:Garchomp->Drampa": 0.6103499786598378,
+     "1:Garchomp->Starmie": 0.4593576611182245,
+     "1:Garchomp->Whimsicott": 0.5252667520273154,
+     "1:Garchomp->Pelipper": 0.5455292360221937,
+     "1:Garchomp->Ninetales-Alola": 0.5690781049935979,
+     "1:Garchomp->Raichu": 0.5733034571062741,
+     "1:Garchomp->Chesnaught": 0.5276781903542467,
+     "1:Garchomp->Dragonite": 0.5828638497652583,
+     "1:Garchomp->Kingambit": 0.5693768672641911,
+     "1:Garchomp->Azumarill": 0.5157703798548869,
+     "1:Garchomp->Gyarados": 0.549498506188647,
+     "2:Farigiraf->Rillaboom": 0.6321809645753308,
+     "2:Farigiraf->Inteleon": 0.7146180110968844,
+     "2:Farigiraf->Grimmsnarl": 0.5936726419120785,
+     "2:Farigiraf->Toxapex": 0.6594110115236875,
+     "2:Farigiraf->Hydreigon": 0.5303777208706787,
+     "2:Farigiraf->Metagross": 0.5531263337601365,
+     "2:Farigiraf->Venusaur": 0.5713615023474179,
+     "2:Farigiraf->Staraptor": 0.6138284250960307,
+     "2:Farigiraf->Avalugg": 0.6390524967989757,
+     "2:Farigiraf->Sableye": 0.659400341442595,
+     "2:Farigiraf->Corviknight": 0.6263657703798549,
+     "2:Farigiraf->Ninetales": 0.6682885189927443,
+     "2:Farigiraf->Sinistcha": 0.7081199317114811,
+     "2:Farigiraf->Pyroar": 0.5071382842509603,
+     "2:Farigiraf->Dragalge": 0.6220977379428084,
+     "2:Farigiraf->Charizard": 0.4323303457106274,
+     "2:Farigiraf->Basculegion-F": 0.7532970550576185,
+     "2:Farigiraf->Drampa": 0.6010243277848911,
+     "2:Farigiraf->Starmie": 0.7121105420401195,
+     "2:Farigiraf->Whimsicott": 0.5831626120358515,
+     "2:Farigiraf->Pelipper": 0.610040546308152,
+     "2:Farigiraf->Ninetales-Alola": 0.6140098164746052,
+     "2:Farigiraf->Raichu": 0.4884336320956039,
+     "2:Farigiraf->Chesnaught": 0.5967349551856594,
+     "2:Farigiraf->Dragonite": 0.5843043107127613,
+     "2:Farigiraf->Kingambit": 0.632287665386257,
+     "2:Farigiraf->Azumarill": 0.7200277422108409,
+     "2:Farigiraf->Gyarados": 0.544857020913359,
+     "3:Sneasler->Rillaboom": 0.5201557831839522,
+     "3:Sneasler->Inteleon": 0.4560285958173282,
+     "3:Sneasler->Grimmsnarl": 0.45455612462654715,
+     "3:Sneasler->Toxapex": 0.501365770379855,
+     "3:Sneasler->Hydreigon": 0.5446436192915066,
+     "3:Sneasler->Metagross": 0.345603926589842,
+     "3:Sneasler->Venusaur": 0.5325970977379428,
+     "3:Sneasler->Staraptor": 0.508621425522834,
+     "3:Sneasler->Avalugg": 0.5217562953478446,
+     "3:Sneasler->Sableye": 0.5173282116944088,
+     "3:Sneasler->Corviknight": 0.5139671361502347,
+     "3:Sneasler->Ninetales": 0.5361075544174135,
+     "3:Sneasler->Sinistcha": 0.5151195049082372,
+     "3:Sneasler->Pyroar": 0.4813913785744772,
+     "3:Sneasler->Dragalge": 0.3897247119078105,
+     "3:Sneasler->Charizard": 0.492381562099872,
+     "3:Sneasler->Basculegion-F": 0.5322129748186086,
+     "3:Sneasler->Drampa": 0.36697609901835254,
+     "3:Sneasler->Starmie": 0.47097737942808365,
+     "3:Sneasler->Whimsicott": 0.4856380708493384,
+     "3:Sneasler->Pelipper": 0.5457853179684166,
+     "3:Sneasler->Ninetales-Alola": 0.4332159624413146,
+     "3:Sneasler->Raichu": 0.48537131882202306,
+     "3:Sneasler->Chesnaught": 0.4424242424242424,
+     "3:Sneasler->Dragonite": 0.39050362782757153,
+     "3:Sneasler->Kingambit": 0.5759282970550577,
+     "3:Sneasler->Azumarill": 0.5242851045667948,
+     "3:Sneasler->Gyarados": 0.48378147673922317,
+     "4:Incineroar->Rillaboom": 0.573079385403329,
+     "4:Incineroar->Inteleon": 0.41207853179684173,
+     "4:Incineroar->Grimmsnarl": 0.45794921041399916,
+     "4:Incineroar->Toxapex": 0.5035638070849338,
+     "4:Incineroar->Hydreigon": 0.5441101152368758,
+     "4:Incineroar->Metagross": 0.41904609475032006,
+     "4:Incineroar->Venusaur": 0.4816261203585147,
+     "4:Incineroar->Staraptor": 0.5021660264618012,
+     "4:Incineroar->Avalugg": 0.5281796841655997,
+     "4:Incineroar->Sableye": 0.5676269739650022,
+     "4:Incineroar->Corviknight": 0.5083226632522407,
+     "4:Incineroar->Ninetales": 0.4917306871532224,
+     "4:Incineroar->Sinistcha": 0.5231220657276995,
+     "4:Incineroar->Pyroar": 0.45892018779342725,
+     "4:Incineroar->Dragalge": 0.40781049935979513,
+     "4:Incineroar->Charizard": 0.5059325650874946,
+     "4:Incineroar->Basculegion-F": 0.5140204865556978,
+     "4:Incineroar->Drampa": 0.4511203585147247,
+     "4:Incineroar->Starmie": 0.47176696542893726,
+     "4:Incineroar->Whimsicott": 0.47041186513017497,
+     "4:Incineroar->Pelipper": 0.46579172001707214,
+     "4:Incineroar->Ninetales-Alola": 0.48157276995305165,
+     "4:Incineroar->Raichu": 0.49453691848058046,
+     "4:Incineroar->Chesnaught": 0.44460093896713615,
+     "4:Incineroar->Dragonite": 0.47999359795134444,
+     "4:Incineroar->Kingambit": 0.5808792146820316,
+     "4:Incineroar->Azumarill": 0.4913679043960734,
+     "4:Incineroar->Gyarados": 0.48983141271873665,
+     "5:Sylveon*->Rillaboom": 0.5096991037131882,
+     "5:Sylveon*->Inteleon": 0.42893725992317544,
+     "5:Sylveon*->Grimmsnarl": 0.569718309859155,
+     "5:Sylveon*->Toxapex": 0.46659197609901837,
+     "5:Sylveon*->Hydreigon": 0.550917626973965,
+     "5:Sylveon*->Metagross": 0.4784144259496372,
+     "5:Sylveon*->Sylveon": 0.6272300469483568,
+     "5:Sylveon*->Venusaur": 0.49261630388390953,
+     "5:Sylveon*->Staraptor": 0.5028169014084507,
+     "5:Sylveon*->Avalugg": 0.5238796414852752,
+     "5:Sylveon*->Sableye": 0.5091655996585573,
+     "5:Sylveon*->Corviknight": 0.5379214682031583,
+     "5:Sylveon*->Ninetales": 0.5398207426376441,
+     "5:Sylveon*->Sinistcha": 0.5856594110115236,
+     "5:Sylveon*->Pyroar": 0.5492744344857021,
+     "5:Sylveon*->Dragalge": 0.5194515578318396,
+     "5:Sylveon*->Charizard": 0.5263017498932991,
+     "5:Sylveon*->Basculegion-F": 0.5266005121638924,
+     "5:Sylveon*->Drampa": 0.4772407170294495,
+     "5:Sylveon*->Starmie": 0.5837921468203159,
+     "5:Sylveon*->Whimsicott": 0.6135830132309005,
+     "5:Sylveon*->Pelipper": 0.4511203585147247,
+     "5:Sylveon*->Ninetales-Alola": 0.5014831412718737,
+     "5:Sylveon*->Raichu": 0.5149701237729407,
+     "5:Sylveon*->Chesnaught": 0.4888604353393086,
+     "5:Sylveon*->Dragonite": 0.5684805804524115,
+     "5:Sylveon*->Kingambit": 0.6050149381135297,
+     "5:Sylveon*->Azumarill": 0.6401835253947931,
+     "5:Sylveon*->Gyarados": 0.5348058045241144
+    },
+    "recheck": {
+     "base": [
+      0.6483603642054345,
+      0.010374267523396423
+     ],
+     "2:Farigiraf->Basculegion-F": [
+      0.6753681177976952,
+      0.010281150283297636
+     ],
+     "2:Farigiraf->Azumarill": [
+      0.7399007682458387,
+      0.010019121194547337
+     ],
+     "2:Farigiraf->Inteleon": [
+      0.6529040404040404,
+      0.01114886602450889
+     ],
+     "2:Farigiraf->Starmie": [
+      0.696028951486698,
+      0.010501809421874293
+     ],
+     "2:Farigiraf->Sinistcha": [
+      0.6855029164888321,
+      0.010371723185657671
+     ],
+     "2:Farigiraf->Ninetales": [
+      0.6437419974391805,
+      0.01026502987797061
+     ],
+     "2:Farigiraf->Toxapex": [
+      0.6641805377720871,
+      0.01051280521283148
+     ],
+     "2:Farigiraf->Sableye": [
+      0.6591851614738938,
+      0.01073370196447151
+     ],
+     "1:Garchomp->Corviknight": [
+      0.6148065158628538,
+      0.011327525119583067
+     ],
+     "5:Sylveon*->Azumarill": [
+      0.6259140702802675,
+      0.01110548213353806
+     ],
+     "2:Farigiraf->Avalugg": [
+      0.6201628965713473,
+      0.010732656693852361
+     ],
+     "2:Farigiraf->Kingambit": [
+      0.6399238867548727,
+      0.010913035923891522
+     ],
+     "2:Farigiraf->Rillaboom": [
+      0.6246034286527243,
+      0.010998095564657608
+     ],
+     "5:Sylveon*->Sylveon": [
+      0.6196987480438184,
+      0.01103072926411029
+     ]
+    },
+    "pick": "2:Farigiraf->Azumarill"
+   }
+  ]
+ },
+ "extra_round": [
+  {
+   "recheck": {
+    "base": [
+     0.735976845924029,
+     0.008833982673565199
+    ],
+    "5:Sylveon*->Sylveon": [
+     0.7403048975672215,
+     0.008907584531727282
+    ],
+    "2:Azumarill->Starmie": [
+     0.6983154609475032,
+     0.009129475658230232
+    ],
+    "2:Azumarill->Sinistcha": [
+     0.6724671895006402,
+     0.008974759686579372
+    ],
+    "5:Sylveon*->Avalugg": [
+     0.6505388390951771,
+     0.009496469928874155
+    ],
+    "2:Azumarill->Inteleon": [
+     0.6703211694408876,
+     0.009442522431208794
+    ],
+    "5:Sylveon*->Grimmsnarl": [
+     0.6084853819889031,
+     0.009579789806103496
+    ],
+    "5:Sylveon*->Hydreigon": [
+     0.672004374733248,
+     0.009543343315099997
+    ],
+    "4:Incineroar->Kingambit": [
+     0.6393379214682032,
+     0.009896083743804315
+    ],
+    "2:Azumarill->Kingambit": [
+     0.6753214361929152,
+     0.009239001051986198
+    ],
+    "5:Sylveon*->Basculegion-F": [
+     0.6524634549722578,
+     0.00914873373740298
+    ]
+   },
+   "pick": "5:Sylveon*->Sylveon"
+  }
+ ],
+ "moves_recheck": {
+  "base": [
+   0.7213312704509888,
+   0.010361247603289957
+  ],
+  "Sylveon:Yawn->Calm Mind": [
+   0.730535993740219,
+   0.010193001598308259
+  ],
+  "Incineroar:Parting Shot->Protect": [
+   0.752537700953194,
+   0.009821026222775822
+  ],
+  "Incineroar:Darkest Lariat->Protect": [
+   0.7351845924029025,
+   0.010104631803875849
+  ],
+  "Incineroar:item Chople Berry->Assault Vest": [
+   0.7396446862996159,
+   0.010255796004643753
+  ],
+  "Sneasler:item White Herb->Expert Belt": [
+   0.735140133731683,
+   0.010356092998500955
+  ],
+  "Sneasler:Dire Claw->Coaching": [
+   0.7467225067577181,
+   0.010103851319170704
+  ],
+  "Incineroar:item Chople Berry->Shuca Berry": [
+   0.7149772371603357,
+   0.01057522217049067
+  ],
+  "Garchomp:item Life Orb->Lum Berry": [
+   0.7499626547161758,
+   0.01010133154055869
+  ],
+  "Sylveon:Hyper Voice->Mystical Fire": [
+   0.7111893583724568,
+   0.01005465986429103
+  ],
+  "Incineroar:Darkest Lariat->Helping Hand": [
+   0.7365539194764548,
+   0.010174346577707256
+  ],
+  "Garchomp:Dragon Claw->Scale Shot": [
+   0.7150661545027742,
+   0.010472216301967268
+  ],
+  "Sneasler:Protect->Swords Dance": [
+   0.7336729975814482,
+   0.010003979297210561
+  ],
+  "Sneasler:Protect->Rock Slide": [
+   0.7344572485417555,
+   0.010153276822220213
+  ],
+  "Incineroar:item Chople Berry->Sitrus Berry": [
+   0.7422713045952481,
+   0.010105876868892345
+  ],
+  "Sylveon:Hyper Voice->Protect": [
+   0.7226774790155073,
+   0.010078531963937121
+  ],
+  "Sneasler:Dire Claw->Swords Dance": [
+   0.7446578460662969,
+   0.01011704149633602
+  ]
+ }
+}
